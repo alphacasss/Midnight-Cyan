@@ -1,0 +1,270 @@
+# FR165 Resource Watch Face
+
+A procedurally drawn Connect IQ watch face for the **Garmin Forerunner 165** and
+**Forerunner 165 Music** (390 x 390 AMOLED, Connect IQ API 5.2).
+
+Marks are drawn procedurally in `onUpdate()` over one of two full-screen
+390 x 390 pre-dithered radial backgrounds (Midnight Cyan or Sunset Amber),
+blitted once. The remaining assets are alpha-matted clock digits, card values,
+large battery/date glyphs and pixel-heart frames. Each background is stored
+near-raw in the PRG, so version `1.0.4` builds are about 465 KB per target — a
+size trade accepted with the "exact mockup" design choice; both targets still
+build and load in the simulator without a warning.
+
+---
+
+## What it shows
+
+| Area | Content |
+| --- | --- |
+| Outer ring       | One continuous conic ring with two lit lanes — heart rate from 100° to 179° |
+|                  | (lower left) and battery from 294° to 381° (upper right) — plus a single     |
+|                  | gap at 280°–294°. Twelve index ticks sit just outside the band, every 30°.   |
+|                  | Low battery (≤20%) shows a rule under the percentage instead of a warning    |
+|                  | colour.                                                                      |
+| Top              | Radial gradient glowing from 28% / 18% of the square, dithered so it reads    |
+|                  | smooth on the 16-bit panel, with a soft inset vignette. Midnight Cyan uses    |
+|                  | #0D3A4E → #0A2C3E → #071426 → #02070E; Sunset Amber uses #5A2438 → #3D192A → |
+|                  | #1F0E1B → #0D0710. The battery icon and enlarged percentage sit up top in    |
+|                  | near-white ink.                                                              |
+| Centre           | Digital clock rasterised from Mockup A's **system-ui 800** via headless      |
+|                  | Chrome, with real per-digit advances and a theme-coloured two-dot separator; |
+|                  | the hour is not zero padded, so 9:42 reads `9:42`. AM/PM is not shown. An     |
+|                  | icon and the selected middle field sit below.                                |
+| Mini lane        | A compact chip on each side of the pixel heart at y205. Defaults are Floors  |
+|                  | (`FLR`) and Active minutes (`ACT`); both are configurable, including Off.    |
+| Left card        | Icon-led data field at x111: heart rate by default, with a static heart icon |
+|                  | and a 24-sample trend sparkline. The moving heart lives in the mini lane.    |
+| Right card       | Icon-led data field at x279: today's distance by default, in km.             |
+| Bottom           | Seven unlabelled bars for the selected metric, today solid and past days      |
+|                  | washed back. The enlarged date sits underneath (`NOV 23`).                   |
+
+The centre is deliberately quiet: the clock carries the face, the mini lane
+uses the empty band below it, and the selected middle field sits under that at
+roughly two-thirds of the clock's weight. An earlier revision drew a large
+steps dial here; it was removed in favour of an icon and a number. All three
+cards are icon-led: `HR`, `BPM`, `DIST`, `STEPS`, the day letters and the weekly
+caption were dropped because the small type made the face look cluttered. The
+side cards moved inward 14 px so their icons and values clear the ring without
+changing the value type size.
+
+### Changing the data
+
+Connect IQ watch faces cannot receive normal button presses or taps; the watch
+firmware owns those events. This face therefore uses the supported **on-device
+settings** flow instead:
+
+1. Long-press the watch face.
+2. Choose **Settings** / the gear icon for **FR165 Resource Face**.
+3. Press **MENU** (or START) and select a row. Each press advances that field to
+   the next option; the current choice is shown under the row label.
+
+The middle, left and right cards can each show Steps, Distance, Heart rate,
+Calories, Floors or Active minutes, or be turned **Off**. The seven day bars can
+show Distance, Steps, Calories, Floors or Active minutes. The date row can be
+switched between **Bottom** and **Off**. **Theme** toggles Midnight / Sunset.
+**Mini left** and **Mini right** use the same metric list as the cards (including
+Off) and default to Floors and Active minutes. Choices are stored on the watch
+and survive a restart; a theme change repaints the face immediately.
+
+The always-on screen is intentionally blank: on entering low-power mode the face
+clears to black instead of drawing a dim clock, so AOD has nothing to burn in.
+
+### Differences from the supplied design
+
+* The supplied `layout.xml` used drawable ids such as `BatteryGauge` that are not
+  valid Connect IQ resources, so the XML layout was dropped and the whole face
+  is drawn procedurally instead.
+* The face follows Mockup A: a **radial gradient** glowing from 28% / 18% of the
+  square, with a 34 px inset vignette. Midnight Cyan keeps the original
+  #0D3A4E → #0A2C3E → #071426 → #02070E ramp, cyan accents (#7EE9F8 icons,
+  #6CE6F5 separator) and cyan pulse. Sunset Amber uses #5A2438 → #3D192A →
+  #1F0E1B → #0D0710 with #FFB86B accents, separator and pulse. Text ink stays
+  near-white (#F2FAFC) in both themes, so the typed glyph atlases are not
+  duplicated. Every mark is blended with the background beneath it to fake
+  transparency.
+* The watch panel is **16-bit (RGB565)**, so a plain ramp bands badly. Each
+  theme's gradient is baked into a full-screen 390 x 390 PNG with the same
+  8-phase column-shifted ordered dither: every 8 x 8 block averages back to the
+  exact intended radial colour, including the identical vignette geometry.
+  `drawBackground()` blits the active theme once; generating both files is
+  documented in the developer notes below.
+* The Talina demo font has no numerals. Lilita One read too rough at watch size,
+  Poppins SemiBold still felt soft, and an early GDI+ Montserrat Bold raster was
+  measurably narrower than the mockup. The shipped clock therefore uses Mockup
+  A's own CSS font: headless Chrome renders `system-ui` 800 at 55 px (scaled
+  292 → 390) into ten alpha PNG glyphs (`resources/drawables/digit0.png` …
+  `digit9.png`) with grayscale antialiasing. Each sits in a 52 × 58 cell with a
+  54 px ink height and the real per-digit advances
+  `[40, 32, 40, 40, 42, 40, 40, 40, 40, 40]`; the SDK's bitmap-font
+  `antialias="true"` flag still compiles to a 1-bit mask here. This keeps the
+  curves smooth, the narrow `1` honest, and the time centred as the hour changes.
+* The date was moved out from between the clock and the middle card, where it
+  crowded the face, to its own quiet row under the weekly bars. The header stays
+  battery-only.
+* The five pagination dots at the bottom are replaced by seven unlabelled day
+  bars, which give a useful at-a-glance sense of the week without adding type.
+* The centre steps dial is replaced by a footprint icon and a small step total,
+  so the middle stays light while still showing today's steps.
+* The clock's colon is drawn as two dots in the theme's separator colour, the
+  hours and minutes are drawn as separate runs with their real Chrome advances,
+  and the hour is not zero padded (`9:42`, not `09:42`) with the whole clock kept
+  centred. AM/PM is not shown.
+* Pace is not available to a watch face (there is no active activity), so the
+  right card shows today's distance instead.
+* `ActivityMonitor.Info.distance` is documented in **centimetres**, not metres,
+  so it is divided by 100 before use. Getting this wrong makes the distance card
+  and the weekly bars read 100× too large.
+* Visual polish: 12 ticks every 30° just outside the ring (rounded gauge ends
+  were dropped), and a hairline baseline under the weekly bars.
+* The weekly bar history is persisted with `Application.Storage` and shifted
+  when the calendar day changes.
+
+---
+
+## Project layout
+
+```
+FR165ResourceWatch/
+├── manifest.xml                     # app id, version 1.0.4, products, permissions
+├── monkey.jungle                    # build config
+├── developer_key.der                # signing key used by monkeyc -y
+├── source/
+│   ├── FR165WatchApp.mc             # AppBase entry point, settings view hook
+│   ├── FR165WatchView.mc            # drawing, themes, mini lane, data, storage
+│   └── FR165Settings.mc             # on-device settings menu (8 rows)
+└── resources/
+    ├── drawables/drawables.xml      # all declared drawables
+    ├── drawables/launcher_icon.png  # 54 x 54 px
+    ├── drawables/bg_radial.png      # Midnight 390 x 390 dithered background
+    ├── drawables/bg_radial_sunset.png # Sunset 390 x 390 dithered background
+    ├── drawables/digit0.png … digit9.png
+    ├── drawables/Gl*.png, Lg*.png   # tiny and enlarged alpha glyph atlases
+    ├── drawables/Pulse0..3.png      # cyan pixel-heart frames
+    ├── drawables/PulseS0..3.png     # amber pixel-heart frames
+    └── strings/strings.xml
+docs/
+├── preview.png                      # Midnight live simulator capture
+├── preview-sunset.png               # Sunset live simulator capture
+└── Montserrat-OFL.txt               # historical GDI+ clock-font licence
+```
+Live 390 x 390 simulator crops are checked in at `docs/preview.png` and
+`docs/preview-sunset.png`. They show the matching radial glow, theme accents,
+enlarged battery/date, mini chips with the resting pixel heart, icon-led cards
+clear of the ring, and the twelve outside index ticks.
+
+---
+
+## Build
+
+You need the Garmin Connect IQ SDK (tested with **9.3.0**) and a Java runtime on
+`PATH`.
+
+### Option A - command line
+
+From the project directory:
+
+```bat
+"%APPDATA%\Garmin\ConnectIQ\Sdks\connectiq-sdk-win-9.3.0-2026-10-20-95888f262\bin\monkeyc.bat" ^
+    -f monkey.jungle -d fr165 -o bin\FR165ResourceWatch.prg ^
+    -y developer_key.der -w -l 1
+```
+
+Replace `-d fr165` with `-d fr165m` to build for the Forerunner 165 Music.
+`-w` keeps warnings visible and `-l 1` enables optimisations.
+
+### Option B - VS Code
+
+1. Install the **Monkey C** extension by Garmin.
+2. Open this folder and select the `fr165` device in the status bar.
+3. Run **Monkey C: Build for Device**.
+
+The output is `bin/FR165ResourceWatch.prg`.
+
+> The bundled `developer_key.der` is a throwaway 4096-bit key generated for this
+> project. Generate your own with `monkeyc -g` before publishing to the Connect IQ
+> store.
+
+---
+
+## Install on the watch
+
+1. Connect the watch by USB and open it in Explorer.
+2. Copy `bin/FR165ResourceWatch.prg` into the `GARMIN\APPS` folder on the device.
+3. Eject safely and disconnect.
+4. On the watch: **Settings → Watch Face** (or long-press the face) and pick
+   **FR165 Resource Face**. Long-press again and choose **Settings** to change
+   the theme, mini slots, cards and week bars.
+
+Status for `1.0.4`: **installed and hash-verified on the Forerunner 165**. The
+copy-back SHA-256 matched the local build exactly and the install script printed
+`VERIFIED: hashes match - install OK`. If it is not already active, select
+**FR165 Resource Face** on the watch.
+
+The watch exposes MTP only (no drive letter), and Windows reports every file in
+`GARMIN\APPS` as **0 bytes** — that is an MTP metadata quirk, not a failed copy.
+To confirm an install, copy the `.prg` back off the watch and compare its
+SHA-256 with the local build; a matching hash means the transfer was intact.
+
+To install via Garmin Express instead, zip the `.prg` and use the Connect IQ
+store's developer upload flow.
+
+---
+
+## Run in the simulator
+
+```bat
+"%APPDATA%\Garmin\ConnectIQ\Sdks\connectiq-sdk-win-9.3.0-2026-10-20-95888f262\bin\simulator.exe" -t fr165
+"%APPDATA%\Garmin\ConnectIQ\Sdks\connectiq-sdk-win-9.3.0-2026-10-20-95888f262\bin\monkeydo.bat" bin\FR165ResourceWatch.prg fr165
+```
+
+`monkeydo` blocks while the app runs, so start it in a separate terminal.
+
+---
+
+## Notes for developers
+
+* **Imports:** SDK 9.3 no longer resolves type names through `using`, so every
+  file uses `import Toybox.X;`.
+* **`getInitialView()`** must return `[WatchUi.Views] or [WatchUi.Views, WatchUi.InputDelegates]`.
+* **Angles:** `Dc.drawArc(x, y, r, attr, start, end)` measures degrees from
+  3 o'clock, but its angles grow **counter-clockwise** (90 = 12 o'clock,
+  270 = 6 o'clock). The code elsewhere thinks in screen angles (0 = 3 o'clock,
+  growing clockwise), so `drawRingArc()` converts with `api = 360 - screen` and
+  draws the mirrored range with `ARC_COUNTER_CLOCKWISE`. Passing the
+  already-converted range with `ARC_CLOCKWISE` draws the complement of the arc.
+* **Text metrics:** line heights are `FONT_XTINY` 30, `FONT_SMALL` 45,
+  `FONT_MEDIUM` 53 and `FONT_NUMBER_MEDIUM` 109 px; the uppercase ink is about
+  0.6 x the line height. The layout constants in `FR165WatchView.mc` are chosen
+  so every box clears the ring (inner radius 179.5 px).
+* **Permissions:** `SensorHistory` (heart-rate history for the sparkline) and
+  `UserProfile` (max heart rate for the gauge scale).
+* **Radial assets:** `bg_radial.png` and `bg_radial_sunset.png` are generated by
+  `tools/makebg.ps1` from their four stops and the identical inset vignette.
+  The 8-phase column-shifted ordered dither uses only levels exact on a 5/6/5
+  (RGB565) panel, and the script verifies every 8 x 8 block mean against the
+  ideal radial colour (Midnight 0.47 / 255, Sunset 0.42 / 255). Regenerate them
+  with the generator if a palette or the centre ever changes;
+  `tools/check-ui-refresh.ps1` checks the rest of the UI invariants.
+* **Clock edges:** `Dc.setAntiAlias(true)` only affects primitives, and the font
+  converter emits a 1-bit glyph mask on this device even with `antialias="true"`.
+  The clock therefore uses PNG alpha bitmaps; `drawBitmap()` blends them through
+  the device's `alphaBlendingSupport`, preserving the supersampled edge levels.
+* **Nullable members:** a typed member that can be null must be declared
+  `as SomeType or Null`; `private var x as SomeType;` is rejected by the compiler
+  even though it has no initialiser.
+* **Storage keys:** `dataCenter`, `dataLeft`, `dataRight`, `dataChart` and
+  `showDateBottom` hold the wearer's choices. Version `1.0.4` adds `colorTheme`
+  (0 Midnight, 1 Sunset), `miniLeft` and `miniRight`; missing or hand-edited
+  values fall back to Midnight / Floors / Active minutes. Weekly history uses
+  `weekM2` / `weekKey2` for distance (kept for compatibility with earlier
+  builds) and `histV<n>` / `histK<n>` for the other chart metrics, where `<n>` is
+  the metric id. The `2` suffix on the distance keys discards data written by an
+  earlier build that stored centimetres as metres.
+* **Theme sync:** the selected background bitmap is cached; SDK 9.3 calls
+  `FR165WatchApp.onSettingsChanged()` (not a `WatchUi.View` callback), which
+  reloads the retained view's stored choices before requesting a redraw.
+  `syncTheme()` swaps the cached bitmap only when the theme index changes, so the
+  300 ms animation ticks do not reload a resource.
+  `currentBackgroundResource()` returns `Lang.ResourceId` so the `loadResource()`
+  call type-checks under SDK 9.3.

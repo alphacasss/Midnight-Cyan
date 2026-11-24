@@ -1,0 +1,5 @@
+project.manifest = manifest.xml
+
+# Shared sources/resources for the Forerunner 165 family (390x390 AMOLED)
+base.sourcePath = source
+base.resourcePath = resources

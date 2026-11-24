@@ -1,0 +1,738 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<debugInfo>
+    <manifest filename="C:\Users\ASUS\OneDrive\Documents\Default Project\FR165ResourceWatch\manifest.xml"/>
+    <pcToLineNum>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\bin\\gen\\006-B4433-00\\source\\Rez.mcgen" id="1" lineNum="7" parent="globals/Rez" pc="268435460" symbol="&lt;init&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchApp.mc" id="2" lineNum="6" parent="globals/FR165WatchApp" pc="268435480" symbol="&lt;init&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="3" lineNum="57" parent="globals/FR165WatchView" pc="268435492" symbol="&lt;init&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="3" lineNum="64" parent="globals/FR165WatchView" pc="268435503" symbol="&lt;init&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchApp.mc" id="4" lineNum="12" parent="globals/FR165WatchApp" pc="268435513" symbol="getInitialView"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchApp.mc" id="4" lineNum="13" parent="globals/FR165WatchApp" pc="268435515" symbol="getInitialView"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchApp.mc" id="5" lineNum="8" parent="globals/FR165WatchApp" pc="268435541" symbol="initialize"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchApp.mc" id="5" lineNum="9" parent="globals/FR165WatchApp" pc="268435543" symbol="initialize"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="6" lineNum="521" parent="globals/FR165WatchView" pc="268435556" symbol="&lt;globals/FR165WatchView/&lt;&gt;updateWeek&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="6" lineNum="522" parent="globals/FR165WatchView" pc="268435559" symbol="&lt;globals/FR165WatchView/&lt;&gt;updateWeek&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="6" lineNum="523" parent="globals/FR165WatchView" pc="268435584" symbol="&lt;globals/FR165WatchView/&lt;&gt;updateWeek&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="6" lineNum="524" parent="globals/FR165WatchView" pc="268435613" symbol="&lt;globals/FR165WatchView/&lt;&gt;updateWeek&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="6" lineNum="526" parent="globals/FR165WatchView" pc="268435627" symbol="&lt;globals/FR165WatchView/&lt;&gt;updateWeek&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="6" lineNum="527" parent="globals/FR165WatchView" pc="268435637" symbol="&lt;globals/FR165WatchView/&lt;&gt;updateWeek&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="6" lineNum="528" parent="globals/FR165WatchView" pc="268435646" symbol="&lt;globals/FR165WatchView/&lt;&gt;updateWeek&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="6" lineNum="529" parent="globals/FR165WatchView" pc="268435655" symbol="&lt;globals/FR165WatchView/&lt;&gt;updateWeek&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="6" lineNum="530" parent="globals/FR165WatchView" pc="268435668" symbol="&lt;globals/FR165WatchView/&lt;&gt;updateWeek&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="6" lineNum="531" parent="globals/FR165WatchView" pc="268435675" symbol="&lt;globals/FR165WatchView/&lt;&gt;updateWeek&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="6" lineNum="534" parent="globals/FR165WatchView" pc="268435679" symbol="&lt;globals/FR165WatchView/&lt;&gt;updateWeek&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="6" lineNum="535" parent="globals/FR165WatchView" pc="268435690" symbol="&lt;globals/FR165WatchView/&lt;&gt;updateWeek&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="6" lineNum="536" parent="globals/FR165WatchView" pc="268435707" symbol="&lt;globals/FR165WatchView/&lt;&gt;updateWeek&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="6" lineNum="537" parent="globals/FR165WatchView" pc="268435722" symbol="&lt;globals/FR165WatchView/&lt;&gt;updateWeek&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="6" lineNum="538" parent="globals/FR165WatchView" pc="268435733" symbol="&lt;globals/FR165WatchView/&lt;&gt;updateWeek&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="6" lineNum="541" parent="globals/FR165WatchView" pc="268435755" symbol="&lt;globals/FR165WatchView/&lt;&gt;updateWeek&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="6" lineNum="542" parent="globals/FR165WatchView" pc="268435769" symbol="&lt;globals/FR165WatchView/&lt;&gt;updateWeek&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="6" lineNum="544" parent="globals/FR165WatchView" pc="268435798" symbol="&lt;globals/FR165WatchView/&lt;&gt;updateWeek&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="6" lineNum="545" parent="globals/FR165WatchView" pc="268435813" symbol="&lt;globals/FR165WatchView/&lt;&gt;updateWeek&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="6" lineNum="548" parent="globals/FR165WatchView" pc="268435832" symbol="&lt;globals/FR165WatchView/&lt;&gt;updateWeek&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="6" lineNum="549" parent="globals/FR165WatchView" pc="268435841" symbol="&lt;globals/FR165WatchView/&lt;&gt;updateWeek&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="6" lineNum="550" parent="globals/FR165WatchView" pc="268435850" symbol="&lt;globals/FR165WatchView/&lt;&gt;updateWeek&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="6" lineNum="551" parent="globals/FR165WatchView" pc="268435863" symbol="&lt;globals/FR165WatchView/&lt;&gt;updateWeek&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="6" lineNum="552" parent="globals/FR165WatchView" pc="268435870" symbol="&lt;globals/FR165WatchView/&lt;&gt;updateWeek&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="6" lineNum="555" parent="globals/FR165WatchView" pc="268435874" symbol="&lt;globals/FR165WatchView/&lt;&gt;updateWeek&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="6" lineNum="556" parent="globals/FR165WatchView" pc="268435883" symbol="&lt;globals/FR165WatchView/&lt;&gt;updateWeek&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="6" lineNum="557" parent="globals/FR165WatchView" pc="268435899" symbol="&lt;globals/FR165WatchView/&lt;&gt;updateWeek&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="6" lineNum="558" parent="globals/FR165WatchView" pc="268435912" symbol="&lt;globals/FR165WatchView/&lt;&gt;updateWeek&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="6" lineNum="559" parent="globals/FR165WatchView" pc="268435930" symbol="&lt;globals/FR165WatchView/&lt;&gt;updateWeek&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="7" lineNum="606" parent="globals/FR165WatchView" pc="268435941" symbol="&lt;globals/FR165WatchView/&lt;&gt;loadMaxHr&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="7" lineNum="608" parent="globals/FR165WatchView" pc="268435944" symbol="&lt;globals/FR165WatchView/&lt;&gt;loadMaxHr&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="7" lineNum="609" parent="globals/FR165WatchView" pc="268435959" symbol="&lt;globals/FR165WatchView/&lt;&gt;loadMaxHr&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="7" lineNum="610" parent="globals/FR165WatchView" pc="268435979" symbol="&lt;globals/FR165WatchView/&lt;&gt;loadMaxHr&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="7" lineNum="611" parent="globals/FR165WatchView" pc="268435986" symbol="&lt;globals/FR165WatchView/&lt;&gt;loadMaxHr&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="7" lineNum="612" parent="globals/FR165WatchView" pc="268436000" symbol="&lt;globals/FR165WatchView/&lt;&gt;loadMaxHr&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="7" lineNum="615" parent="globals/FR165WatchView" pc="268436021" symbol="&lt;globals/FR165WatchView/&lt;&gt;loadMaxHr&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="8" lineNum="376" parent="globals/FR165WatchView" pc="268436038" symbol="&lt;globals/FR165WatchView/&lt;&gt;drawSparkline&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="8" lineNum="378" parent="globals/FR165WatchView" pc="268436041" symbol="&lt;globals/FR165WatchView/&lt;&gt;drawSparkline&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="8" lineNum="379" parent="globals/FR165WatchView" pc="268436054" symbol="&lt;globals/FR165WatchView/&lt;&gt;drawSparkline&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="8" lineNum="380" parent="globals/FR165WatchView" pc="268436062" symbol="&lt;globals/FR165WatchView/&lt;&gt;drawSparkline&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="8" lineNum="381" parent="globals/FR165WatchView" pc="268436074" symbol="&lt;globals/FR165WatchView/&lt;&gt;drawSparkline&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="8" lineNum="382" parent="globals/FR165WatchView" pc="268436090" symbol="&lt;globals/FR165WatchView/&lt;&gt;drawSparkline&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="8" lineNum="383" parent="globals/FR165WatchView" pc="268436123" symbol="&lt;globals/FR165WatchView/&lt;&gt;drawSparkline&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="8" lineNum="386" parent="globals/FR165WatchView" pc="268436127" symbol="&lt;globals/FR165WatchView/&lt;&gt;drawSparkline&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="8" lineNum="387" parent="globals/FR165WatchView" pc="268436136" symbol="&lt;globals/FR165WatchView/&lt;&gt;drawSparkline&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="8" lineNum="388" parent="globals/FR165WatchView" pc="268436145" symbol="&lt;globals/FR165WatchView/&lt;&gt;drawSparkline&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="8" lineNum="389" parent="globals/FR165WatchView" pc="268436157" symbol="&lt;globals/FR165WatchView/&lt;&gt;drawSparkline&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="8" lineNum="390" parent="globals/FR165WatchView" pc="268436167" symbol="&lt;globals/FR165WatchView/&lt;&gt;drawSparkline&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="8" lineNum="390" parent="globals/FR165WatchView" pc="268436175" symbol="&lt;globals/FR165WatchView/&lt;&gt;drawSparkline&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="8" lineNum="391" parent="globals/FR165WatchView" pc="268436182" symbol="&lt;globals/FR165WatchView/&lt;&gt;drawSparkline&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="8" lineNum="391" parent="globals/FR165WatchView" pc="268436190" symbol="&lt;globals/FR165WatchView/&lt;&gt;drawSparkline&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="8" lineNum="393" parent="globals/FR165WatchView" pc="268436207" symbol="&lt;globals/FR165WatchView/&lt;&gt;drawSparkline&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="8" lineNum="394" parent="globals/FR165WatchView" pc="268436214" symbol="&lt;globals/FR165WatchView/&lt;&gt;drawSparkline&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="8" lineNum="394" parent="globals/FR165WatchView" pc="268436222" symbol="&lt;globals/FR165WatchView/&lt;&gt;drawSparkline&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="8" lineNum="395" parent="globals/FR165WatchView" pc="268436229" symbol="&lt;globals/FR165WatchView/&lt;&gt;drawSparkline&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="8" lineNum="397" parent="globals/FR165WatchView" pc="268436239" symbol="&lt;globals/FR165WatchView/&lt;&gt;drawSparkline&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="8" lineNum="398" parent="globals/FR165WatchView" pc="268436251" symbol="&lt;globals/FR165WatchView/&lt;&gt;drawSparkline&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="8" lineNum="400" parent="globals/FR165WatchView" pc="268436268" symbol="&lt;globals/FR165WatchView/&lt;&gt;drawSparkline&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="8" lineNum="401" parent="globals/FR165WatchView" pc="268436272" symbol="&lt;globals/FR165WatchView/&lt;&gt;drawSparkline&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="8" lineNum="402" parent="globals/FR165WatchView" pc="268436282" symbol="&lt;globals/FR165WatchView/&lt;&gt;drawSparkline&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="8" lineNum="403" parent="globals/FR165WatchView" pc="268436293" symbol="&lt;globals/FR165WatchView/&lt;&gt;drawSparkline&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="8" lineNum="404" parent="globals/FR165WatchView" pc="268436309" symbol="&lt;globals/FR165WatchView/&lt;&gt;drawSparkline&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="8" lineNum="405" parent="globals/FR165WatchView" pc="268436340" symbol="&lt;globals/FR165WatchView/&lt;&gt;drawSparkline&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="8" lineNum="406" parent="globals/FR165WatchView" pc="268436347" symbol="&lt;globals/FR165WatchView/&lt;&gt;drawSparkline&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="8" lineNum="408" parent="globals/FR165WatchView" pc="268436368" symbol="&lt;globals/FR165WatchView/&lt;&gt;drawSparkline&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="8" lineNum="409" parent="globals/FR165WatchView" pc="268436372" symbol="&lt;globals/FR165WatchView/&lt;&gt;drawSparkline&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="8" lineNum="412" parent="globals/FR165WatchView" pc="268436386" symbol="&lt;globals/FR165WatchView/&lt;&gt;drawSparkline&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="8" lineNum="413" parent="globals/FR165WatchView" pc="268436403" symbol="&lt;globals/FR165WatchView/&lt;&gt;drawSparkline&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="8" lineNum="414" parent="globals/FR165WatchView" pc="268436419" symbol="&lt;globals/FR165WatchView/&lt;&gt;drawSparkline&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="9" lineNum="511" parent="globals/FR165WatchView" pc="268436432" symbol="&lt;globals/FR165WatchView/&lt;&gt;dim&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="9" lineNum="512" parent="globals/FR165WatchView" pc="268436435" symbol="&lt;globals/FR165WatchView/&lt;&gt;dim&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="9" lineNum="513" parent="globals/FR165WatchView" pc="268436452" symbol="&lt;globals/FR165WatchView/&lt;&gt;dim&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="9" lineNum="514" parent="globals/FR165WatchView" pc="268436469" symbol="&lt;globals/FR165WatchView/&lt;&gt;dim&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="9" lineNum="515" parent="globals/FR165WatchView" pc="268436483" symbol="&lt;globals/FR165WatchView/&lt;&gt;dim&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="10" lineNum="500" parent="globals/FR165WatchView" pc="268436498" symbol="&lt;globals/FR165WatchView/&lt;&gt;barColor&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="10" lineNum="501" parent="globals/FR165WatchView" pc="268436500" symbol="&lt;globals/FR165WatchView/&lt;&gt;barColor&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="10" lineNum="501" parent="globals/FR165WatchView" pc="268436507" symbol="&lt;globals/FR165WatchView/&lt;&gt;barColor&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="10" lineNum="502" parent="globals/FR165WatchView" pc="268436516" symbol="&lt;globals/FR165WatchView/&lt;&gt;barColor&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="10" lineNum="502" parent="globals/FR165WatchView" pc="268436524" symbol="&lt;globals/FR165WatchView/&lt;&gt;barColor&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="10" lineNum="503" parent="globals/FR165WatchView" pc="268436533" symbol="&lt;globals/FR165WatchView/&lt;&gt;barColor&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="10" lineNum="503" parent="globals/FR165WatchView" pc="268436541" symbol="&lt;globals/FR165WatchView/&lt;&gt;barColor&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="10" lineNum="504" parent="globals/FR165WatchView" pc="268436550" symbol="&lt;globals/FR165WatchView/&lt;&gt;barColor&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="10" lineNum="504" parent="globals/FR165WatchView" pc="268436558" symbol="&lt;globals/FR165WatchView/&lt;&gt;barColor&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="10" lineNum="505" parent="globals/FR165WatchView" pc="268436566" symbol="&lt;globals/FR165WatchView/&lt;&gt;barColor&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="10" lineNum="505" parent="globals/FR165WatchView" pc="268436574" symbol="&lt;globals/FR165WatchView/&lt;&gt;barColor&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="10" lineNum="506" parent="globals/FR165WatchView" pc="268436582" symbol="&lt;globals/FR165WatchView/&lt;&gt;barColor&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="10" lineNum="506" parent="globals/FR165WatchView" pc="268436590" symbol="&lt;globals/FR165WatchView/&lt;&gt;barColor&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="10" lineNum="507" parent="globals/FR165WatchView" pc="268436598" symbol="&lt;globals/FR165WatchView/&lt;&gt;barColor&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="11" lineNum="248" parent="globals/FR165WatchView" pc="268436604" symbol="&lt;globals/FR165WatchView/&lt;&gt;hrColor&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="11" lineNum="249" parent="globals/FR165WatchView" pc="268436606" symbol="&lt;globals/FR165WatchView/&lt;&gt;hrColor&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="11" lineNum="249" parent="globals/FR165WatchView" pc="268436617" symbol="&lt;globals/FR165WatchView/&lt;&gt;hrColor&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="11" lineNum="250" parent="globals/FR165WatchView" pc="268436625" symbol="&lt;globals/FR165WatchView/&lt;&gt;hrColor&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="11" lineNum="250" parent="globals/FR165WatchView" pc="268436636" symbol="&lt;globals/FR165WatchView/&lt;&gt;hrColor&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="11" lineNum="251" parent="globals/FR165WatchView" pc="268436644" symbol="&lt;globals/FR165WatchView/&lt;&gt;hrColor&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="11" lineNum="251" parent="globals/FR165WatchView" pc="268436655" symbol="&lt;globals/FR165WatchView/&lt;&gt;hrColor&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="11" lineNum="252" parent="globals/FR165WatchView" pc="268436664" symbol="&lt;globals/FR165WatchView/&lt;&gt;hrColor&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="12" lineNum="216" parent="globals/FR165WatchView" pc="268436670" symbol="&lt;globals/FR165WatchView/&lt;&gt;drawRingArc&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="12" lineNum="219" parent="globals/FR165WatchView" pc="268436673" symbol="&lt;globals/FR165WatchView/&lt;&gt;drawRingArc&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="12" lineNum="221" parent="globals/FR165WatchView" pc="268436687" symbol="&lt;globals/FR165WatchView/&lt;&gt;drawRingArc&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="12" lineNum="222" parent="globals/FR165WatchView" pc="268436696" symbol="&lt;globals/FR165WatchView/&lt;&gt;drawRingArc&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="12" lineNum="223" parent="globals/FR165WatchView" pc="268436705" symbol="&lt;globals/FR165WatchView/&lt;&gt;drawRingArc&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="12" lineNum="224" parent="globals/FR165WatchView" pc="268436712" symbol="&lt;globals/FR165WatchView/&lt;&gt;drawRingArc&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="12" lineNum="224" parent="globals/FR165WatchView" pc="268436719" symbol="&lt;globals/FR165WatchView/&lt;&gt;drawRingArc&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="12" lineNum="225" parent="globals/FR165WatchView" pc="268436723" symbol="&lt;globals/FR165WatchView/&lt;&gt;drawRingArc&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="12" lineNum="226" parent="globals/FR165WatchView" pc="268436732" symbol="&lt;globals/FR165WatchView/&lt;&gt;drawRingArc&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="12" lineNum="227" parent="globals/FR165WatchView" pc="268436756" symbol="&lt;globals/FR165WatchView/&lt;&gt;drawRingArc&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="12" lineNum="231" parent="globals/FR165WatchView" pc="268436760" symbol="&lt;globals/FR165WatchView/&lt;&gt;drawRingArc&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="12" lineNum="232" parent="globals/FR165WatchView" pc="268436768" symbol="&lt;globals/FR165WatchView/&lt;&gt;drawRingArc&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="12" lineNum="232" parent="globals/FR165WatchView" pc="268436775" symbol="&lt;globals/FR165WatchView/&lt;&gt;drawRingArc&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="12" lineNum="233" parent="globals/FR165WatchView" pc="268436786" symbol="&lt;globals/FR165WatchView/&lt;&gt;drawRingArc&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="13" lineNum="126" parent="globals/FR165WatchView" pc="268436813" symbol="&lt;globals/FR165WatchView/&lt;&gt;collectData&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="13" lineNum="127" parent="globals/FR165WatchView" pc="268436816" symbol="&lt;globals/FR165WatchView/&lt;&gt;collectData&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="13" lineNum="128" parent="globals/FR165WatchView" pc="268436828" symbol="&lt;globals/FR165WatchView/&lt;&gt;collectData&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="13" lineNum="129" parent="globals/FR165WatchView" pc="268436841" symbol="&lt;globals/FR165WatchView/&lt;&gt;collectData&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="13" lineNum="132" parent="globals/FR165WatchView" pc="268436854" symbol="&lt;globals/FR165WatchView/&lt;&gt;collectData&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="13" lineNum="133" parent="globals/FR165WatchView" pc="268436866" symbol="&lt;globals/FR165WatchView/&lt;&gt;collectData&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="13" lineNum="134" parent="globals/FR165WatchView" pc="268436872" symbol="&lt;globals/FR165WatchView/&lt;&gt;collectData&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="13" lineNum="135" parent="globals/FR165WatchView" pc="268436881" symbol="&lt;globals/FR165WatchView/&lt;&gt;collectData&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="13" lineNum="135" parent="globals/FR165WatchView" pc="268436887" symbol="&lt;globals/FR165WatchView/&lt;&gt;collectData&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="13" lineNum="137" parent="globals/FR165WatchView" pc="268436908" symbol="&lt;globals/FR165WatchView/&lt;&gt;collectData&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="13" lineNum="141" parent="globals/FR165WatchView" pc="268436924" symbol="&lt;globals/FR165WatchView/&lt;&gt;collectData&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="13" lineNum="143" parent="globals/FR165WatchView" pc="268436927" symbol="&lt;globals/FR165WatchView/&lt;&gt;collectData&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="13" lineNum="144" parent="globals/FR165WatchView" pc="268436939" symbol="&lt;globals/FR165WatchView/&lt;&gt;collectData&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="13" lineNum="145" parent="globals/FR165WatchView" pc="268436945" symbol="&lt;globals/FR165WatchView/&lt;&gt;collectData&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="13" lineNum="146" parent="globals/FR165WatchView" pc="268436954" symbol="&lt;globals/FR165WatchView/&lt;&gt;collectData&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="13" lineNum="146" parent="globals/FR165WatchView" pc="268436967" symbol="&lt;globals/FR165WatchView/&lt;&gt;collectData&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="13" lineNum="148" parent="globals/FR165WatchView" pc="268436983" symbol="&lt;globals/FR165WatchView/&lt;&gt;collectData&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="13" lineNum="151" parent="globals/FR165WatchView" pc="268436999" symbol="&lt;globals/FR165WatchView/&lt;&gt;collectData&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="13" lineNum="153" parent="globals/FR165WatchView" pc="268437008" symbol="&lt;globals/FR165WatchView/&lt;&gt;collectData&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="13" lineNum="154" parent="globals/FR165WatchView" pc="268437025" symbol="&lt;globals/FR165WatchView/&lt;&gt;collectData&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="13" lineNum="155" parent="globals/FR165WatchView" pc="268437031" symbol="&lt;globals/FR165WatchView/&lt;&gt;collectData&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="13" lineNum="156" parent="globals/FR165WatchView" pc="268437041" symbol="&lt;globals/FR165WatchView/&lt;&gt;collectData&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="13" lineNum="157" parent="globals/FR165WatchView" pc="268437047" symbol="&lt;globals/FR165WatchView/&lt;&gt;collectData&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="13" lineNum="158" parent="globals/FR165WatchView" pc="268437056" symbol="&lt;globals/FR165WatchView/&lt;&gt;collectData&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="13" lineNum="159" parent="globals/FR165WatchView" pc="268437079" symbol="&lt;globals/FR165WatchView/&lt;&gt;collectData&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="13" lineNum="160" parent="globals/FR165WatchView" pc="268437095" symbol="&lt;globals/FR165WatchView/&lt;&gt;collectData&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="13" lineNum="162" parent="globals/FR165WatchView" pc="268437102" symbol="&lt;globals/FR165WatchView/&lt;&gt;collectData&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="13" lineNum="165" parent="globals/FR165WatchView" pc="268437124" symbol="&lt;globals/FR165WatchView/&lt;&gt;collectData&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="13" lineNum="169" parent="globals/FR165WatchView" pc="268437140" symbol="&lt;globals/FR165WatchView/&lt;&gt;collectData&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="13" lineNum="169" parent="globals/FR165WatchView" pc="268437147" symbol="&lt;globals/FR165WatchView/&lt;&gt;collectData&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="13" lineNum="171" parent="globals/FR165WatchView" pc="268437159" symbol="&lt;globals/FR165WatchView/&lt;&gt;collectData&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="14" lineNum="306" parent="globals/FR165WatchView" pc="268437167" symbol="&lt;globals/FR165WatchView/&lt;&gt;drawClock&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="14" lineNum="307" parent="globals/FR165WatchView" pc="268437170" symbol="&lt;globals/FR165WatchView/&lt;&gt;drawClock&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="14" lineNum="308" parent="globals/FR165WatchView" pc="268437182" symbol="&lt;globals/FR165WatchView/&lt;&gt;drawClock&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="14" lineNum="309" parent="globals/FR165WatchView" pc="268437199" symbol="&lt;globals/FR165WatchView/&lt;&gt;drawClock&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="14" lineNum="312" parent="globals/FR165WatchView" pc="268437203" symbol="&lt;globals/FR165WatchView/&lt;&gt;drawClock&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="14" lineNum="313" parent="globals/FR165WatchView" pc="268437210" symbol="&lt;globals/FR165WatchView/&lt;&gt;drawClock&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="14" lineNum="314" parent="globals/FR165WatchView" pc="268437215" symbol="&lt;globals/FR165WatchView/&lt;&gt;drawClock&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="14" lineNum="316" parent="globals/FR165WatchView" pc="268437265" symbol="&lt;globals/FR165WatchView/&lt;&gt;drawClock&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="14" lineNum="317" parent="globals/FR165WatchView" pc="268437276" symbol="&lt;globals/FR165WatchView/&lt;&gt;drawClock&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="14" lineNum="317" parent="globals/FR165WatchView" pc="268437283" symbol="&lt;globals/FR165WatchView/&lt;&gt;drawClock&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="14" lineNum="318" parent="globals/FR165WatchView" pc="268437290" symbol="&lt;globals/FR165WatchView/&lt;&gt;drawClock&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="14" lineNum="319" parent="globals/FR165WatchView" pc="268437332" symbol="&lt;globals/FR165WatchView/&lt;&gt;drawClock&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="14" lineNum="322" parent="globals/FR165WatchView" pc="268437359" symbol="&lt;globals/FR165WatchView/&lt;&gt;drawClock&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="14" lineNum="323" parent="globals/FR165WatchView" pc="268437374" symbol="&lt;globals/FR165WatchView/&lt;&gt;drawClock&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="14" lineNum="325" parent="globals/FR165WatchView" pc="268437394" symbol="&lt;globals/FR165WatchView/&lt;&gt;drawClock&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="14" lineNum="326" parent="globals/FR165WatchView" pc="268437411" symbol="&lt;globals/FR165WatchView/&lt;&gt;drawClock&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="14" lineNum="329" parent="globals/FR165WatchView" pc="268437435" symbol="&lt;globals/FR165WatchView/&lt;&gt;drawClock&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="14" lineNum="330" parent="globals/FR165WatchView" pc="268437447" symbol="&lt;globals/FR165WatchView/&lt;&gt;drawClock&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="14" lineNum="331" parent="globals/FR165WatchView" pc="268437464" symbol="&lt;globals/FR165WatchView/&lt;&gt;drawClock&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="15" lineNum="457" parent="globals/FR165WatchView" pc="268437500" symbol="&lt;globals/FR165WatchView/&lt;&gt;drawWeekChart&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="15" lineNum="458" parent="globals/FR165WatchView" pc="268437503" symbol="&lt;globals/FR165WatchView/&lt;&gt;drawWeekChart&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="15" lineNum="459" parent="globals/FR165WatchView" pc="268437507" symbol="&lt;globals/FR165WatchView/&lt;&gt;drawWeekChart&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="15" lineNum="460" parent="globals/FR165WatchView" pc="268437511" symbol="&lt;globals/FR165WatchView/&lt;&gt;drawWeekChart&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="15" lineNum="461" parent="globals/FR165WatchView" pc="268437524" symbol="&lt;globals/FR165WatchView/&lt;&gt;drawWeekChart&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="15" lineNum="463" parent="globals/FR165WatchView" pc="268437535" symbol="&lt;globals/FR165WatchView/&lt;&gt;drawWeekChart&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="15" lineNum="464" parent="globals/FR165WatchView" pc="268437540" symbol="&lt;globals/FR165WatchView/&lt;&gt;drawWeekChart&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="15" lineNum="465" parent="globals/FR165WatchView" pc="268437551" symbol="&lt;globals/FR165WatchView/&lt;&gt;drawWeekChart&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="15" lineNum="465" parent="globals/FR165WatchView" pc="268437565" symbol="&lt;globals/FR165WatchView/&lt;&gt;drawWeekChart&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="15" lineNum="468" parent="globals/FR165WatchView" pc="268437588" symbol="&lt;globals/FR165WatchView/&lt;&gt;drawWeekChart&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="15" lineNum="470" parent="globals/FR165WatchView" pc="268437595" symbol="&lt;globals/FR165WatchView/&lt;&gt;drawWeekChart&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="15" lineNum="471" parent="globals/FR165WatchView" pc="268437606" symbol="&lt;globals/FR165WatchView/&lt;&gt;drawWeekChart&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="15" lineNum="472" parent="globals/FR165WatchView" pc="268437616" symbol="&lt;globals/FR165WatchView/&lt;&gt;drawWeekChart&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="15" lineNum="473" parent="globals/FR165WatchView" pc="268437626" symbol="&lt;globals/FR165WatchView/&lt;&gt;drawWeekChart&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="15" lineNum="473" parent="globals/FR165WatchView" pc="268437634" symbol="&lt;globals/FR165WatchView/&lt;&gt;drawWeekChart&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="15" lineNum="475" parent="globals/FR165WatchView" pc="268437641" symbol="&lt;globals/FR165WatchView/&lt;&gt;drawWeekChart&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="15" lineNum="476" parent="globals/FR165WatchView" pc="268437654" symbol="&lt;globals/FR165WatchView/&lt;&gt;drawWeekChart&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="15" lineNum="477" parent="globals/FR165WatchView" pc="268437662" symbol="&lt;globals/FR165WatchView/&lt;&gt;drawWeekChart&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="15" lineNum="479" parent="globals/FR165WatchView" pc="268437672" symbol="&lt;globals/FR165WatchView/&lt;&gt;drawWeekChart&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="15" lineNum="481" parent="globals/FR165WatchView" pc="268437722" symbol="&lt;globals/FR165WatchView/&lt;&gt;drawWeekChart&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="15" lineNum="483" parent="globals/FR165WatchView" pc="268437742" symbol="&lt;globals/FR165WatchView/&lt;&gt;drawWeekChart&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="15" lineNum="484" parent="globals/FR165WatchView" pc="268437771" symbol="&lt;globals/FR165WatchView/&lt;&gt;drawWeekChart&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="15" lineNum="489" parent="globals/FR165WatchView" pc="268437810" symbol="&lt;globals/FR165WatchView/&lt;&gt;drawWeekChart&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="15" lineNum="490" parent="globals/FR165WatchView" pc="268437813" symbol="&lt;globals/FR165WatchView/&lt;&gt;drawWeekChart&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="15" lineNum="491" parent="globals/FR165WatchView" pc="268437824" symbol="&lt;globals/FR165WatchView/&lt;&gt;drawWeekChart&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="15" lineNum="493" parent="globals/FR165WatchView" pc="268437847" symbol="&lt;globals/FR165WatchView/&lt;&gt;drawWeekChart&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="15" lineNum="494" parent="globals/FR165WatchView" pc="268437862" symbol="&lt;globals/FR165WatchView/&lt;&gt;drawWeekChart&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="15" lineNum="495" parent="globals/FR165WatchView" pc="268437878" symbol="&lt;globals/FR165WatchView/&lt;&gt;drawWeekChart&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="16" lineNum="352" parent="globals/FR165WatchView" pc="268437924" symbol="&lt;globals/FR165WatchView/&lt;&gt;drawHeartCard&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="16" lineNum="353" parent="globals/FR165WatchView" pc="268437927" symbol="&lt;globals/FR165WatchView/&lt;&gt;drawHeartCard&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="16" lineNum="355" parent="globals/FR165WatchView" pc="268437931" symbol="&lt;globals/FR165WatchView/&lt;&gt;drawHeartCard&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="16" lineNum="356" parent="globals/FR165WatchView" pc="268437947" symbol="&lt;globals/FR165WatchView/&lt;&gt;drawHeartCard&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="16" lineNum="359" parent="globals/FR165WatchView" pc="268437970" symbol="&lt;globals/FR165WatchView/&lt;&gt;drawHeartCard&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="16" lineNum="360" parent="globals/FR165WatchView" pc="268437980" symbol="&lt;globals/FR165WatchView/&lt;&gt;drawHeartCard&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="16" lineNum="361" parent="globals/FR165WatchView" pc="268437997" symbol="&lt;globals/FR165WatchView/&lt;&gt;drawHeartCard&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="16" lineNum="364" parent="globals/FR165WatchView" pc="268438037" symbol="&lt;globals/FR165WatchView/&lt;&gt;drawHeartCard&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="16" lineNum="365" parent="globals/FR165WatchView" pc="268438053" symbol="&lt;globals/FR165WatchView/&lt;&gt;drawHeartCard&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="16" lineNum="369" parent="globals/FR165WatchView" pc="268438077" symbol="&lt;globals/FR165WatchView/&lt;&gt;drawHeartCard&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="16" lineNum="370" parent="globals/FR165WatchView" pc="268438093" symbol="&lt;globals/FR165WatchView/&lt;&gt;drawHeartCard&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="16" lineNum="373" parent="globals/FR165WatchView" pc="268438116" symbol="&lt;globals/FR165WatchView/&lt;&gt;drawHeartCard&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="17" lineNum="118" parent="globals/FR165WatchView" pc="268438137" symbol="onExitSleep"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="17" lineNum="119" parent="globals/FR165WatchView" pc="268438139" symbol="onExitSleep"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="17" lineNum="120" parent="globals/FR165WatchView" pc="268438147" symbol="onExitSleep"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="18" lineNum="87" parent="globals/FR165WatchView" pc="268438159" symbol="onShow"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="18" lineNum="88" parent="globals/FR165WatchView" pc="268438161" symbol="onShow"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="19" lineNum="83" parent="globals/FR165WatchView" pc="268438173" symbol="onLayout"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="20" lineNum="576" parent="globals/FR165WatchView" pc="268438176" symbol="&lt;globals/FR165WatchView/&lt;&gt;saveWeek&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="20" lineNum="578" parent="globals/FR165WatchView" pc="268438179" symbol="&lt;globals/FR165WatchView/&lt;&gt;saveWeek&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="20" lineNum="579" parent="globals/FR165WatchView" pc="268438202" symbol="&lt;globals/FR165WatchView/&lt;&gt;saveWeek&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="20" lineNum="580" parent="globals/FR165WatchView" pc="268438231" symbol="&lt;globals/FR165WatchView/&lt;&gt;saveWeek&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="21" lineNum="337" parent="globals/FR165WatchView" pc="268438248" symbol="&lt;globals/FR165WatchView/&lt;&gt;dateString&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="21" lineNum="338" parent="globals/FR165WatchView" pc="268438251" symbol="&lt;globals/FR165WatchView/&lt;&gt;dateString&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="21" lineNum="339" parent="globals/FR165WatchView" pc="268438276" symbol="&lt;globals/FR165WatchView/&lt;&gt;dateString&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="21" lineNum="340" parent="globals/FR165WatchView" pc="268438283" symbol="&lt;globals/FR165WatchView/&lt;&gt;dateString&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="21" lineNum="342" parent="globals/FR165WatchView" pc="268438290" symbol="&lt;globals/FR165WatchView/&lt;&gt;dateString&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="21" lineNum="343" parent="globals/FR165WatchView" pc="268438298" symbol="&lt;globals/FR165WatchView/&lt;&gt;dateString&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="21" lineNum="344" parent="globals/FR165WatchView" pc="268438309" symbol="&lt;globals/FR165WatchView/&lt;&gt;dateString&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="21" lineNum="344" parent="globals/FR165WatchView" pc="268438324" symbol="&lt;globals/FR165WatchView/&lt;&gt;dateString&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="21" lineNum="345" parent="globals/FR165WatchView" pc="268438330" symbol="&lt;globals/FR165WatchView/&lt;&gt;dateString&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="21" lineNum="345" parent="globals/FR165WatchView" pc="268438345" symbol="&lt;globals/FR165WatchView/&lt;&gt;dateString&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="21" lineNum="346" parent="globals/FR165WatchView" pc="268438351" symbol="&lt;globals/FR165WatchView/&lt;&gt;dateString&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="22" lineNum="265" parent="globals/FR165WatchView" pc="268438395" symbol="&lt;globals/FR165WatchView/&lt;&gt;drawHeader&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="22" lineNum="266" parent="globals/FR165WatchView" pc="268438398" symbol="&lt;globals/FR165WatchView/&lt;&gt;drawHeader&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="22" lineNum="267" parent="globals/FR165WatchView" pc="268438401" symbol="&lt;globals/FR165WatchView/&lt;&gt;drawHeader&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="22" lineNum="268" parent="globals/FR165WatchView" pc="268438426" symbol="&lt;globals/FR165WatchView/&lt;&gt;drawHeader&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="22" lineNum="269" parent="globals/FR165WatchView" pc="268438441" symbol="&lt;globals/FR165WatchView/&lt;&gt;drawHeader&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="22" lineNum="270" parent="globals/FR165WatchView" pc="268438445" symbol="&lt;globals/FR165WatchView/&lt;&gt;drawHeader&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="22" lineNum="271" parent="globals/FR165WatchView" pc="268438449" symbol="&lt;globals/FR165WatchView/&lt;&gt;drawHeader&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="22" lineNum="272" parent="globals/FR165WatchView" pc="268438459" symbol="&lt;globals/FR165WatchView/&lt;&gt;drawHeader&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="22" lineNum="274" parent="globals/FR165WatchView" pc="268438470" symbol="&lt;globals/FR165WatchView/&lt;&gt;drawHeader&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="22" lineNum="276" parent="globals/FR165WatchView" pc="268438489" symbol="&lt;globals/FR165WatchView/&lt;&gt;drawHeader&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="22" lineNum="277" parent="globals/FR165WatchView" pc="268438507" symbol="&lt;globals/FR165WatchView/&lt;&gt;drawHeader&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="22" lineNum="280" parent="globals/FR165WatchView" pc="268438533" symbol="&lt;globals/FR165WatchView/&lt;&gt;drawHeader&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="22" lineNum="281" parent="globals/FR165WatchView" pc="268438550" symbol="&lt;globals/FR165WatchView/&lt;&gt;drawHeader&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="23" lineNum="285" parent="globals/FR165WatchView" pc="268438577" symbol="&lt;globals/FR165WatchView/&lt;&gt;drawBatteryIcon&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="23" lineNum="287" parent="globals/FR165WatchView" pc="268438580" symbol="&lt;globals/FR165WatchView/&lt;&gt;drawBatteryIcon&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="23" lineNum="288" parent="globals/FR165WatchView" pc="268438590" symbol="&lt;globals/FR165WatchView/&lt;&gt;drawBatteryIcon&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="23" lineNum="289" parent="globals/FR165WatchView" pc="268438606" symbol="&lt;globals/FR165WatchView/&lt;&gt;drawBatteryIcon&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="23" lineNum="290" parent="globals/FR165WatchView" pc="268438618" symbol="&lt;globals/FR165WatchView/&lt;&gt;drawBatteryIcon&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="23" lineNum="291" parent="globals/FR165WatchView" pc="268438641" symbol="&lt;globals/FR165WatchView/&lt;&gt;drawBatteryIcon&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="23" lineNum="292" parent="globals/FR165WatchView" pc="268438668" symbol="&lt;globals/FR165WatchView/&lt;&gt;drawBatteryIcon&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="23" lineNum="294" parent="globals/FR165WatchView" pc="268438680" symbol="&lt;globals/FR165WatchView/&lt;&gt;drawBatteryIcon&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="23" lineNum="295" parent="globals/FR165WatchView" pc="268438687" symbol="&lt;globals/FR165WatchView/&lt;&gt;drawBatteryIcon&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="23" lineNum="296" parent="globals/FR165WatchView" pc="268438706" symbol="&lt;globals/FR165WatchView/&lt;&gt;drawBatteryIcon&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="23" lineNum="296" parent="globals/FR165WatchView" pc="268438714" symbol="&lt;globals/FR165WatchView/&lt;&gt;drawBatteryIcon&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="23" lineNum="297" parent="globals/FR165WatchView" pc="268438721" symbol="&lt;globals/FR165WatchView/&lt;&gt;drawBatteryIcon&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="23" lineNum="298" parent="globals/FR165WatchView" pc="268438728" symbol="&lt;globals/FR165WatchView/&lt;&gt;drawBatteryIcon&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="23" lineNum="299" parent="globals/FR165WatchView" pc="268438746" symbol="&lt;globals/FR165WatchView/&lt;&gt;drawBatteryIcon&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="24" lineNum="420" parent="globals/FR165WatchView" pc="268438777" symbol="&lt;globals/FR165WatchView/&lt;&gt;drawDistanceCard&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="24" lineNum="421" parent="globals/FR165WatchView" pc="268438780" symbol="&lt;globals/FR165WatchView/&lt;&gt;drawDistanceCard&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="24" lineNum="423" parent="globals/FR165WatchView" pc="268438785" symbol="&lt;globals/FR165WatchView/&lt;&gt;drawDistanceCard&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="24" lineNum="424" parent="globals/FR165WatchView" pc="268438801" symbol="&lt;globals/FR165WatchView/&lt;&gt;drawDistanceCard&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="24" lineNum="427" parent="globals/FR165WatchView" pc="268438824" symbol="&lt;globals/FR165WatchView/&lt;&gt;drawDistanceCard&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="24" lineNum="428" parent="globals/FR165WatchView" pc="268438843" symbol="&lt;globals/FR165WatchView/&lt;&gt;drawDistanceCard&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="24" lineNum="429" parent="globals/FR165WatchView" pc="268438859" symbol="&lt;globals/FR165WatchView/&lt;&gt;drawDistanceCard&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="24" lineNum="430" parent="globals/FR165WatchView" pc="268438870" symbol="&lt;globals/FR165WatchView/&lt;&gt;drawDistanceCard&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="24" lineNum="433" parent="globals/FR165WatchView" pc="268438889" symbol="&lt;globals/FR165WatchView/&lt;&gt;drawDistanceCard&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="24" lineNum="434" parent="globals/FR165WatchView" pc="268438906" symbol="&lt;globals/FR165WatchView/&lt;&gt;drawDistanceCard&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="24" lineNum="437" parent="globals/FR165WatchView" pc="268438927" symbol="&lt;globals/FR165WatchView/&lt;&gt;drawDistanceCard&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="24" lineNum="438" parent="globals/FR165WatchView" pc="268438943" symbol="&lt;globals/FR165WatchView/&lt;&gt;drawDistanceCard&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="24" lineNum="442" parent="globals/FR165WatchView" pc="268438966" symbol="&lt;globals/FR165WatchView/&lt;&gt;drawDistanceCard&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="24" lineNum="443" parent="globals/FR165WatchView" pc="268438976" symbol="&lt;globals/FR165WatchView/&lt;&gt;drawDistanceCard&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="24" lineNum="443" parent="globals/FR165WatchView" pc="268438987" symbol="&lt;globals/FR165WatchView/&lt;&gt;drawDistanceCard&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="24" lineNum="444" parent="globals/FR165WatchView" pc="268438997" symbol="&lt;globals/FR165WatchView/&lt;&gt;drawDistanceCard&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="24" lineNum="445" parent="globals/FR165WatchView" pc="268439001" symbol="&lt;globals/FR165WatchView/&lt;&gt;drawDistanceCard&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="24" lineNum="446" parent="globals/FR165WatchView" pc="268439011" symbol="&lt;globals/FR165WatchView/&lt;&gt;drawDistanceCard&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="24" lineNum="447" parent="globals/FR165WatchView" pc="268439027" symbol="&lt;globals/FR165WatchView/&lt;&gt;drawDistanceCard&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="24" lineNum="448" parent="globals/FR165WatchView" pc="268439048" symbol="&lt;globals/FR165WatchView/&lt;&gt;drawDistanceCard&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="24" lineNum="449" parent="globals/FR165WatchView" pc="268439059" symbol="&lt;globals/FR165WatchView/&lt;&gt;drawDistanceCard&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="24" lineNum="450" parent="globals/FR165WatchView" pc="268439075" symbol="&lt;globals/FR165WatchView/&lt;&gt;drawDistanceCard&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="25" lineNum="113" parent="globals/FR165WatchView" pc="268439109" symbol="onEnterSleep"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="25" lineNum="114" parent="globals/FR165WatchView" pc="268439111" symbol="onEnterSleep"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="25" lineNum="115" parent="globals/FR165WatchView" pc="268439119" symbol="onEnterSleep"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="26" lineNum="255" parent="globals/FR165WatchView" pc="268439131" symbol="&lt;globals/FR165WatchView/&lt;&gt;batteryColor&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="26" lineNum="256" parent="globals/FR165WatchView" pc="268439133" symbol="&lt;globals/FR165WatchView/&lt;&gt;batteryColor&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="26" lineNum="256" parent="globals/FR165WatchView" pc="268439141" symbol="&lt;globals/FR165WatchView/&lt;&gt;batteryColor&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="26" lineNum="257" parent="globals/FR165WatchView" pc="268439149" symbol="&lt;globals/FR165WatchView/&lt;&gt;batteryColor&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="26" lineNum="257" parent="globals/FR165WatchView" pc="268439163" symbol="&lt;globals/FR165WatchView/&lt;&gt;batteryColor&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="26" lineNum="258" parent="globals/FR165WatchView" pc="268439172" symbol="&lt;globals/FR165WatchView/&lt;&gt;batteryColor&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="26" lineNum="258" parent="globals/FR165WatchView" pc="268439186" symbol="&lt;globals/FR165WatchView/&lt;&gt;batteryColor&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="26" lineNum="259" parent="globals/FR165WatchView" pc="268439195" symbol="&lt;globals/FR165WatchView/&lt;&gt;batteryColor&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="27" lineNum="584" parent="globals/FR165WatchView" pc="268439200" symbol="&lt;globals/FR165WatchView/&lt;&gt;loadWeek&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="27" lineNum="586" parent="globals/FR165WatchView" pc="268439203" symbol="&lt;globals/FR165WatchView/&lt;&gt;loadWeek&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="27" lineNum="587" parent="globals/FR165WatchView" pc="268439222" symbol="&lt;globals/FR165WatchView/&lt;&gt;loadWeek&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="27" lineNum="588" parent="globals/FR165WatchView" pc="268439237" symbol="&lt;globals/FR165WatchView/&lt;&gt;loadWeek&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="27" lineNum="589" parent="globals/FR165WatchView" pc="268439241" symbol="&lt;globals/FR165WatchView/&lt;&gt;loadWeek&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="27" lineNum="590" parent="globals/FR165WatchView" pc="268439252" symbol="&lt;globals/FR165WatchView/&lt;&gt;loadWeek&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="27" lineNum="591" parent="globals/FR165WatchView" pc="268439265" symbol="&lt;globals/FR165WatchView/&lt;&gt;loadWeek&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="27" lineNum="592" parent="globals/FR165WatchView" pc="268439272" symbol="&lt;globals/FR165WatchView/&lt;&gt;loadWeek&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="27" lineNum="593" parent="globals/FR165WatchView" pc="268439287" symbol="&lt;globals/FR165WatchView/&lt;&gt;loadWeek&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="27" lineNum="598" parent="globals/FR165WatchView" pc="268439316" symbol="&lt;globals/FR165WatchView/&lt;&gt;loadWeek&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="27" lineNum="599" parent="globals/FR165WatchView" pc="268439335" symbol="&lt;globals/FR165WatchView/&lt;&gt;loadWeek&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="27" lineNum="600" parent="globals/FR165WatchView" pc="268439350" symbol="&lt;globals/FR165WatchView/&lt;&gt;loadWeek&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="27" lineNum="602" parent="globals/FR165WatchView" pc="268439368" symbol="&lt;globals/FR165WatchView/&lt;&gt;loadWeek&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="28" lineNum="177" parent="globals/FR165WatchView" pc="268439385" symbol="&lt;globals/FR165WatchView/&lt;&gt;drawOuterGauges&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="28" lineNum="178" parent="globals/FR165WatchView" pc="268439388" symbol="&lt;globals/FR165WatchView/&lt;&gt;drawOuterGauges&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="28" lineNum="179" parent="globals/FR165WatchView" pc="268439392" symbol="&lt;globals/FR165WatchView/&lt;&gt;drawOuterGauges&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="28" lineNum="180" parent="globals/FR165WatchView" pc="268439397" symbol="&lt;globals/FR165WatchView/&lt;&gt;drawOuterGauges&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="28" lineNum="181" parent="globals/FR165WatchView" pc="268439402" symbol="&lt;globals/FR165WatchView/&lt;&gt;drawOuterGauges&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="28" lineNum="183" parent="globals/FR165WatchView" pc="268439407" symbol="&lt;globals/FR165WatchView/&lt;&gt;drawOuterGauges&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="28" lineNum="186" parent="globals/FR165WatchView" pc="268439419" symbol="&lt;globals/FR165WatchView/&lt;&gt;drawOuterGauges&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="28" lineNum="188" parent="globals/FR165WatchView" pc="268439441" symbol="&lt;globals/FR165WatchView/&lt;&gt;drawOuterGauges&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="28" lineNum="189" parent="globals/FR165WatchView" pc="268439449" symbol="&lt;globals/FR165WatchView/&lt;&gt;drawOuterGauges&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="28" lineNum="190" parent="globals/FR165WatchView" pc="268439460" symbol="&lt;globals/FR165WatchView/&lt;&gt;drawOuterGauges&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="28" lineNum="191" parent="globals/FR165WatchView" pc="268439470" symbol="&lt;globals/FR165WatchView/&lt;&gt;drawOuterGauges&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="28" lineNum="196" parent="globals/FR165WatchView" pc="268439510" symbol="&lt;globals/FR165WatchView/&lt;&gt;drawOuterGauges&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="28" lineNum="198" parent="globals/FR165WatchView" pc="268439532" symbol="&lt;globals/FR165WatchView/&lt;&gt;drawOuterGauges&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="28" lineNum="199" parent="globals/FR165WatchView" pc="268439545" symbol="&lt;globals/FR165WatchView/&lt;&gt;drawOuterGauges&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="28" lineNum="199" parent="globals/FR165WatchView" pc="268439556" symbol="&lt;globals/FR165WatchView/&lt;&gt;drawOuterGauges&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="28" lineNum="200" parent="globals/FR165WatchView" pc="268439566" symbol="&lt;globals/FR165WatchView/&lt;&gt;drawOuterGauges&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="28" lineNum="201" parent="globals/FR165WatchView" pc="268439577" symbol="&lt;globals/FR165WatchView/&lt;&gt;drawOuterGauges&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="28" lineNum="202" parent="globals/FR165WatchView" pc="268439587" symbol="&lt;globals/FR165WatchView/&lt;&gt;drawOuterGauges&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="28" lineNum="206" parent="globals/FR165WatchView" pc="268439623" symbol="&lt;globals/FR165WatchView/&lt;&gt;drawOuterGauges&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="29" lineNum="74" parent="globals/FR165WatchView" pc="268439636" symbol="initialize"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="29" lineNum="75" parent="globals/FR165WatchView" pc="268439638" symbol="initialize"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="29" lineNum="76" parent="globals/FR165WatchView" pc="268439650" symbol="initialize"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="29" lineNum="77" parent="globals/FR165WatchView" pc="268439657" symbol="initialize"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="30" lineNum="237" parent="globals/FR165WatchView" pc="268439665" symbol="&lt;globals/FR165WatchView/&lt;&gt;hrFraction&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="30" lineNum="238" parent="globals/FR165WatchView" pc="268439668" symbol="&lt;globals/FR165WatchView/&lt;&gt;hrFraction&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="30" lineNum="238" parent="globals/FR165WatchView" pc="268439678" symbol="&lt;globals/FR165WatchView/&lt;&gt;hrFraction&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="30" lineNum="239" parent="globals/FR165WatchView" pc="268439683" symbol="&lt;globals/FR165WatchView/&lt;&gt;hrFraction&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="30" lineNum="240" parent="globals/FR165WatchView" pc="268439690" symbol="&lt;globals/FR165WatchView/&lt;&gt;hrFraction&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="30" lineNum="241" parent="globals/FR165WatchView" pc="268439703" symbol="&lt;globals/FR165WatchView/&lt;&gt;hrFraction&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="30" lineNum="241" parent="globals/FR165WatchView" pc="268439714" symbol="&lt;globals/FR165WatchView/&lt;&gt;hrFraction&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="30" lineNum="242" parent="globals/FR165WatchView" pc="268439724" symbol="&lt;globals/FR165WatchView/&lt;&gt;hrFraction&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="30" lineNum="243" parent="globals/FR165WatchView" pc="268439746" symbol="&lt;globals/FR165WatchView/&lt;&gt;hrFraction&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="30" lineNum="243" parent="globals/FR165WatchView" pc="268439753" symbol="&lt;globals/FR165WatchView/&lt;&gt;hrFraction&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="30" lineNum="244" parent="globals/FR165WatchView" pc="268439759" symbol="&lt;globals/FR165WatchView/&lt;&gt;hrFraction&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="30" lineNum="244" parent="globals/FR165WatchView" pc="268439770" symbol="&lt;globals/FR165WatchView/&lt;&gt;hrFraction&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="30" lineNum="245" parent="globals/FR165WatchView" pc="268439780" symbol="&lt;globals/FR165WatchView/&lt;&gt;hrFraction&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="31" lineNum="91" parent="globals/FR165WatchView" pc="268439783" symbol="onUpdate"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="31" lineNum="92" parent="globals/FR165WatchView" pc="268439785" symbol="onUpdate"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="31" lineNum="93" parent="globals/FR165WatchView" pc="268439797" symbol="onUpdate"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="31" lineNum="97" parent="globals/FR165WatchView" pc="268439805" symbol="onUpdate"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="31" lineNum="98" parent="globals/FR165WatchView" pc="268439813" symbol="onUpdate"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="31" lineNum="101" parent="globals/FR165WatchView" pc="268439817" symbol="onUpdate"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="31" lineNum="103" parent="globals/FR165WatchView" pc="268439824" symbol="onUpdate"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="31" lineNum="105" parent="globals/FR165WatchView" pc="268439835" symbol="onUpdate"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="31" lineNum="106" parent="globals/FR165WatchView" pc="268439846" symbol="onUpdate"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="31" lineNum="107" parent="globals/FR165WatchView" pc="268439857" symbol="onUpdate"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="31" lineNum="108" parent="globals/FR165WatchView" pc="268439868" symbol="onUpdate"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="31" lineNum="109" parent="globals/FR165WatchView" pc="268439879" symbol="onUpdate"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="31" lineNum="110" parent="globals/FR165WatchView" pc="268439890" symbol="onUpdate"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="32" lineNum="563" parent="globals/FR165WatchView" pc="268439902" symbol="&lt;globals/FR165WatchView/&lt;&gt;dayDiff&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="32" lineNum="564" parent="globals/FR165WatchView" pc="268439905" symbol="&lt;globals/FR165WatchView/&lt;&gt;dayDiff&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="32" lineNum="565" parent="globals/FR165WatchView" pc="268439913" symbol="&lt;globals/FR165WatchView/&lt;&gt;dayDiff&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="32" lineNum="566" parent="globals/FR165WatchView" pc="268439924" symbol="&lt;globals/FR165WatchView/&lt;&gt;dayDiff&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="32" lineNum="567" parent="globals/FR165WatchView" pc="268439931" symbol="&lt;globals/FR165WatchView/&lt;&gt;dayDiff&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="32" lineNum="568" parent="globals/FR165WatchView" pc="268439939" symbol="&lt;globals/FR165WatchView/&lt;&gt;dayDiff&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="32" lineNum="569" parent="globals/FR165WatchView" pc="268439950" symbol="&lt;globals/FR165WatchView/&lt;&gt;dayDiff&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="32" lineNum="571" parent="globals/FR165WatchView" pc="268439957" symbol="&lt;globals/FR165WatchView/&lt;&gt;dayDiff&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="32" lineNum="572" parent="globals/FR165WatchView" pc="268440000" symbol="&lt;globals/FR165WatchView/&lt;&gt;dayDiff&gt;"/>
+        <entry filename="C:\\Users\\ASUS\\OneDrive\\Documents\\Default Project\\FR165ResourceWatch\\source\\FR165WatchView.mc" id="32" lineNum="573" parent="globals/FR165WatchView" pc="268440043" symbol="&lt;globals/FR165WatchView/&lt;&gt;dayDiff&gt;"/>
+    </pcToLineNum>
+    <symbolTable>
+        <entry id="8388639" module="true" symbol="Graphics"/>
+        <entry field="true" id="13" symbol="&lt;globals/FR165WatchView/&lt;&gt;_sleeping&gt;"/>
+        <entry id="35" method="true" symbol="&lt;globals/FR165WatchView/&lt;&gt;loadWeek&gt;"/>
+        <entry id="8388632" method="true" symbol="&lt;init&gt;"/>
+        <entry field="true" id="46" symbol="Steps"/>
+        <entry id="37" method="true" symbol="&lt;globals/FR165WatchView/&lt;&gt;updateWeek&gt;"/>
+        <entry field="true" id="41" symbol="Bpm"/>
+        <entry field="true" id="8388938" symbol="month"/>
+        <entry id="33" method="true" symbol="&lt;globals/FR165WatchView/&lt;&gt;hrFraction&gt;"/>
+        <entry field="true" id="8" symbol="&lt;globals/FR165WatchView/&lt;&gt;_charging&gt;"/>
+        <entry id="17" method="true" symbol="&lt;globals/FR165WatchView/&lt;&gt;barColor&gt;"/>
+        <entry id="8388924" module="true" symbol="Gregorian"/>
+        <entry id="8388647" module="true" symbol="UserProfile"/>
+        <entry field="true" id="8388611" module="true" symbol="Toybox"/>
+        <entry id="30" method="true" symbol="&lt;globals/FR165WatchView/&lt;&gt;drawSparkline&gt;"/>
+        <entry field="true" id="40" symbol="AppName"/>
+        <entry id="8388633" module="true" symbol="ActivityMonitor"/>
+        <entry id="34" method="true" symbol="&lt;globals/FR165WatchView/&lt;&gt;loadMaxHr&gt;"/>
+        <entry id="4" module="true" symbol="globals/Rez/Strings"/>
+        <entry id="8388631" module="true" symbol="Activity"/>
+        <entry field="true" id="42" symbol="Distance"/>
+        <entry id="8388648" module="true" symbol="WatchUi"/>
+        <entry id="2" module="true" symbol="globals/Rez"/>
+        <entry field="true" id="45" symbol="SevenDays"/>
+        <entry field="true" id="9" symbol="&lt;globals/FR165WatchView/&lt;&gt;_distM&gt;"/>
+        <entry field="true" id="7" symbol="&lt;globals/FR165WatchView/&lt;&gt;_battery&gt;"/>
+        <entry id="36" method="true" symbol="&lt;globals/FR165WatchView/&lt;&gt;saveWeek&gt;"/>
+        <entry id="8389124" method="true" symbol="onUpdate"/>
+        <entry id="27" method="true" symbol="&lt;globals/FR165WatchView/&lt;&gt;drawHeartCard&gt;"/>
+        <entry id="5" object="true" symbol="FR165WatchApp"/>
+        <entry id="8388771" module="true" object="true" symbol="Drawables"/>
+        <entry id="24" method="true" symbol="&lt;globals/FR165WatchView/&lt;&gt;drawClock&gt;"/>
+        <entry id="8389122" method="true" symbol="onLayout"/>
+        <entry id="8389376" method="true" symbol="onEnterSleep"/>
+        <entry id="25" method="true" symbol="&lt;globals/FR165WatchView/&lt;&gt;drawDistanceCard&gt;"/>
+        <entry id="19" method="true" symbol="&lt;globals/FR165WatchView/&lt;&gt;collectData&gt;"/>
+        <entry field="true" id="11" symbol="&lt;globals/FR165WatchView/&lt;&gt;_hrSeries&gt;"/>
+        <entry id="23" method="true" symbol="&lt;globals/FR165WatchView/&lt;&gt;drawBatteryIcon&gt;"/>
+        <entry id="3" module="true" symbol="globals/Rez/Drawables"/>
+        <entry field="true" id="15" symbol="&lt;globals/FR165WatchView/&lt;&gt;_weekKey&gt;"/>
+        <entry id="22" method="true" symbol="&lt;globals/FR165WatchView/&lt;&gt;dim&gt;"/>
+        <entry id="29" method="true" symbol="&lt;globals/FR165WatchView/&lt;&gt;drawRingArc&gt;"/>
+        <entry field="true" id="44" symbol="Km"/>
+        <entry id="21" method="true" symbol="&lt;globals/FR165WatchView/&lt;&gt;dayDiff&gt;"/>
+        <entry field="true" id="43" symbol="Hr"/>
+        <entry id="8389377" method="true" symbol="onExitSleep"/>
+        <entry id="8388644" module="true" symbol="System"/>
+        <entry id="8388645" module="true" symbol="Time"/>
+        <entry id="8388769" module="true" object="true" symbol="Rez"/>
+        <entry id="16" symbol="&lt;globals/FR165WatchView/&lt;&gt;_weekM&gt;"/>
+        <entry field="true" id="12" symbol="&lt;globals/FR165WatchView/&lt;&gt;_maxHr&gt;"/>
+        <entry id="8388640" module="true" symbol="Lang"/>
+        <entry field="true" id="38" symbol="LauncherIcon"/>
+        <entry id="8388610" symbol="statics"/>
+        <entry id="8389123" method="true" symbol="onShow"/>
+        <entry field="true" id="39" symbol="Active"/>
+        <entry id="28" method="true" symbol="&lt;globals/FR165WatchView/&lt;&gt;drawOuterGauges&gt;"/>
+        <entry id="8389350" module="true" symbol="globals"/>
+        <entry id="8388770" module="true" object="true" symbol="Strings"/>
+        <entry id="8388702" method="true" symbol="initialize"/>
+        <entry id="18" method="true" symbol="&lt;globals/FR165WatchView/&lt;&gt;batteryColor&gt;"/>
+        <entry id="8389280" method="true" symbol="getInitialView"/>
+        <entry field="true" id="8388939" symbol="day"/>
+        <entry field="true" id="14" symbol="&lt;globals/FR165WatchView/&lt;&gt;_weekCol&gt;"/>
+        <entry id="31" method="true" symbol="&lt;globals/FR165WatchView/&lt;&gt;drawWeekChart&gt;"/>
+        <entry field="true" id="8388940" symbol="year"/>
+        <entry id="6" object="true" symbol="FR165WatchView"/>
+        <entry id="20" method="true" symbol="&lt;globals/FR165WatchView/&lt;&gt;dateString&gt;"/>
+        <entry id="26" method="true" symbol="&lt;globals/FR165WatchView/&lt;&gt;drawHeader&gt;"/>
+        <entry field="true" id="10" symbol="&lt;globals/FR165WatchView/&lt;&gt;_hr&gt;"/>
+        <entry id="32" method="true" symbol="&lt;globals/FR165WatchView/&lt;&gt;hrColor&gt;"/>
+        <entry id="8388635" module="true" symbol="Application"/>
+    </symbolTable>
+    <localVars>
+        <entry endPc="268435939" name="info" stackId="1" startPc="268435559"/>
+        <entry endPc="268435939" name="key" stackId="2" startPc="268435559"/>
+        <entry endPc="268435939" name="col" stackId="3" startPc="268435559"/>
+        <entry endPc="268435870" name="days" stackId="4" startPc="268435690"/>
+        <entry endPc="268435751" name="i" stackId="5" startPc="268435733"/>
+        <entry endPc="268435797" name="i" stackId="6" startPc="268435769"/>
+        <entry endPc="268435831" name="j" stackId="7" startPc="268435813"/>
+        <entry endPc="268435939" name="delta" stackId="8" startPc="268435559"/>
+        <entry endPc="268436014" name="zones" stackId="1" startPc="268435944"/>
+        <entry endPc="268436011" name="m" stackId="2" startPc="268435979"/>
+        <entry endPc="268436031" name="e" stackId="3" startPc="268436021"/>
+        <entry arg="true" endPc="268436431" name="dc" stackId="1" startPc="268436038"/>
+        <entry arg="true" endPc="268436431" name="x" stackId="2" startPc="268436038"/>
+        <entry arg="true" endPc="268436431" name="y" stackId="3" startPc="268436038"/>
+        <entry arg="true" endPc="268436431" name="w" stackId="4" startPc="268436038"/>
+        <entry arg="true" endPc="268436431" name="h" stackId="5" startPc="268436038"/>
+        <entry endPc="268436430" name="n" stackId="6" startPc="268436041"/>
+        <entry endPc="268436430" name="mn" stackId="7" startPc="268436041"/>
+        <entry endPc="268436430" name="mx" stackId="8" startPc="268436041"/>
+        <entry endPc="268436206" name="i" stackId="9" startPc="268436157"/>
+        <entry endPc="268436196" name="v" stackId="10" startPc="268436157"/>
+        <entry endPc="268436430" name="range" stackId="11" startPc="268436041"/>
+        <entry endPc="268436430" name="mid" stackId="12" startPc="268436041"/>
+        <entry endPc="268436430" name="prevX" stackId="13" startPc="268436041"/>
+        <entry endPc="268436430" name="prevY" stackId="14" startPc="268436041"/>
+        <entry endPc="268436385" name="i" stackId="15" startPc="268436293"/>
+        <entry endPc="268436375" name="px" stackId="16" startPc="268436293"/>
+        <entry endPc="268436375" name="py" stackId="17" startPc="268436293"/>
+        <entry arg="true" endPc="268436497" name="color" stackId="1" startPc="268436432"/>
+        <entry arg="true" endPc="268436497" name="pct" stackId="2" startPc="268436432"/>
+        <entry endPc="268436497" name="r" stackId="3" startPc="268436435"/>
+        <entry endPc="268436497" name="g" stackId="4" startPc="268436435"/>
+        <entry endPc="268436497" name="b" stackId="5" startPc="268436435"/>
+        <entry arg="true" endPc="268436603" name="idx" stackId="1" startPc="268436498"/>
+        <entry arg="true" endPc="268436669" name="frac" stackId="1" startPc="268436604"/>
+        <entry arg="true" endPc="268436812" name="dc" stackId="1" startPc="268436670"/>
+        <entry arg="true" endPc="268436812" name="radius" stackId="2" startPc="268436670"/>
+        <entry arg="true" endPc="268436812" name="color" stackId="3" startPc="268436670"/>
+        <entry arg="true" endPc="268436812" name="startDeg" stackId="4" startPc="268436670"/>
+        <entry arg="true" endPc="268436812" name="endDeg" stackId="5" startPc="268436670"/>
+        <entry endPc="268436811" name="s" stackId="6" startPc="268436673"/>
+        <entry endPc="268436811" name="e" stackId="7" startPc="268436673"/>
+        <entry endPc="268436811" name="sweep" stackId="8" startPc="268436673"/>
+        <entry endPc="268436811" name="apiStart" stackId="9" startPc="268436673"/>
+        <entry endPc="268437165" name="stats" stackId="1" startPc="268436816"/>
+        <entry endPc="268436901" name="mon" stackId="2" startPc="268436854"/>
+        <entry endPc="268436898" name="d" stackId="3" startPc="268436872"/>
+        <entry endPc="268436918" name="e" stackId="4" startPc="268436908"/>
+        <entry endPc="268437165" name="hr" stackId="5" startPc="268436816"/>
+        <entry endPc="268436976" name="act" stackId="6" startPc="268436927"/>
+        <entry endPc="268436973" name="cur" stackId="7" startPc="268436945"/>
+        <entry endPc="268436993" name="e" stackId="8" startPc="268436983"/>
+        <entry endPc="268437117" name="it" stackId="9" startPc="268437008"/>
+        <entry endPc="268437114" name="sample" stackId="10" startPc="268437031"/>
+        <entry endPc="268437111" name="v" stackId="11" startPc="268437047"/>
+        <entry endPc="268437134" name="e" stackId="12" startPc="268437124"/>
+        <entry arg="true" endPc="268437499" name="dc" stackId="1" startPc="268437167"/>
+        <entry endPc="268437498" name="t" stackId="2" startPc="268437170"/>
+        <entry endPc="268437498" name="is24" stackId="3" startPc="268437170"/>
+        <entry endPc="268437498" name="font" stackId="4" startPc="268437170"/>
+        <entry endPc="268437498" name="main" stackId="5" startPc="268437170"/>
+        <entry endPc="268437498" name="suffix" stackId="6" startPc="268437170"/>
+        <entry endPc="268437358" name="h" stackId="7" startPc="268437265"/>
+        <entry endPc="268437498" name="textW" stackId="8" startPc="268437170"/>
+        <entry endPc="268437498" name="shift" stackId="9" startPc="268437170"/>
+        <entry arg="true" endPc="268437923" name="dc" stackId="1" startPc="268437500"/>
+        <entry endPc="268437922" name="barW" stackId="2" startPc="268437503"/>
+        <entry endPc="268437922" name="gap" stackId="3" startPc="268437503"/>
+        <entry endPc="268437922" name="totalW" stackId="4" startPc="268437503"/>
+        <entry endPc="268437922" name="x0" stackId="5" startPc="268437503"/>
+        <entry endPc="268437922" name="maxV" stackId="6" startPc="268437503"/>
+        <entry endPc="268437587" name="i" stackId="7" startPc="268437551"/>
+        <entry endPc="268437922" name="letters" stackId="8" startPc="268437503"/>
+        <entry endPc="268437809" name="i" stackId="9" startPc="268437606"/>
+        <entry endPc="268437799" name="v" stackId="10" startPc="268437606"/>
+        <entry endPc="268437799" name="h" stackId="11" startPc="268437606"/>
+        <entry endPc="268437799" name="bx" stackId="12" startPc="268437606"/>
+        <entry endPc="268437799" name="by" stackId="13" startPc="268437606"/>
+        <entry endPc="268437799" name="isToday" stackId="14" startPc="268437606"/>
+        <entry endPc="268437922" name="totalM" stackId="15" startPc="268437503"/>
+        <entry endPc="268437846" name="i" stackId="16" startPc="268437824"/>
+        <entry endPc="268437922" name="totalKm" stackId="17" startPc="268437503"/>
+        <entry arg="true" endPc="268438136" name="dc" stackId="1" startPc="268437924"/>
+        <entry endPc="268438135" name="x" stackId="2" startPc="268437927"/>
+        <entry endPc="268438241" name="e" stackId="1" startPc="268438231"/>
+        <entry endPc="268438394" name="now" stackId="1" startPc="268438251"/>
+        <entry endPc="268438394" name="days" stackId="2" startPc="268438251"/>
+        <entry endPc="268438394" name="months" stackId="3" startPc="268438251"/>
+        <entry endPc="268438394" name="d" stackId="4" startPc="268438251"/>
+        <entry endPc="268438394" name="m" stackId="5" startPc="268438251"/>
+        <entry arg="true" endPc="268438576" name="dc" stackId="1" startPc="268438395"/>
+        <entry endPc="268438575" name="font" stackId="2" startPc="268438398"/>
+        <entry endPc="268438575" name="label" stackId="3" startPc="268438398"/>
+        <entry endPc="268438575" name="textW" stackId="4" startPc="268438398"/>
+        <entry endPc="268438575" name="iconW" stackId="5" startPc="268438398"/>
+        <entry endPc="268438575" name="gap" stackId="6" startPc="268438398"/>
+        <entry endPc="268438575" name="totalW" stackId="7" startPc="268438398"/>
+        <entry endPc="268438575" name="x" stackId="8" startPc="268438398"/>
+        <entry arg="true" endPc="268438776" name="dc" stackId="1" startPc="268438577"/>
+        <entry arg="true" endPc="268438776" name="x" stackId="2" startPc="268438577"/>
+        <entry arg="true" endPc="268438776" name="cy" stackId="3" startPc="268438577"/>
+        <entry arg="true" endPc="268438776" name="w" stackId="4" startPc="268438577"/>
+        <entry arg="true" endPc="268438776" name="h" stackId="5" startPc="268438577"/>
+        <entry endPc="268438775" name="y" stackId="6" startPc="268438580"/>
+        <entry endPc="268438775" name="innerW" stackId="7" startPc="268438580"/>
+        <entry endPc="268438775" name="fillW" stackId="8" startPc="268438580"/>
+        <entry arg="true" endPc="268439108" name="dc" stackId="1" startPc="268438777"/>
+        <entry endPc="268439107" name="x" stackId="2" startPc="268438780"/>
+        <entry endPc="268439107" name="km" stackId="3" startPc="268438780"/>
+        <entry endPc="268439107" name="txt" stackId="4" startPc="268438780"/>
+        <entry endPc="268439107" name="frac" stackId="5" startPc="268438780"/>
+        <entry endPc="268439107" name="barW" stackId="6" startPc="268438780"/>
+        <entry endPc="268439107" name="bx" stackId="7" startPc="268438780"/>
+        <entry endPc="268439361" name="stored" stackId="1" startPc="268439203"/>
+        <entry endPc="268439312" name="arr" stackId="2" startPc="268439237"/>
+        <entry endPc="268439312" name="i" stackId="3" startPc="268439252"/>
+        <entry endPc="268439299" name="v" stackId="4" startPc="268439265"/>
+        <entry endPc="268439361" name="k" stackId="5" startPc="268439203"/>
+        <entry endPc="268439378" name="e" stackId="6" startPc="268439368"/>
+        <entry arg="true" endPc="268439635" name="dc" stackId="1" startPc="268439385"/>
+        <entry endPc="268439634" name="leftStart" stackId="2" startPc="268439388"/>
+        <entry endPc="268439634" name="leftEnd" stackId="3" startPc="268439388"/>
+        <entry endPc="268439634" name="rightStart" stackId="4" startPc="268439388"/>
+        <entry endPc="268439634" name="rightEnd" stackId="5" startPc="268439388"/>
+        <entry endPc="268439634" name="hrFrac" stackId="6" startPc="268439388"/>
+        <entry endPc="268439506" name="sweep" stackId="7" startPc="268439460"/>
+        <entry endPc="268439634" name="battFrac" stackId="8" startPc="268439388"/>
+        <entry endPc="268439619" name="bSweep" stackId="9" startPc="268439577"/>
+        <entry endPc="268439782" name="lo" stackId="1" startPc="268439668"/>
+        <entry endPc="268439782" name="hi" stackId="2" startPc="268439668"/>
+        <entry endPc="268439782" name="f" stackId="3" startPc="268439668"/>
+        <entry arg="true" endPc="268439901" name="dc" stackId="1" startPc="268439783"/>
+        <entry arg="true" endPc="268440063" name="oldKey" stackId="1" startPc="268439902"/>
+        <entry arg="true" endPc="268440063" name="newKey" stackId="2" startPc="268439902"/>
+        <entry endPc="268440063" name="oy" stackId="3" startPc="268439905"/>
+        <entry endPc="268440063" name="om" stackId="4" startPc="268439905"/>
+        <entry endPc="268440063" name="od" stackId="5" startPc="268439905"/>
+        <entry endPc="268440063" name="ny" stackId="6" startPc="268439905"/>
+        <entry endPc="268440063" name="nm" stackId="7" startPc="268439905"/>
+        <entry endPc="268440063" name="nd" stackId="8" startPc="268439905"/>
+        <entry endPc="268440063" name="a" stackId="9" startPc="268439905"/>
+        <entry endPc="268440063" name="b" stackId="10" startPc="268439905"/>
+    </localVars>
+    <deviceInfo deviceVersion="3d0fb192a2cf01699aefd0f384af3f527e5885bd" partNumber="006-B4433-00"/>
+    <annotations>
+        <annotationEntry annotation="initialized" class="Drawables" module="globals/Rez" symbol="LauncherIcon"/>
+        <annotationEntry annotation="initialized" class="Strings" module="globals/Rez" symbol="Active"/>
+        <annotationEntry annotation="initialized" class="Strings" module="globals/Rez" symbol="Km"/>
+        <annotationEntry annotation="initialized" class="Strings" module="globals/Rez" symbol="Steps"/>
+        <annotationEntry annotation="initialized" class="Strings" module="globals/Rez" symbol="Bpm"/>
+        <annotationEntry annotation="initialized" class="Strings" module="globals/Rez" symbol="SevenDays"/>
+        <annotationEntry annotation="initialized" class="Strings" module="globals/Rez" symbol="AppName"/>
+        <annotationEntry annotation="initialized" class="Strings" module="globals/Rez" symbol="Distance"/>
+        <annotationEntry annotation="initialized" class="Strings" module="globals/Rez" symbol="Hr"/>
+    </annotations>
+    <dataEntryOffsetMappings>
+        <dataEntry label="globals" offset="49" parentId="" symbolId="globals" type="module"/>
+        <dataEntry label="globals/Rez" offset="107" parentId="globals" symbolId="Rez" type="module"/>
+        <dataEntry label="globals/FR165WatchApp" offset="151" parentId="globals" symbolId="FR165WatchApp" type="class"/>
+        <dataEntry label="globals/FR165WatchView" offset="204" parentId="globals" symbolId="FR165WatchView" type="class"/>
+        <dataEntry label="globals/Rez/Drawables" offset="572" parentId="Rez" symbolId="Drawables" type="module"/>
+        <dataEntry label="globals/Rez/Strings" offset="607" parentId="Rez" symbolId="Strings" type="module"/>
+    </dataEntryOffsetMappings>
+    <functions>
+        <functionEntry accessMode="public" endPc="268435479" name="&lt;init&gt;" parent="Rez" startPc="268435460">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268435491" name="&lt;init&gt;" parent="FR165WatchApp" startPc="268435480">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268435512" name="&lt;init&gt;" parent="FR165WatchView" startPc="268435492">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" name="&lt;init&gt;" parent="Drawables">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" name="&lt;init&gt;" parent="Strings">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268435540" name="getInitialView" parent="FR165WatchApp" startPc="268435513">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268435555" name="initialize" parent="FR165WatchApp" startPc="268435541">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="private" endPc="268435940" name="&lt;globals/FR165WatchView/&lt;&gt;updateWeek&gt;" parent="FR165WatchView" startPc="268435556">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="private" endPc="268436037" name="&lt;globals/FR165WatchView/&lt;&gt;loadMaxHr&gt;" parent="FR165WatchView" startPc="268435941">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="private" endPc="268436431" name="&lt;globals/FR165WatchView/&lt;&gt;drawSparkline&gt;" parent="FR165WatchView" startPc="268436038">
+            <param id="dc"/>
+            <param id="x"/>
+            <param id="y"/>
+            <param id="w"/>
+            <param id="h"/>
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="private" endPc="268436497" name="&lt;globals/FR165WatchView/&lt;&gt;dim&gt;" parent="FR165WatchView" startPc="268436432">
+            <param id="color"/>
+            <param id="pct"/>
+            <documentation><![CDATA[<div class="description"> Multiply a 0xRRGGBB colour by a percentage (0-100) to dim it.<br/></div>]]></documentation>
+        </functionEntry>
+        <functionEntry accessMode="private" endPc="268436603" name="&lt;globals/FR165WatchView/&lt;&gt;barColor&gt;" parent="FR165WatchView" startPc="268436498">
+            <param id="idx"/>
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="private" endPc="268436669" name="&lt;globals/FR165WatchView/&lt;&gt;hrColor&gt;" parent="FR165WatchView" startPc="268436604">
+            <param id="frac"/>
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="private" endPc="268436812" name="&lt;globals/FR165WatchView/&lt;&gt;drawRingArc&gt;" parent="FR165WatchView" startPc="268436670">
+            <param id="dc"/>
+            <param id="radius"/>
+            <param id="color"/>
+            <param id="startDeg"/>
+            <param id="endDeg"/>
+            <documentation><![CDATA[<div class="description"> Draw an arc from startDeg to endDeg clockwise in *screen* degrees,<br/> where 0 = 3 o'clock and angles grow clockwise (y points down).<br/><br/> Graphics.drawArc uses its own convention: 0 = 3 o'clock but angles grow<br/> counter-clockwise, i.e. 90 = 12 o'clock and 270 = 6 o'clock. The mapping<br/> is therefore api = 360 - screen, and a clockwise screen sweep becomes an<br/> increasing (counter-clockwise) api sweep of the same size.<br/></div>]]></documentation>
+        </functionEntry>
+        <functionEntry accessMode="private" endPc="268437166" name="&lt;globals/FR165WatchView/&lt;&gt;collectData&gt;" parent="FR165WatchView" startPc="268436813">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="private" endPc="268437499" name="&lt;globals/FR165WatchView/&lt;&gt;drawClock&gt;" parent="FR165WatchView" startPc="268437167">
+            <param id="dc"/>
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="private" endPc="268437923" name="&lt;globals/FR165WatchView/&lt;&gt;drawWeekChart&gt;" parent="FR165WatchView" startPc="268437500">
+            <param id="dc"/>
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="private" endPc="268438136" name="&lt;globals/FR165WatchView/&lt;&gt;drawHeartCard&gt;" parent="FR165WatchView" startPc="268437924">
+            <param id="dc"/>
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268438158" name="onExitSleep" parent="FR165WatchView" startPc="268438137">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268438172" name="onShow" parent="FR165WatchView" startPc="268438159">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268438175" name="onLayout" parent="FR165WatchView" startPc="268438173">
+            <param id="dc"/>
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="private" endPc="268438247" name="&lt;globals/FR165WatchView/&lt;&gt;saveWeek&gt;" parent="FR165WatchView" startPc="268438176">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="private" endPc="268438394" name="&lt;globals/FR165WatchView/&lt;&gt;dateString&gt;" parent="FR165WatchView" startPc="268438248">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="private" endPc="268438576" name="&lt;globals/FR165WatchView/&lt;&gt;drawHeader&gt;" parent="FR165WatchView" startPc="268438395">
+            <param id="dc"/>
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="private" endPc="268438776" name="&lt;globals/FR165WatchView/&lt;&gt;drawBatteryIcon&gt;" parent="FR165WatchView" startPc="268438577">
+            <param id="dc"/>
+            <param id="x"/>
+            <param id="cy"/>
+            <param id="w"/>
+            <param id="h"/>
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="private" endPc="268439108" name="&lt;globals/FR165WatchView/&lt;&gt;drawDistanceCard&gt;" parent="FR165WatchView" startPc="268438777">
+            <param id="dc"/>
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268439130" name="onEnterSleep" parent="FR165WatchView" startPc="268439109">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="private" endPc="268439199" name="&lt;globals/FR165WatchView/&lt;&gt;batteryColor&gt;" parent="FR165WatchView" startPc="268439131">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="private" endPc="268439384" name="&lt;globals/FR165WatchView/&lt;&gt;loadWeek&gt;" parent="FR165WatchView" startPc="268439200">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="private" endPc="268439635" name="&lt;globals/FR165WatchView/&lt;&gt;drawOuterGauges&gt;" parent="FR165WatchView" startPc="268439385">
+            <param id="dc"/>
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268439664" name="initialize" parent="FR165WatchView" startPc="268439636">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="private" endPc="268439782" name="&lt;globals/FR165WatchView/&lt;&gt;hrFraction&gt;" parent="FR165WatchView" startPc="268439665">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268439901" name="onUpdate" parent="FR165WatchView" startPc="268439783">
+            <param id="dc"/>
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="private" endPc="268440063" name="&lt;globals/FR165WatchView/&lt;&gt;dayDiff&gt;" parent="FR165WatchView" startPc="268439902">
+            <param id="oldKey"/>
+            <param id="newKey"/>
+            <documentation/>
+        </functionEntry>
+    </functions>
+</debugInfo>

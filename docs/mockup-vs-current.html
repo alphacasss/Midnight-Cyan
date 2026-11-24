@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mockup A vs current watch face</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin:0; padding:30px 24px 50px; background:#050b12; color:#e8f6fa;
+         font:14px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif; }
+  h1 { margin:0 0 6px; font-size:25px; letter-spacing:-.02em; }
+  .sub { margin:0 0 26px; color:#8fb4c2; max-width:900px; }
+  .grid { display:grid; grid-template-columns:repeat(2,minmax(300px,1fr)); gap:24px; max-width:760px; }
+  .card { border:1px solid #173849; border-radius:18px; background:linear-gradient(180deg,#0a1823,#07111a); padding:18px; }
+  .label { font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:#54c9dc; margin-bottom:12px; }
+  .stage { display:flex; justify-content:center; }
+  .face { position:relative; width:292px; height:292px; border-radius:50%; overflow:hidden;
+          box-shadow:0 18px 44px rgba(0,0,0,.55), inset 0 0 0 1px rgba(255,255,255,.08);
+          color:#f2fafc; font-variant-numeric:tabular-nums; }
+  .face::after { content:""; position:absolute; inset:0; border-radius:50%;
+                 box-shadow:inset 0 0 34px rgba(0,0,0,.55); pointer-events:none; }
+  .mock { background:radial-gradient(circle at 28% 18%, #0d3a4e 0%, #0a2c3e 32%, #071426 68%, #02070e 100%); }
+  .current { background:#071426; }
+  .current img { width:100%; height:100%; display:block; }
+  .ring { position:absolute; inset:14px; border-radius:50%;
+          -webkit-mask:radial-gradient(circle, transparent 0 88%, #000 89% 92%, transparent 93%);
+          mask:radial-gradient(circle, transparent 0 88%, #000 89% 92%, transparent 93%); }
+  .mock .ring { background:conic-gradient(from 190deg, rgba(242,250,252,.85) 0 22%, rgba(242,250,252,.14) 22% 50%, transparent 50% 54%, rgba(242,250,252,.8) 54% 78%, rgba(242,250,252,.12) 78% 100%); }
+  .ticks { position:absolute; inset:8px; border-radius:50%; opacity:.4;
+           background:repeating-conic-gradient(from 0deg, rgba(255,255,255,.45) 0 .5deg, transparent .5deg 30deg);
+           -webkit-mask:radial-gradient(circle, transparent 0 94%, #000 95% 97%, transparent 98%);
+           mask:radial-gradient(circle, transparent 0 94%, #000 95% 97%, transparent 98%); }
+  .battery { position:absolute; top:15%; left:50%; transform:translateX(-50%); font-size:11px; color:rgba(242,250,252,.88); }
+  .clock { position:absolute; top:27%; left:0; right:0; text-align:center; font-size:55px; font-weight:800; letter-spacing:-3px; line-height:1; }
+  .dot { color:#6ce6f5; }
+  .panel { position:absolute; top:53%; width:76px; height:76px; transform:translateX(-50%);
+           display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; }
+  .panel.l{left:25%} .panel.m{left:50%} .panel.r{left:75%}
+  .ico { font-size:14px; color:#7ee9f8; }
+  .val { font-size:16px; font-weight:700; }
+  .unit { font-size:9px; letter-spacing:.08em; color:rgba(242,250,252,.62); }
+  .spark { position:absolute; bottom:12px; left:50%; width:56px; height:14px; transform:translateX(-50%);
+           background:linear-gradient(135deg,transparent 46%,#7ee9f8 47% 53%,transparent 54%) 0 0/12px 100% repeat-x;
+           clip-path:polygon(0 70%,12% 30%,25% 60%,38% 18%,52% 55%,66% 25%,80% 62%,92% 32%,100% 50%,100% 100%,0 100%);
+           opacity:.9; }
+  .bars { position:absolute; bottom:13%; left:50%; transform:translateX(-50%); display:flex; gap:8px; align-items:flex-end; height:42px; }
+  .bars i { display:block; width:11px; border-radius:4px 4px 2px 2px; background:rgba(242,250,252,.34); }
+  .bars i:nth-child(1){height:40%}.bars i:nth-child(2){height:66%}.bars i:nth-child(3){height:48%}
+  .bars i:nth-child(4){height:82%}.bars i:nth-child(5){height:58%}.bars i:nth-child(6){height:72%}
+  .bars i:last-child{height:100%;background:#f2fafc;box-shadow:0 0 10px rgba(120,235,250,.55)}
+  .date { position:absolute; bottom:7%; left:0; right:0; text-align:center; font-size:10px; letter-spacing:.16em; color:rgba(242,250,252,.75); }
+  .notes { margin-top:24px; max-width:760px; padding:14px 18px; border-left:3px solid #43d9ee; background:#081823; color:#a9c8d3; }
+  .notes b { color:#dff6fb; }
+</style>
+</head>
+<body>
+  <h1>Mockup A vs current watch face</h1>
+  <p class="sub">Left is the direction you picked. Right is the current build. Type sizes, positions and finish now follow Mockup A; the data is live.</p>
+  <div class="grid">
+    <div class="card">
+      <div class="label">Mockup A — Deep Tide Refine</div>
+      <div class="stage"><div class="face mock">
+        <div class="ticks"></div><div class="ring"></div>
+        <div class="battery">&#9624; 87%</div>
+        <div class="clock">10<span class="dot">&middot;</span>42</div>
+        <div class="panel l"><div class="ico">&#9829;</div><div class="val">142</div><div class="spark"></div></div>
+        <div class="panel m"><div class="ico">&#9682;</div><div class="val">8,432</div></div>
+        <div class="panel r"><div class="ico">&#8978;</div><div class="val">5.28</div><div class="unit">KM</div></div>
+        <div class="bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="date">NOV 23</div>
+      </div></div>
+    </div>
+    <div class="card">
+      <div class="label">Current build</div>
+      <div class="stage"><div class="face current"><img src="preview.png" alt="Current watch face"></div></div>
+    </div>
+  </div>
+  <div class="notes">
+    <b>Current state:</b> the radial glow, cyan accents, conic ring, 12-tick index and card positions follow Mockup A.
+    Clock, battery, date and unit type are generated as antialiased alpha glyphs at the mockup's pixel sizes, so no
+    element overlaps another. Values and the seven-day bars show live data, so they will differ from the mockup's
+    illustrative numbers. The sidebar preview image is the simulator rendering of the same PRG.
+  </div>
+</body>
+</html>

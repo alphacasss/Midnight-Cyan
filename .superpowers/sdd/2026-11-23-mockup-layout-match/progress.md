@@ -1,0 +1,76 @@
+# SDD ledger — plan: docs/superpowers/plans/2026-11-23-mockup-layout-match.md
+
+Spec: docs/superpowers/specs/2026-11-23-mockup-layout-match-design.md (approved "go").
+Execution: native/inline (user said "go"). No git repo/executable — ledger + checkpoint copies replace commits.
+Checkpoint dir: C:\Users\ASUS\AppData\Local\Temp\opencode\ui-mockup-checkpoint
+
+Pre-flight: Task 1 produces layout constants + Task 2 produces icon glyphs; both consumed by Task 3 visual/row-band check. Task 1 edits constants/dispatch/valueFont (lines 28-38,157-159,643,807); Task 2 edits icon bodies + dispatch (293-310,665-667). Regions disjoint, no conflict. Ruling: proceed — shared file but non-overlapping edits — cost if wrong: merge conflict, trivial to resolve.
+
+## Tasks
+Task 1: complete (tests: powershell -File tools\check-ui-refresh.ps1 → UI refresh checks PASS; dual monkeyc fr165/fr165m → BUILD SUCCESSFUL, no warnings). RED watched: 'battery Y not 64'. Remapped BATTERY_Y 64, TIME_CY 142, CARD_ICON_Y 236, CARD_VALUE_Y 263, CARD_FOOT_Y 285, BAR_BASE_Y 339, BAR_MAX_H 56, DATE_Y 363; card x 97/CX/293; valueFont uniform FONT_SMALL; bar gap 11.
+Task 2: complete (tests: powershell -File tools\check-ui-refresh.ps1 → UI refresh checks PASS; dual monkeyc fr165/fr165m → BUILD SUCCESSFUL, no warnings). RED watched: 'drawStepsGlyph missing'. Replaced drawFootprint→drawStepsGlyph (half-disc ◒ r11), drawPin→drawDistGlyph (crosshair ⌖ r10), heart size 9→12 (~24px).
+Task 3: visual verification complete; reinstall BLOCKED (watch not connected). Simulator row-band scan confirms content at mockup bands: battery 50-69, clock 100-179, cyan icons 220-249, values 250-269, foot 270-299, bars 330-339, date 350-379. Probes: icons cyan 7BEAFF at (97,236)/(293,236); steps half-disc left filled/right dark; date NOV 23 centred ~195 (x152-236) inside bezel; centre (195,195)=102C41. preview.png regenerated (captioned 780x834); verification doc updated.
+Task 3: Ruling: fresh simulator shows white device screen until monkeydo shell handshake + render completes (~20s) — capture only after centre pixel reads radial bg, not white — cost if wrong: false 'face broken' conclusion, wasted restart. Confirmed by clean restart + condition wait + delayed capture reading 102C41.
+Task 3: Ruling: Forerunner 165 not present in shell MyComputerFolder (only C:/D:/Z:) — cannot reinstall now; PRG verified and ready, user must reconnect watch — cost if wrong: user sees old face until install. Final hashes fr165 9EBEEAF14DBCEA31FD0E16A53CDE8B79C75B1907E28987857AC5664F730989E7, fr165m 492741124766800A17C474DA21286BF5E63CE6A2C015EAF884F60AC7C3E06CBC.
+
+## Final review (fresh subagent ses_df6feffa3ffeaVJ20xte18xIdm)
+Verdict: spec mapping exact, protected behaviours intact. 1 Important (sparkline overpainted by outer week bars), 2 Minor (harness lacks Focus-5 asserts; steps disc left-half vs ◒ lower-half). Known ruling: large dead param acceptable.
+Final: Ruling: re-grade reviewer Minor 3 (steps orientation) to Important — mockup ◒ U+25D2 renders LOWER-half-black, left-half fill is a visible mismatch with the mockup the user wants to match — cost if wrong: tiny icon differs from mockup.
+Final: Ruling: sparkline width 56→38 + side-aware origin deviates from spec "keep current drawing" but serves the spec's higher intent (no clipped sparkline under common data); outer bar core x110-281 overpaints a centred full-width line — cost if wrong: sparkline slightly narrower/offset than mockup.
+Final: fixed finding 1 (sparkline collision) — asserts 'sparkline not side-aware'/'sparkline width not 38' RED→GREEN, suite UI refresh checks PASS; simulator left sparkline cyan max-x 109 < bar core 110.
+Final: fixed finding 3 (steps lower-half) — assert 'steps disc not lower-half filled' RED→GREEN, suite PASS; simulator top(195,230)=082431 dark, bottom(195,242)=7BEAFF cyan.
+Final: minor (deferred): harness has no explicit AOD/persistence/rollover asserts (Focus 5 verified by code reading); optional add asserts for if(_sleeping), weekM2, (d/100).
+Final: minor (deferred): drawDataCard 'large' param unused after uniform FONT_SMALL; kept to avoid touching 3 call sites + harness regexes; no warning, no runtime effect.
+Final builds after fix pass: fr165 7C72087A3A8570E3E7EF3BE2DCC8CF3BB79569E396BE0EEF28217486C851A9DB, fr165m D04ABAB140EFAAB3E1A5BA465F742FABB0016023B820C5AF39439C9120A9D539, 301,900 bytes, both BUILD SUCCESSFUL no warnings. Reinstall still BLOCKED (watch not connected).
+Task 3: complete — reinstall done. Watch reconnected (Forerunner 165 in MyComputerFolder). Copied bin\FR165ResourceWatch.prg via MTP CopyHere into GARMIN\Apps (real folder name 'Apps'; .prg not listed by Items() but found via ParseName). Copy-back readback 301,900 bytes SHA-256 7C72087A3A8570E3E7EF3BE2DCC8CF3BB79569E396BE0EEF28217486C851A9DB == local build. Install verified.
+
+## Follow-up: user reported clock/text still overlapping (2026-11-24)
+Process: systematic-debugging invoked before any edit. Ruling: prior numeric row-band checks were inadequate — bands confirmed POSITIONS but not SIZES.
+Root cause (Phase 1): the position remap left the original large typography in place. Rendering Mockup A at 390 via headless Chrome and placing its ASCII/bbox map beside the simulator capture measured clock 324x83 vs mockup 171x54 (ink reached x=389, into the ring), battery 82x19 vs 48x11, date 93x26 vs 54x9, icons ~24 vs ~17 px. Cost if wrong: another guessed fix that still does not match.
+Fix: tools/makeglyphs.ps1 generates 10 clock digits (40x58 cells, 54px ink) + 42 tiny alpha glyphs (8x12, 9px ink); drawables.xml declares them; drawClock uses DIGIT_ADVANCE 40 / colon 12 / dot r2; drawTinyText replaces FONT_XTINY for date, battery label and units; icons heart s8, steps r7, dist r7; TIME_CY 146, BATTERY_Y 68, DATE_Y 356, CARD_ICON_Y 242.
+Ruling: FONT_XTINY cannot produce a 9px date on this panel, so alpha glyph bitmaps are required (same technique already used for the clock). Cost if wrong: extra resources/PRG size; accepted.
+Verification: RED (harness 'battery Y not 64' from new constants) -> assertions updated for new sizes -> GREEN 'UI refresh checks PASS'; both monkeyc builds SUCCESSFUL no warnings. Simulator bbox comparison after fix: battery 47x10 y63-72 (mockup 48x11 y63-73), clock h54 y119-172 exact (w131 for 3-digit hour => ~171 for 4-digit), icons y234-251 (mockup y233-249), values y249-279 exact, date 51x8 y352-359 (mockup 54x9 y352-360). No overlaps.
+Self-check caught regression: metricUnit returned lowercase "km"/"kcal"/"floors"/"min" but the tiny glyph atlas is uppercase-only, so units would render blank. Changed to uppercase (mockup shows "KM"); harness assertion added; both builds still SUCCESSFUL.
+Final hashes: fr165 357BA03B7C95CF5A247AE05055AA67EAF1DFCEE4A6CC7EADD9A293B7287F4DBF, fr165m 1E22C8CEC45F8F65EEE13F70C99296412FA80300368CD8165C03E792CD4EC417, 296,956 bytes.
+Status: typography build ready; reinstall PENDING — Forerunner 165 not connected at finish (shell MyComputerFolder has no Garmin device). Must reconnect and hash-verify before calling done.
+Ledger: docs/ui-refresh-verification.md updated with rendered-mockup comparison; docs/mockup-vs-current.html notes refreshed; docs/preview.png regenerated from new capture.
+
+## Fresh review follow-up (2026-11-24)
+Review verdict: no Critical; one Important, two Minor. Verified findings against source before editing; stale-hash item already fixed.
+Important: full-height bars (top y283, x110-281) overpaint units on left/centre cards in non-default layouts. Fix: drawWeekChart() now runs before the three drawDataCard() calls so card feet are foreground. Ruling: reordering is the narrowest fix; bars cannot overlap icons/values (y<=279), so no other layer changes.
+Minor fixed: low-battery rule compared raw float while label truncated; use one batteryPct integer for both.
+Minor skipped: 1-digit-hour ink up to 6px left of centre; cosmetic, mockup shows a 2-digit hour, not task scope.
+TDD: chart-order assertion RED -> reorder -> GREEN; battery-percentage assertions RED -> shared integer -> GREEN. Harness PASS; both builds SUCCESSFUL; simulator bbox capture unchanged from mockup-matching numbers.
+Final hashes: fr165 683209B192EAE41E97B4AFE2ADBE1A708E9E5B80D1F3F2869D7D3122D926CB6E, fr165m F0283FA6E6E444B109A0BF247129E85301A5B6922428106F272CC4D902A1991C, 296,956 bytes.
+Status: reinstall STILL PENDING — MyComputerFolder has no Garmin device. docs/preview.png and verification record refreshed for this build.
+## Follow-up: clock font + card spacing + HR sparkline (2026-11-24)
+User said icon/text too close and clock font did not match mockup; then reported HR animation still overlapping text.
+Ruling: measure raster, not just positions. Chrome-rendered Mockup A showed system-ui 800 digits were wider than the GDI+ Segoe UI Bold 700 atlas (digit 1: 28 px vs 24 px), and icon ink ends y249 while FONT_SMALL value ink began y250 (zero gap vs mockup's 13-14 px). HR sparkline began y276 while value ink ended y277.
+Fix: makeglyphs.ps1 now renders clock digits (52x58, per-digit advances) and card values (20x24, 15px ink) with headless Chrome using Mockup A CSS; drawClock uses DIGIT_ADV + COLON_SLOT 20; drawValueText anchors value ink at CARD_VALUE_Y 263; HR sparkline moved to y280 h14.
+TDD: harness assertions RED -> fixes -> GREEN 'UI refresh checks PASS'. Both monkeyc builds SUCCESSFUL no warnings. Synthetic clock comparison XOR 434 (old atlas 1759); HR value ink y263..277, sparkline y280..294, clear.
+Final hashes: fr165 59A4C4F0F0D986D7B66B35F84C0E87E1EE48A54EAC717429960CE05B698B590A, fr165m 0FB43805F1136921D43C5E6D7E5361B73E2FE4A88DEF93C6F73BFC2E29B8025B, 298,172 bytes.
+Status: reinstall PENDING - MyComputerFolder lists only C:/D:/Z:, no Forerunner 165. Need MTP copy + hash verify after user connects watch.
+Install: connected and installed. Forerunner 165 appeared in MyComputerFolder; copied bin\FR165ResourceWatch.prg via MTP to GARMIN\Apps, read back 298,172 bytes SHA-256 59A4C4F0F0D986D7B66B35F84C0E87E1EE48A54EAC717429960CE05B698B590A == local. User must select Settings -> Watch Face -> FR165 Resource Face.
+
+## Follow-up: pixel heart animation (2026-11-24)
+Plan: docs/superpowers/plans/2026-11-24-pixel-heart-animation.md; spec: docs/superpowers/specs/2026-11-24-pixel-heart-animation-design.md. Execution native/inline, continuous.
+Task 1: complete. RED watched: harness threw 'pulse frame count not 4'. Implemented $PULSE_FRAME_COUNT = 4 and New-PixelHeartFrame in tools/makeglyphs.ps1, declared Pulse0..Pulse3 in drawables.xml, regenerated four 24x24 alpha PNGs. Harness extended with size + ink-height assertions [17,15,19,17]; GREEN 'UI refresh checks PASS'.
+Ruling: the plan originally said "white ink" for the pulse frames, but the existing vector heart and Mockup A use cyan C_ACCENT 0x7EE9F8. Generated the sprites in that accent colour with alpha 0/255 only; white would have broken the resting mockup match. Cost if wrong: one visible colour mismatch, avoided; plan text updated.
+Checkpoint: generator, harness, drawables.xml and Pulse*.png copied to C:\Users\ASUS\AppData\Local\Temp\opencode\ui-mockup-checkpoint.
+Task 2: complete. RED watched: harness threw 'Toybox.Timer not imported'. Added import Toybox.Timer, _animTimer as Timer.Timer?, _animFrame and _animationTick; startAnimationTimer() starts a 300 ms repeating timer from onShow()/onExitSleep(); onHide()/onEnterSleep() stop it; onAnimationTick() flags a redraw; onUpdate() skips collectData() on animation ticks. GREEN 'UI refresh checks PASS'.
+Ruling: used one private startAnimationTimer() helper rather than duplicating the null-check and start call in two lifecycle methods; same behaviour, fewer places to drift. Cost if wrong: none expected.
+Task 3: complete. RED watched: harness threw 'pulse frame count constant missing'. Added PULSE_FRAME_COUNT/PULSE_IDS, drawHeartPulse() (24x24 centred bitmap, vector-heart fallback, resets to frame 0 when _hr <= 0), HR dispatch, and one-frame-per-tick advance guarded by metric == METRIC_HR && _animationTick && _hr > 0. GREEN 'UI refresh checks PASS'.
+Ruling: Task 2 originally cleared _animationTick before the draw, which would have made frame advances impossible. The flag now stays set until the first HR card consumes it or onUpdate finishes; added a harness assertion for the post-draw clear. Cost if wrong: static heart or multiple advances per tick, both now pinned.
+Builds: fr165 and fr165m both BUILD SUCCESSFUL with no warnings; 300,428 bytes each. SHA-256 fr165 26EFA32BA4954CBB67DBDF4E3D16E8BE371974BA57F1B5E8FF95086E512494FB, fr165m EB345839ED5040E8869BB42016CBB27130A6B030BE9A2B8E5FEEDBCC51C0B1A1.
+
+## Fresh-context review fixes (pixel heart)
+Reviewer (general subagent ses_df24e5fc4ffeBXWIQ5FL0e0Bfc): no Critical; 2 Important, 3 Minor. Important 1: harness over-relied on source-string regexes and did not pin lifecycle/frame-reset/multi-card behaviour. Fixed by adding Get-MethodBody scoping, all four PulseN drawable declarations, PNG alpha-set and accent-ink pixel scans, method-scoped start/stop/AOD guards, HR frame reset, and one-advance-per-tick assertion. RED watched: 'stale animation tick not cleared on hide' -> GREEN 'UI refresh checks PASS'.
+Important 2: Task 4 simulator capture/install still pending and docs had to stay honest. Kept verification doc status pending until capture/install are complete; simulator capture is running.
+Minor fixed: expanded the guarded frame-advance block to multiple lines; cleared _animationTick in onHide() so a queued callback cannot skip one sensor read after hide/show.
+Minor fixed: qualified the frame-0 fidelity sentence until the simulator comparison exists.
+Ruling: reviewer noted the checkpoint source was overwritten by later task checkpoints, so its baseline diff was not authoritative; relied on spec/plan plus current code reading, and strengthened the harness directly. Cost if wrong: hidden regression; mitigated by scoped assertions and pixel checks.
+Final builds after review fixes: 300,428 bytes, hashes recorded above; both BUILD SUCCESSFUL no warnings.
+
+Task 4: harness PASS and dual builds complete (final verification rerun after all edits: UI refresh checks PASS, two BUILD SUCCESSFUL, hashes unchanged). Simulator capture passed: 12 frames at 120 ms, cropped (87,231); heart masks matched Pulse0..Pulse3 exactly (0 mismatches), four distinct states with heart XOR = full-face XOR (0/41/59/13). docs/preview.png replaced with the Pulse0 capture (face04.png, 65,902 bytes). Capture used the pre-final-hardening animation PRG; the final rebuild differs only in onHide() stale-tick clearing and formatting.
+Install: BLOCKED — watch not connected. watch-install2.ps1 reported 'Forerunner 165 not found in MTP'. Final PRG 300,428 bytes SHA-256 26EFA32BA4954CBB67DBDF4E3D16E8BE371974BA57F1B5E8FF95086E512494FB ready for MTP copy + read-back hash verification. User must connect the watch and select Settings -> Watch Face -> FR165 Resource Face after install.
+Ruling: simulator Task 4 evidence is complete and preview is current; install is an external dependency, so it is recorded as blocked rather than deferred silently. Cost if wrong: user keeps the old installed face until reconnect; docs and ledger state this explicitly.

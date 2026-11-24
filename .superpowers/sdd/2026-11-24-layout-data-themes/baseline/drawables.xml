@@ -1,0 +1,85 @@
+<drawables>
+    <bitmap id="LauncherIcon" filename="launcher_icon.png" />
+    <!-- 390x390 ordered-dithered radial background: the panel is 16-bit, so the
+         dither is what keeps the gradient from banding. See makebg.ps1. -->
+    <bitmap id="BgRadial" filename="bg_radial.png" />
+    <!-- Clock numerals as alpha bitmaps. The SDK's bitmap-font antialias flag
+         still compiles to a 1-bit mask on this device; PNG alpha survives. -->
+    <bitmap id="Digit0" filename="digit0.png" />
+    <bitmap id="Digit1" filename="digit1.png" />
+    <bitmap id="Digit2" filename="digit2.png" />
+    <bitmap id="Digit3" filename="digit3.png" />
+    <bitmap id="Digit4" filename="digit4.png" />
+    <bitmap id="Digit5" filename="digit5.png" />
+    <bitmap id="Digit6" filename="digit6.png" />
+    <bitmap id="Digit7" filename="digit7.png" />
+    <bitmap id="Digit8" filename="digit8.png" />
+    <bitmap id="Digit9" filename="digit9.png" />
+    <!-- Card values rendered with the same Chrome system-ui 700 raster as
+         Mockup A, so their 15 px ink clears the icons. See makeglyphs.ps1. -->
+    <bitmap id="Val0" filename="Val0.png" />
+    <bitmap id="Val1" filename="Val1.png" />
+    <bitmap id="Val2" filename="Val2.png" />
+    <bitmap id="Val3" filename="Val3.png" />
+    <bitmap id="Val4" filename="Val4.png" />
+    <bitmap id="Val5" filename="Val5.png" />
+    <bitmap id="Val6" filename="Val6.png" />
+    <bitmap id="Val7" filename="Val7.png" />
+    <bitmap id="Val8" filename="Val8.png" />
+    <bitmap id="Val9" filename="Val9.png" />
+    <bitmap id="ValComma" filename="ValComma.png" />
+    <bitmap id="ValDot" filename="ValDot.png" />
+    <bitmap id="ValK" filename="ValK.png" />
+    <bitmap id="ValDash" filename="ValDash.png" />
+    <!-- Four crisp pixel frames for the awake-only HR heart pulse. Frame 0 is
+         the resting heart; the other three contract, flare and settle. -->
+    <bitmap id="Pulse0" filename="Pulse0.png" />
+    <bitmap id="Pulse1" filename="Pulse1.png" />
+    <bitmap id="Pulse2" filename="Pulse2.png" />
+    <bitmap id="Pulse3" filename="Pulse3.png" />
+    <!-- Tiny alpha glyphs for the date, battery label and units. The built-in
+         FONT_XTINY is ~19 px tall on the FR165; Mockup A needs ~9 px. See
+         tools/makeglyphs.ps1. -->
+    <bitmap id="GlA" filename="GlA.png" />
+    <bitmap id="GlB" filename="GlB.png" />
+    <bitmap id="GlC" filename="GlC.png" />
+    <bitmap id="GlD" filename="GlD.png" />
+    <bitmap id="GlE" filename="GlE.png" />
+    <bitmap id="GlF" filename="GlF.png" />
+    <bitmap id="GlG" filename="GlG.png" />
+    <bitmap id="GlH" filename="GlH.png" />
+    <bitmap id="GlI" filename="GlI.png" />
+    <bitmap id="GlJ" filename="GlJ.png" />
+    <bitmap id="GlK" filename="GlK.png" />
+    <bitmap id="GlL" filename="GlL.png" />
+    <bitmap id="GlM" filename="GlM.png" />
+    <bitmap id="GlN" filename="GlN.png" />
+    <bitmap id="GlO" filename="GlO.png" />
+    <bitmap id="GlP" filename="GlP.png" />
+    <bitmap id="GlQ" filename="GlQ.png" />
+    <bitmap id="GlR" filename="GlR.png" />
+    <bitmap id="GlS" filename="GlS.png" />
+    <bitmap id="GlT" filename="GlT.png" />
+    <bitmap id="GlU" filename="GlU.png" />
+    <bitmap id="GlV" filename="GlV.png" />
+    <bitmap id="GlW" filename="GlW.png" />
+    <bitmap id="GlX" filename="GlX.png" />
+    <bitmap id="GlY" filename="GlY.png" />
+    <bitmap id="GlZ" filename="GlZ.png" />
+    <bitmap id="Gl0" filename="Gl0.png" />
+    <bitmap id="Gl1" filename="Gl1.png" />
+    <bitmap id="Gl2" filename="Gl2.png" />
+    <bitmap id="Gl3" filename="Gl3.png" />
+    <bitmap id="Gl4" filename="Gl4.png" />
+    <bitmap id="Gl5" filename="Gl5.png" />
+    <bitmap id="Gl6" filename="Gl6.png" />
+    <bitmap id="Gl7" filename="Gl7.png" />
+    <bitmap id="Gl8" filename="Gl8.png" />
+    <bitmap id="Gl9" filename="Gl9.png" />
+    <bitmap id="GlPct" filename="GlPct.png" />
+    <bitmap id="GlSpace" filename="GlSpace.png" />
+    <bitmap id="GlDot" filename="GlDot.png" />
+    <bitmap id="GlComma" filename="GlComma.png" />
+    <bitmap id="GlDash" filename="GlDash.png" />
+    <bitmap id="GlColon" filename="GlColon.png" />
+</drawables>

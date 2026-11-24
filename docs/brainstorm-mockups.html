@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>FR165 face — layout &amp; theme options</title>
+<style>
+  :root {
+    --bg: #0b1116;
+    --panel: #121c23;
+    --line: #263a45;
+    --text: #e8f4f7;
+    --muted: #9db1ba;
+    --accent: #7ee9f8;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: radial-gradient(circle at 20% 0%, #16313c, var(--bg) 55%);
+    color: var(--text);
+    font: 14px/1.5 system-ui, -apple-system, Segoe UI, sans-serif;
+    padding: 28px;
+  }
+  h1 { margin: 0 0 6px; font-size: 24px; }
+  h2 { margin: 34px 0 4px; font-size: 18px; }
+  .lead { color: var(--muted); max-width: 900px; margin: 0 0 18px; }
+  .section-note { color: var(--muted); margin: 0 0 14px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+  .choice {
+    position: relative;
+    display: block;
+    padding: 14px;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: linear-gradient(180deg, #16232b, #101920);
+    cursor: pointer;
+    transition: border-color .15s, box-shadow .15s, transform .15s;
+  }
+  .choice:hover { transform: translateY(-2px); border-color: #3f6675; }
+  .choice.selected { border-color: var(--accent); box-shadow: 0 0 0 2px rgba(126,233,248,.25); }
+  .choice h3 { margin: 10px 0 4px; font-size: 16px; }
+  .choice p { margin: 0; color: var(--muted); font-size: 12px; }
+  .badge {
+    position: absolute; top: 10px; right: 10px; z-index: 3;
+    background: var(--accent); color: #062028; font-weight: 700;
+    border-radius: 999px; padding: 2px 9px; font-size: 10px;
+  }
+  .stage { display: flex; justify-content: center; padding: 6px 0 2px; }
+
+  /* watch-face mockup */
+  .watch {
+    --ink: #f2fafc;
+    --cyan: #7ee9f8;
+    --g1: #0d3a4e;
+    --g2: #071426;
+    --g3: #02070e;
+    position: relative;
+    width: 250px; aspect-ratio: 1; border-radius: 50%;
+    background: radial-gradient(circle at 28% 18%, var(--g1), var(--g2) 58%, var(--g3));
+    box-shadow: inset 0 0 0 1px #24414d, 0 12px 30px rgba(0,0,0,.35);
+    overflow: hidden;
+  }
+  .ring {
+    position: absolute; inset: 2.5%; border-radius: 50%;
+    background: conic-gradient(from 100deg,
+      var(--cyan) 0 79deg, rgba(242,250,252,.14) 79deg 180deg,
+      transparent 180deg 190deg, rgba(242,250,252,.14) 190deg 274deg,
+      var(--cyan) 274deg 361deg, transparent 361deg);
+    -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 5px), #000 0);
+    mask: radial-gradient(farthest-side, transparent calc(100% - 5px), #000 0);
+    opacity: .95;
+  }
+  .battery {
+    position: absolute; top: 14%; left: 50%; transform: translateX(-50%);
+    display: flex; align-items: center; gap: 4px; color: var(--ink);
+    font-size: var(--batt-size, 10px); font-weight: 700; letter-spacing: .04em;
+  }
+  .batt-icon {
+    width: 18px; height: 10px; border: 2px solid var(--ink); border-radius: 2px;
+    position: relative;
+  }
+  .batt-icon:after {
+    content: ""; position: absolute; right: -5px; top: 2px;
+    width: 3px; height: 3px; background: var(--ink); border-radius: 0 2px 2px 0;
+  }
+  .batt-icon i { display: block; height: 100%; width: 78%; background: var(--ink); }
+  .clock {
+    position: absolute; top: 28%; left: 50%; transform: translateX(-50%);
+    color: var(--ink); font-size: 34px; font-weight: 800; letter-spacing: -1px;
+    text-shadow: 0 1px 10px rgba(126,233,248,.12);
+  }
+  .clock .colon { color: var(--cyan); }
+  .lane {
+    position: absolute; left: 22%; right: 22%; top: 50%; height: 28px;
+    border: 1px dashed rgba(126,233,248,.45); border-radius: 8px;
+    background: rgba(126,233,248,.06);
+    display: flex; align-items: center; justify-content: center; gap: 7px;
+    color: var(--cyan); font-size: 9px; font-weight: 700; letter-spacing: .04em;
+  }
+  .lane.none { border-style: dotted; opacity: .55; }
+  .heart {
+    display: inline-block; width: 14px; height: 13px; color: var(--cyan);
+    font-size: 15px; line-height: 13px;
+  }
+  .chip {
+    background: rgba(242,250,252,.10); border: 1px solid rgba(242,250,252,.16);
+    border-radius: 5px; padding: 1px 5px; color: var(--ink); font-size: 8px;
+  }
+  .cards {
+    position: absolute; top: 62%; left: 0; right: 0;
+    display: flex; justify-content: space-around; align-items: flex-start;
+  }
+  .card { width: 58px; text-align: center; color: var(--ink); }
+  .card .ic { color: var(--cyan); font-size: 13px; height: 16px; }
+  .card .val { font-size: 15px; font-weight: 700; }
+  .card .ft { color: rgba(242,250,252,.55); font-size: 8px; }
+  .bars {
+    position: absolute; left: 30%; right: 30%; bottom: 15%; height: 24px;
+    display: flex; gap: 4px; align-items: flex-end;
+  }
+  .bars i { flex: 1; background: rgba(242,250,252,.22); border-radius: 2px 2px 0 0; }
+  .bars i:nth-child(4) { background: var(--ink); }
+  .date {
+    position: absolute; bottom: 6.5%; left: 50%; transform: translateX(-50%);
+    color: var(--ink); font-size: var(--date-size, 10px);
+    font-weight: 700; letter-spacing: .08em;
+  }
+  .marker {
+    position: absolute; border: 1px solid rgba(255,196,105,.8);
+    background: rgba(255,196,105,.10); border-radius: 4px;
+    font-size: 8px; color: #ffd79a; text-align: center; padding: 1px 0;
+  }
+  .marker.batt { top: 10.5%; left: 35%; right: 35%; }
+  .marker.date { bottom: 3.5%; left: 38%; right: 38%; }
+
+  /* theme thumbs */
+  .theme { padding: 10px; }
+  .theme .watch { width: 150px; }
+  .theme .clock { font-size: 22px; }
+  .theme .cards { top: 61%; }
+  .theme .card { width: 36px; }
+  .theme .card .val { font-size: 10px; }
+  .theme .battery, .theme .date { font-size: 8px; }
+  .theme .lane { display: none; }
+  .theme .bars { bottom: 16%; height: 16px; }
+  .theme h3 { margin-top: 8px; }
+
+  .legend { color: var(--muted); font-size: 12px; margin-top: 8px; }
+  .legend b { color: #ffd79a; font-weight: 600; }
+  .selected-line { margin-top: 20px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 10px; color: var(--muted); }
+  #summary { color: var(--text); }
+</style>
+</head>
+<body>
+  <h1>FR165 face: layout &amp; theme options</h1>
+  <p class="lead">
+    Battery and date are enlarged in every layout below. The dotted cyan band is the
+    space I would use for the pixel animation and/or small customizable readouts.
+    Click a layout, then click one or more themes.
+  </p>
+
+  <h2>1. Where should the extra face space go?</h2>
+  <p class="section-note"><b>Amber outline</b> marks the enlarged battery and date.</p>
+  <div class="grid" id="layouts">
+    <div class="choice" data-group="layout" data-value="clean" onclick="pick(this)">
+      <span class="badge">least change</span>
+      <div class="stage">
+        <div class="watch">
+          <div class="ring"></div>
+          <div class="marker batt">BIGGER</div>
+          <div class="battery" style="--batt-size:11px"><span class="batt-icon"><i></i></span>92%</div>
+          <div class="clock">10<span class="colon">:</span>42</div>
+          <div class="lane none">space stays quiet</div>
+          <div class="cards">
+            <div class="card"><div class="ic">♥</div><div class="val">72</div><div class="ft">BPM</div></div>
+            <div class="card"><div class="ic">◐</div><div class="val">8,412</div><div class="ft">STEPS</div></div>
+            <div class="card"><div class="ic">◇</div><div class="val">5.2</div><div class="ft">KM</div></div>
+          </div>
+          <div class="bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="date" style="--date-size:11px">NOV 23</div>
+          <div class="marker date">BIGGER</div>
+        </div>
+      </div>
+      <h3>A — Clean enlargement</h3>
+      <p>Bigger battery/date, larger HR sprite, no new fields. Lowest risk; empty band stays empty.</p>
+    </div>
+
+    <div class="choice selected" data-group="layout" data-value="balanced" onclick="pick(this)">
+      <span class="badge">recommended</span>
+      <div class="stage">
+        <div class="watch">
+          <div class="ring"></div>
+          <div class="marker batt">BIGGER</div>
+          <div class="battery" style="--batt-size:11px"><span class="batt-icon"><i></i></span>92%</div>
+          <div class="clock">10<span class="colon">:</span>42</div>
+          <div class="lane">
+            <span class="chip">FLOORS 12</span>
+            <span class="heart">♥</span>
+            <span class="chip">ACTIVE 47</span>
+          </div>
+          <div class="cards">
+            <div class="card"><div class="ic">♥</div><div class="val">72</div><div class="ft">BPM</div></div>
+            <div class="card"><div class="ic">◐</div><div class="val">8,412</div><div class="ft">STEPS</div></div>
+            <div class="card"><div class="ic">◇</div><div class="val">5.2</div><div class="ft">KM</div></div>
+          </div>
+          <div class="bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="date" style="--date-size:11px">NOV 23</div>
+          <div class="marker date">BIGGER</div>
+        </div>
+      </div>
+      <h3>B — Animation + two mini fields</h3>
+      <p>One shared lane: pixel heart in the middle, two new configurable tiny readouts beside it.</p>
+    </div>
+
+    <div class="choice" data-group="layout" data-value="rich" onclick="pick(this)">
+      <div class="stage">
+        <div class="watch">
+          <div class="ring"></div>
+          <div class="marker batt">BIGGER</div>
+          <div class="battery" style="--batt-size:12px"><span class="batt-icon"><i></i></span>92%</div>
+          <div class="clock">10<span class="colon">:</span>42</div>
+          <div class="lane">
+            <span class="chip">CAL 1.4K</span><span class="heart">♥</span><span class="chip">HR ZONE 3</span>
+          </div>
+          <div class="lane" style="top:57%;height:22px">
+            <span class="chip">FLOORS 12</span><span class="chip">ACTIVE 47</span>
+          </div>
+          <div class="cards" style="top:70%">
+            <div class="card"><div class="ic">♥</div><div class="val">72</div><div class="ft">BPM</div></div>
+            <div class="card"><div class="ic">◐</div><div class="val">8,412</div><div class="ft">STEPS</div></div>
+            <div class="card"><div class="ic">◇</div><div class="val">5.2</div><div class="ft">KM</div></div>
+          </div>
+          <div class="bars" style="bottom:12%;height:18px"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="date" style="--date-size:12px">NOV 23</div>
+          <div class="marker date">BIGGER</div>
+        </div>
+      </div>
+      <h3>C — Data-rich</h3>
+      <p>Four mini fields plus animation. More information, but the mockup look gets busier.</p>
+    </div>
+  </div>
+
+  <h2>2. Which color theme(s) should I add?</h2>
+  <p class="section-note">Current theme is “Midnight Cyan”. Pick one or more new themes.</p>
+  <div class="grid" id="themes">
+    <div class="choice theme selected" data-group="theme" data-value="sunset" onclick="pick(this)">
+      <div class="stage">
+        <div class="watch" style="--g1:#5a2438;--g2:#25101f;--g3:#0d0710;--cyan:#ffb86b;--ink:#fff3e8">
+          <div class="ring"></div><div class="battery"><span class="batt-icon"><i></i></span>92%</div>
+          <div class="clock">10<span class="colon">:</span>42</div>
+          <div class="cards"><div class="card"><div class="ic">♥</div><div class="val">72</div></div><div class="card"><div class="ic">◐</div><div class="val">8,412</div></div><div class="card"><div class="ic">◇</div><div class="val">5.2</div></div></div>
+          <div class="bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="date">NOV 23</div>
+        </div>
+      </div>
+      <h3>Sunset Amber</h3><p>Plum-black gradient, warm orange accent.</p>
+    </div>
+    <div class="choice theme" data-group="theme" data-value="forest" onclick="pick(this)">
+      <div class="stage">
+        <div class="watch" style="--g1:#124b3a;--g2:#06251f;--g3:#020d0b;--cyan:#9ef29a;--ink:#effff4">
+          <div class="ring"></div><div class="battery"><span class="batt-icon"><i></i></span>92%</div>
+          <div class="clock">10<span class="colon">:</span>42</div>
+          <div class="cards"><div class="card"><div class="ic">♥</div><div class="val">72</div></div><div class="card"><div class="ic">◐</div><div class="val">8,412</div></div><div class="card"><div class="ic">◇</div><div class="val">5.2</div></div></div>
+          <div class="bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="date">NOV 23</div>
+        </div>
+      </div>
+      <h3>Forest Mint</h3><p>Deep green gradient, mint accent.</p>
+    </div>
+    <div class="choice theme" data-group="theme" data-value="violet" onclick="pick(this)">
+      <div class="stage">
+        <div class="watch" style="--g1:#35266b;--g2:#150e33;--g3:#070414;--cyan:#c8a8ff;--ink:#f6f0ff">
+          <div class="ring"></div><div class="battery"><span class="batt-icon"><i></i></span>92%</div>
+          <div class="clock">10<span class="colon">:</span>42</div>
+          <div class="cards"><div class="card"><div class="ic">♥</div><div class="val">72</div></div><div class="card"><div class="ic">◐</div><div class="val">8,412</div></div><div class="card"><div class="ic">◇</div><div class="val">5.2</div></div></div>
+          <div class="bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="date">NOV 23</div>
+        </div>
+      </div>
+      <h3>Violet Glow</h3><p>Indigo gradient, soft lavender accent.</p>
+    </div>
+  </div>
+
+  <div class="selected-line">Selected: <span id="summary">B — Animation + two mini fields; Sunset Amber</span></div>
+  <p class="legend">The theme change needs a second background asset or runtime recolouring. I will choose the smaller PRG-safe route and explain it before implementation.</p>
+
+<script>
+  function pick(el) {
+    const group = el.dataset.group;
+    if (group === 'layout') {
+      document.querySelectorAll('[data-group="layout"]').forEach(x => x.classList.remove('selected'));
+      el.classList.add('selected');
+    } else {
+      el.classList.toggle('selected');
+    }
+    const layout = document.querySelector('[data-group="layout"].selected')?.dataset.value || 'none';
+    const themes = [...document.querySelectorAll('[data-group="theme"].selected')].map(x => x.dataset.value);
+    const names = {
+      clean: 'A — Clean enlargement', balanced: 'B — Animation + two mini fields', rich: 'C — Data-rich',
+      sunset: 'Sunset Amber', forest: 'Forest Mint', violet: 'Violet Glow'
+    };
+    document.getElementById('summary').textContent =
+      (names[layout] || layout) + '; ' + (themes.map(t => names[t]).join(', ') || 'no new theme');
+  }
+  window.getMockupSelection = function() {
+    const layout = document.querySelector('[data-group="layout"].selected')?.dataset.value || null;
+    const themes = [...document.querySelectorAll('[data-group="theme"].selected')].map(x => x.dataset.value);
+    return { layout, themes };
+  };
+</script>
+</body>
+</html>

@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FR165 UI directions</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 32px 24px 56px;
+    background: #050b12;
+    color: #e8f6fa;
+    font: 14px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  h1 { margin: 0 0 6px; font-size: 26px; letter-spacing: -.02em; }
+  .sub { margin: 0 0 28px; color: #8fb4c2; max-width: 760px; }
+  .grid { display: grid; grid-template-columns: repeat(3, minmax(260px, 1fr)); gap: 20px; max-width: 1180px; }
+  .option {
+    border: 1px solid #173849;
+    border-radius: 18px;
+    background: linear-gradient(180deg, #0a1823, #07111a);
+    padding: 18px;
+    cursor: pointer;
+    transition: border-color .18s, box-shadow .18s, transform .18s;
+  }
+  .option:hover { transform: translateY(-2px); }
+  .option.selected { border-color: #43d9ee; box-shadow: 0 0 0 2px rgba(67,217,238,.25), 0 18px 40px rgba(0,0,0,.45); }
+  .tag { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: #54c9dc; }
+  h2 { margin: 6px 0 4px; font-size: 18px; }
+  .desc { margin: 0 0 16px; color: #9db9c4; min-height: 42px; }
+  .stage { display: flex; justify-content: center; margin-bottom: 16px; }
+
+  .face {
+    position: relative;
+    width: 292px;
+    height: 292px;
+    border-radius: 50%;
+    overflow: hidden;
+    box-shadow: 0 18px 44px rgba(0,0,0,.55), inset 0 0 0 1px rgba(255,255,255,.08);
+    color: #f2fafc;
+    font-variant-numeric: tabular-nums;
+  }
+  .face::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    box-shadow: inset 0 0 34px rgba(0,0,0,.55);
+    pointer-events: none;
+  }
+
+  /* A - refined current */
+  .a { background: radial-gradient(circle at 28% 18%, #0d3a4e 0%, #0a2c3e 32%, #071426 68%, #02070e 100%); }
+  /* B - aurora glass */
+  .b { background: radial-gradient(circle at 50% 36%, #147f93 0%, #0b4058 34%, #061a2c 68%, #01060d 100%); }
+  .b .glow {
+    position: absolute; left: 50%; top: 43%; width: 220px; height: 220px;
+    transform: translate(-50%,-50%); border-radius: 50%;
+    background: radial-gradient(circle, rgba(64,222,240,.30), rgba(64,222,240,0) 68%);
+    filter: blur(4px);
+    animation: breathe 4.5s ease-in-out infinite;
+  }
+  @keyframes breathe { 0%,100% { opacity:.55; transform:translate(-50%,-50%) scale(.94); } 50% { opacity:1; transform:translate(-50%,-50%) scale(1.06); } }
+  /* C - pure black pulse */
+  .c { background: #000; }
+  .c::after { box-shadow: inset 0 0 0 1px rgba(90,220,240,.18); }
+
+  .ring {
+    position: absolute; inset: 14px; border-radius: 50%;
+    -webkit-mask: radial-gradient(circle, transparent 0 88%, #000 89% 92%, transparent 93%);
+    mask: radial-gradient(circle, transparent 0 88%, #000 89% 92%, transparent 93%);
+  }
+  .a .ring { background: conic-gradient(from 190deg, rgba(242,250,252,.85) 0 22%, rgba(242,250,252,.14) 22% 50%, transparent 50% 54%, rgba(242,250,252,.8) 54% 78%, rgba(242,250,252,.12) 78% 100%); }
+  .b .ring { background: conic-gradient(from 190deg, #7ff3ff 0 26%, rgba(127,243,255,.18) 26% 50%, transparent 50% 54%, #7ff3ff 54% 82%, rgba(127,243,255,.16) 82% 100%); filter: drop-shadow(0 0 7px rgba(90,230,250,.65)); }
+  .c .ring { background: conic-gradient(from 190deg, #67f0ff 0 20%, rgba(103,240,255,.10) 20% 50%, transparent 50% 54%, #67f0ff 54% 76%, rgba(103,240,255,.09) 76% 100%); filter: drop-shadow(0 0 5px rgba(80,230,255,.7)); }
+
+  .ticks { position: absolute; inset: 8px; border-radius: 50%; opacity:.4;
+    background: repeating-conic-gradient(from 0deg, rgba(255,255,255,.45) 0 .5deg, transparent .5deg 30deg);
+    -webkit-mask: radial-gradient(circle, transparent 0 94%, #000 95% 97%, transparent 98%);
+    mask: radial-gradient(circle, transparent 0 94%, #000 95% 97%, transparent 98%);
+  }
+
+  .battery { position: absolute; top: 15%; left: 50%; transform: translateX(-50%); font-size: 11px; letter-spacing: .04em; color: rgba(242,250,252,.88); }
+  .clock { position: absolute; top: 27%; left: 0; right: 0; text-align: center; font-size: 55px; font-weight: 800; letter-spacing: -3px; line-height: 1; }
+  .clock .dot { color: #6ce6f5; }
+  .c .clock { font-size: 60px; font-weight: 700; letter-spacing: -2px; text-shadow: 0 0 18px rgba(80,230,255,.35); }
+
+  .panel { position: absolute; top: 53%; width: 76px; height: 76px; transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+    border-radius: 18px;
+  }
+  .b .panel { background: rgba(255,255,255,.07); border: 1px solid rgba(180,240,250,.18); box-shadow: inset 0 1px 0 rgba(255,255,255,.10), 0 8px 18px rgba(0,0,0,.22); }
+  .c .panel { background: transparent; border-top: 1px solid rgba(103,240,255,.28); border-bottom: 1px solid rgba(103,240,255,.10); border-radius: 0; }
+  .panel.l { left: 25%; } .panel.m { left: 50%; } .panel.r { left: 75%; }
+  .ico { width: 18px; height: 18px; display: grid; place-items: center; font-size: 14px; color: #7ee9f8; }
+  .val { font-size: 16px; font-weight: 700; }
+  .unit { font-size: 9px; letter-spacing: .08em; color: rgba(242,250,252,.62); }
+  .spark { position: absolute; bottom: 12px; left: 50%; width: 56px; height: 14px; transform: translateX(-50%);
+    background: linear-gradient(135deg, transparent 46%, #7ee9f8 47% 53%, transparent 54%) 0 0/12px 100% repeat-x;
+    clip-path: polygon(0 70%, 12% 30%, 25% 60%, 38% 18%, 52% 55%, 66% 25%, 80% 62%, 92% 32%, 100% 50%, 100% 100%, 0 100%);
+    opacity: .9;
+  }
+
+  .bars { position: absolute; bottom: 13%; left: 50%; transform: translateX(-50%); display: flex; gap: 8px; align-items: flex-end; height: 42px; }
+  .bars i { display: block; width: 11px; border-radius: 4px 4px 2px 2px; background: rgba(242,250,252,.34); }
+  .bars i:nth-child(1) { height: 40%; } .bars i:nth-child(2) { height: 66%; }
+  .bars i:nth-child(3) { height: 48%; } .bars i:nth-child(4) { height: 82%; }
+  .bars i:nth-child(5) { height: 58%; } .bars i:nth-child(6) { height: 72%; }
+  .bars i:nth-child(7) { height: 100%; background: #f2fafc; box-shadow: 0 0 10px rgba(120,235,250,.55); }
+  .c .bars i:not(:last-child) { background: rgba(103,240,255,.22); }
+  .date { position: absolute; bottom: 7%; left: 0; right: 0; text-align: center; font-size: 10px; letter-spacing: .16em; color: rgba(242,250,252,.75); }
+
+  .pick { display: inline-block; margin-top: 4px; padding: 7px 12px; border-radius: 999px; background: #0d2533; border: 1px solid #24566a; color: #bfe9f2; font-size: 12px; }
+  .option.selected .pick { background: #134b5c; border-color: #43d9ee; color: #fff; }
+  .note { margin-top: 26px; padding: 14px 18px; border-left: 3px solid #43d9ee; background: #081823; color: #a9c8d3; max-width: 1180px; }
+  @media (max-width: 980px) { .grid { grid-template-columns: 1fr; max-width: 360px; } }
+</style>
+</head>
+<body>
+  <h1>FR165 UI directions</h1>
+  <p class="sub">Same data, three finishes. Click one here, then tell me in the terminal which direction to build. Mockups are illustrative; the real face stays procedural on the 390x390 watch.</p>
+
+  <div class="grid">
+    <div class="option" data-choice="refine" onclick="pick(this)">
+      <div class="tag">Lowest risk</div>
+      <h2>A · Deep Tide Refine</h2>
+      <p class="desc">Keeps today's layout and data. Deeper AMOLED blacks, softer luminous arcs, quieter tick ring, cleaner card rhythm.</p>
+      <div class="stage"><div class="face a">
+        <div class="ticks"></div><div class="ring"></div>
+        <div class="battery">▰ 87%</div>
+        <div class="clock">10<span class="dot">·</span>42</div>
+        <div class="panel l"><div class="ico">♥</div><div class="val">142</div><div class="spark"></div></div>
+        <div class="panel m"><div class="ico">◒</div><div class="val">8,432</div></div>
+        <div class="panel r"><div class="ico">⌖</div><div class="val">5.28</div><div class="unit">KM</div></div>
+        <div class="bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="date">NOV 23</div>
+      </div></div>
+      <span class="pick">Pick A</span>
+    </div>
+
+    <div class="option" data-choice="aurora" onclick="pick(this)">
+      <div class="tag">Most dramatic</div>
+      <h2>B · Aurora Glass</h2>
+      <p class="desc">Adds a soft breathing glow behind the clock and frosted-looking cards. Coolest visual jump, more drawing work on RGB565.</p>
+      <div class="stage"><div class="face b">
+        <div class="glow"></div><div class="ticks"></div><div class="ring"></div>
+        <div class="battery">▰ 87%</div>
+        <div class="clock">10<span class="dot">·</span>42</div>
+        <div class="panel l"><div class="ico">♥</div><div class="val">142</div><div class="spark"></div></div>
+        <div class="panel m"><div class="ico">◒</div><div class="val">8,432</div></div>
+        <div class="panel r"><div class="ico">⌖</div><div class="val">5.28</div><div class="unit">KM</div></div>
+        <div class="bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="date">NOV 23</div>
+      </div></div>
+      <span class="pick">Pick B</span>
+    </div>
+
+    <div class="option" data-choice="pulse" onclick="pick(this)">
+      <div class="tag">Cleanest / best battery</div>
+      <h2>C · Pure Black Pulse</h2>
+      <p class="desc">True-black AMOLED canvas, thin cyan strokes, no full gradient. Sharpest contrast and most restrained “cool”.</p>
+      <div class="stage"><div class="face c">
+        <div class="ring"></div>
+        <div class="battery">▰ 87%</div>
+        <div class="clock">10<span class="dot">·</span>42</div>
+        <div class="panel l"><div class="ico">♥</div><div class="val">142</div><div class="spark"></div></div>
+        <div class="panel m"><div class="ico">◒</div><div class="val">8,432</div></div>
+        <div class="panel r"><div class="ico">⌖</div><div class="val">5.28</div><div class="unit">KM</div></div>
+        <div class="bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="date">NOV 23</div>
+      </div></div>
+      <span class="pick">Pick C</span>
+    </div>
+  </div>
+
+  <div class="note">My pick: <strong>A</strong> first. It gives the smooth AMOLED finish you asked for without risking legibility or the 128 KB watch-face budget. B can borrow A's structure if you want more glow later.</div>
+
+<script>
+  function pick(el) {
+    document.querySelectorAll('.option').forEach(function (o) { o.classList.remove('selected'); });
+    el.classList.add('selected');
+  }
+</script>
+</body>
+</html>
