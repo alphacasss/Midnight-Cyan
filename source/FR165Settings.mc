@@ -20,6 +20,7 @@ const SET_KEY_DATE   = "showDateBottom";
 const SET_KEY_THEME  = "colorTheme";
 const SET_KEY_MINI_LEFT  = "miniLeft";
 const SET_KEY_MINI_RIGHT = "miniRight";
+const SET_KEY_APP  = "appCheck";
 
 const SET_ID_CENTER = 1;
 const SET_ID_LEFT   = 2;
@@ -29,11 +30,13 @@ const SET_ID_DATE   = 5;
 const SET_ID_THEME  = 6;
 const SET_ID_MINI_LEFT  = 7;
 const SET_ID_MINI_RIGHT = 8;
+const SET_ID_APP  = 9;
 
-// These match THEME_MIDNIGHT / THEME_SUNSET in FR165WatchView.mc. They use a
-// SET_ prefix here because Monkey C constants are project-wide.
+// These match THEME_MIDNIGHT / THEME_SUNSET / THEME_AURORA in FR165WatchView.mc.
+// They use a SET_ prefix here because Monkey C constants are project-wide.
 const SET_THEME_MIDNIGHT = 0;
 const SET_THEME_SUNSET = 1;
+const SET_THEME_AURORA = 2;
 
 const METRIC_NONE   = -1;
 const METRIC_STEPS  = 0;
@@ -42,6 +45,15 @@ const METRIC_HR     = 2;
 const METRIC_CAL    = 3;
 const METRIC_FLOORS = 4;
 const METRIC_ACTIVE = 5;
+const METRIC_BATTERY = 6;
+const METRIC_APP = 7;
+
+// App-check targets are fixed Connect IQ store IDs: SDK 9.3 can test one known
+// app with System.isAppInstalled() but cannot enumerate installed apps.
+const SET_APP_SPOTIFY = 0;
+const SET_APP_KOMOOT = 1;
+const SET_APP_YOUTUBE = 2;
+const SET_APP_STRAVA = 3;
 
 function fr165StoredNumber(key as String, fallback as Number) as Number {
     try {
@@ -58,16 +70,47 @@ function fr165ShowDate() as Boolean {
     return fr165StoredNumber(SET_KEY_DATE, 1) == 1;
 }
 
-//! Stored theme index, clamped to the two palettes compiled into the app.
+//! Stored theme index, clamped to the three palettes compiled into the app.
 function fr165Theme() as Number {
     var value = fr165StoredNumber(SET_KEY_THEME, SET_THEME_MIDNIGHT);
     if (value == SET_THEME_SUNSET) { return SET_THEME_SUNSET; }
+    if (value == SET_THEME_AURORA) { return SET_THEME_AURORA; }
     return SET_THEME_MIDNIGHT;
 }
 
 function fr165ThemeName(theme as Number) as String {
     if (theme == SET_THEME_SUNSET) { return "Sunset"; }
+    if (theme == SET_THEME_AURORA) { return "Aurora"; }
     return "Midnight";
+}
+
+//! Stored app-check target, clamped to the four store IDs offered in the menu.
+function fr165AppTarget() as Number {
+    var value = fr165StoredNumber(SET_KEY_APP, SET_APP_SPOTIFY);
+    if (value >= SET_APP_SPOTIFY && value <= SET_APP_STRAVA) {
+        return value;
+    }
+    return SET_APP_SPOTIFY;
+}
+
+function fr165AppName(target as Number) as String {
+    if (target == SET_APP_KOMOOT)   { return "Komoot"; }
+    if (target == SET_APP_YOUTUBE)  { return "YouTube"; }
+    if (target == SET_APP_STRAVA)   { return "Strava"; }
+    return "Spotify";
+}
+
+function fr165AppUri(target as Number) as String {
+    if (target == SET_APP_KOMOOT) {
+        return "store-id://d918ae1e-9e7b-4fdf-b336-46141a0ccd6a";
+    }
+    if (target == SET_APP_YOUTUBE) {
+        return "store-id://b841615b-6b4c-4425-a912-377827866362";
+    }
+    if (target == SET_APP_STRAVA) {
+        return "store-id://6b53eedd-bf67-4c18-a2d6-af1d59518357";
+    }
+    return "store-id://30c6c876-ba43-4cbb-b4c7-03583a7cb66b";
 }
 
 //! A mini slot accepts any metric used by the main cards, plus Off. Stale or
@@ -88,6 +131,8 @@ function fr165MetricName(metric as Number) as String {
     if (metric == METRIC_CAL)    { return "Calories"; }
     if (metric == METRIC_FLOORS) { return "Floors"; }
     if (metric == METRIC_ACTIVE) { return "Active min"; }
+    if (metric == METRIC_BATTERY) { return "Battery"; }
+    if (metric == METRIC_APP) { return "App check"; }
     return "Off";
 }
 
@@ -106,7 +151,7 @@ function fr165Options(slot as Number) as Array<Number> {
                 METRIC_ACTIVE, METRIC_NONE];
     }
     return [METRIC_STEPS, METRIC_DIST, METRIC_HR, METRIC_CAL, METRIC_FLOORS,
-            METRIC_ACTIVE, METRIC_NONE];
+            METRIC_ACTIVE, METRIC_BATTERY, METRIC_APP, METRIC_NONE];
 }
 
 function fr165DefaultMetric(slot as Number) as Number {
@@ -199,6 +244,8 @@ class FR165DataMenu extends WatchUi.Menu2 {
             fr165MiniMetric(SET_KEY_MINI_LEFT, METRIC_FLOORS), SET_ID_MINI_LEFT));
         addItem(fr165MenuEntry("Mini right",
             fr165MiniMetric(SET_KEY_MINI_RIGHT, METRIC_ACTIVE), SET_ID_MINI_RIGHT));
+        addItem(new WatchUi.MenuItem("App check",
+            fr165AppName(fr165AppTarget()), SET_ID_APP, null));
     }
 }
 
@@ -225,8 +272,9 @@ class FR165DataMenuDelegate extends WatchUi.Menu2InputDelegate {
 
         var updated;
         if (slot == SET_ID_THEME) {
-            var nextTheme = fr165Theme() == SET_THEME_SUNSET
-                            ? SET_THEME_MIDNIGHT : SET_THEME_SUNSET;
+            var currentTheme = fr165Theme();
+            var nextTheme = currentTheme == SET_THEME_AURORA
+                            ? SET_THEME_MIDNIGHT : currentTheme + 1;
             Storage.setValue(SET_KEY_THEME, nextTheme);
             updated = new WatchUi.MenuItem("Theme", fr165ThemeName(nextTheme),
                                            slot, null);
@@ -235,6 +283,11 @@ class FR165DataMenuDelegate extends WatchUi.Menu2InputDelegate {
             Storage.setValue(SET_KEY_DATE, show);
             updated = new WatchUi.MenuItem("Date", show == 1 ? "Bottom" : "Off",
                                            slot, null);
+        } else if (slot == SET_ID_APP) {
+            var nextTarget = (fr165AppTarget() + 1) % 4;
+            Storage.setValue(SET_KEY_APP, nextTarget);
+            updated = new WatchUi.MenuItem("App check",
+                                           fr165AppName(nextTarget), slot, null);
         } else {
             var key = fr165SlotKey(slot);
             var fallback = fr165DefaultMetric(slot);

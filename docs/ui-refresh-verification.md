@@ -1,7 +1,40 @@
 # UI refresh verification
 
-Current release verification: version `1.0.4`. The sections below it are a
-historical record of the `1.0.3` and earlier passes.
+Current release verification: version `1.1.0`. The sections below it are a
+historical record of the `1.0.4` and earlier passes.
+
+## 1.1.0 builds
+
+| Product | File | Size | SHA-256 |
+|---|---|---:|---|
+| `fr165` | `bin/FR165ResourceWatch.prg` | 624,188 bytes | `E49C32461407D63939CE91C3C86366F94B72306920179B8FD1B9449034DE15B6` |
+| `fr165m` | `bin/FR165ResourceWatch_fr165m.prg` | 624,188 bytes | `70D7CBD1544C1C502DC76FD8256AD1B9AD95E4AE2EB0400A75F3869CDDD11473` |
+
+Both targets built with Connect IQ SDK 9.3.0 / API 5.2 using the project's
+`monkeyc.bat` command and report `BUILD SUCCESSFUL` with no warnings. The size
+increase over 1.0.4 comes from the third 390×390 dithered background, the six
+extra card-value glyphs and the third pulse set. That is the explicit trade
+accepted for three switchable themes, Battery / App check data and dithered type.
+
+## 1.1.0 verification
+
+- `tools/check-ui-refresh.ps1` → `UI refresh checks PASS`; the version assertion
+  locks `manifest.xml` to `1.1.0`.
+- Battery and App check join the card and mini-slot metric lists. App check uses
+  `System.isAppInstalled("store-id://…")` for the app chosen in the customize
+  menu (Spotify, Komoot, YouTube Music, Strava Relative Effort) and fails closed
+  on an invalid or missing target. Connect IQ cannot enumerate installed apps;
+  the menu is a fixed ID picker, not a live app browser.
+- Aurora Green adds stops `0x123F35`, `0x0C2E29`, `0x071C1A`, `0x030B0B` with
+  `0x7EF7B0` accent/colon/pulse; text ink stays `0xF2FAFC` in all three themes.
+  `tools/makebg.ps1` reports a worst 8×8 block mean error of `0.45 / 255` for
+  Aurora (target `< 1.0`), with Midnight and Sunset byte-stable.
+- `tools/makeglyphs.ps1` applies a 4×4 Bayer dither to every antialiased edge so
+  the panel's 1-bit alpha path renders intermediate coverage as a fine texture.
+  Cell sizes and advances are unchanged; the harness checks alpha 0/255 only.
+- Install status: **pending** — the watch was not connected to MTP when the
+  1.1.0 build finished (`Forerunner 165 not found in MTP`). The last verified
+  watch install remains 1.0.4; see its record below for the copy-back method.
 
 ## 1.0.4 builds
 

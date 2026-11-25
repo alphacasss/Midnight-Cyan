@@ -3,13 +3,13 @@
 A procedurally drawn Connect IQ watch face for the **Garmin Forerunner 165** and
 **Forerunner 165 Music** (390 x 390 AMOLED, Connect IQ API 5.2).
 
-Marks are drawn procedurally in `onUpdate()` over one of two full-screen
-390 x 390 pre-dithered radial backgrounds (Midnight Cyan or Sunset Amber),
-blitted once. The remaining assets are alpha-matted clock digits, card values,
-large battery/date glyphs and pixel-heart frames. Each background is stored
-near-raw in the PRG, so version `1.0.4` builds are about 465 KB per target — a
-size trade accepted with the "exact mockup" design choice; both targets still
-build and load in the simulator without a warning.
+Marks are drawn procedurally in `onUpdate()` over one of three full-screen
+390 x 390 pre-dithered radial backgrounds (Midnight Cyan, Sunset Amber or
+Aurora Green), blitted once. The remaining assets are ordered-dithered alpha
+clock digits, card values, large battery/date glyphs and pixel-heart frames.
+Each background is stored near-raw in the PRG, so version `1.1.0` builds are
+larger per target — a size trade accepted with the "exact mockup" design
+choice; both targets still build and load in the simulator without a warning.
 
 ---
 
@@ -25,8 +25,8 @@ build and load in the simulator without a warning.
 | Top              | Radial gradient glowing from 28% / 18% of the square, dithered so it reads    |
 |                  | smooth on the 16-bit panel, with a soft inset vignette. Midnight Cyan uses    |
 |                  | #0D3A4E → #0A2C3E → #071426 → #02070E; Sunset Amber uses #5A2438 → #3D192A → |
-|                  | #1F0E1B → #0D0710. The battery icon and enlarged percentage sit up top in    |
-|                  | near-white ink.                                                              |
+|                  | #1F0E1B → #0D0710; Aurora Green uses #123F35 → #0C2E29 → #071C1A → #030B0B. |
+|                  | The battery icon and enlarged percentage sit up top in near-white ink.       |
 | Centre           | Digital clock rasterised from Mockup A's **system-ui 800** via headless      |
 |                  | Chrome, with real per-digit advances and a theme-coloured two-dot separator; |
 |                  | the hour is not zero padded, so 9:42 reads `9:42`. AM/PM is not shown. An     |
@@ -60,9 +60,13 @@ settings** flow instead:
    the next option; the current choice is shown under the row label.
 
 The middle, left and right cards can each show Steps, Distance, Heart rate,
-Calories, Floors or Active minutes, or be turned **Off**. The seven day bars can
-show Distance, Steps, Calories, Floors or Active minutes. The date row can be
-switched between **Bottom** and **Off**. **Theme** toggles Midnight / Sunset.
+Calories, Floors, Active minutes, Battery or App check, or be turned **Off**.
+The app check displays `YES` / `NO` for the app selected in the **App check**
+row (Spotify, Komoot, YouTube Music or Strava Relative Effort). Connect IQ can
+test a known app ID but cannot list installed apps, so this is a fixed choice
+rather than a live app browser. The seven day bars can show Distance, Steps,
+Calories, Floors or Active minutes. The date row can be switched between
+**Bottom** and **Off**. **Theme** cycles Midnight → Sunset → Aurora.
 **Mini left** and **Mini right** use the same metric list as the cards (including
 Off) and default to Floors and Active minutes. Choices are stored on the watch
 and survive a restart; a theme change repaints the face immediately.
@@ -79,10 +83,11 @@ clears to black instead of drawing a dim clock, so AOD has nothing to burn in.
   square, with a 34 px inset vignette. Midnight Cyan keeps the original
   #0D3A4E → #0A2C3E → #071426 → #02070E ramp, cyan accents (#7EE9F8 icons,
   #6CE6F5 separator) and cyan pulse. Sunset Amber uses #5A2438 → #3D192A →
-  #1F0E1B → #0D0710 with #FFB86B accents, separator and pulse. Text ink stays
-  near-white (#F2FAFC) in both themes, so the typed glyph atlases are not
-  duplicated. Every mark is blended with the background beneath it to fake
-  transparency.
+  #1F0E1B → #0D0710 with #FFB86B accents, separator and pulse. Aurora Green
+  uses #123F35 → #0C2E29 → #071C1A → #030B0B with #7EF7B0 accents, separator
+  and pulse. Text ink stays near-white (#F2FAFC) in all three themes, so the
+  typed glyph atlases are not duplicated. Every mark is blended with the
+  background beneath it to fake transparency.
 * The watch panel is **16-bit (RGB565)**, so a plain ramp bands badly. Each
   theme's gradient is baked into a full-screen 390 x 390 PNG with the same
   8-phase column-shifted ordered dither: every 8 x 8 block averages back to the
@@ -94,11 +99,13 @@ clears to black instead of drawing a dim clock, so AOD has nothing to burn in.
   measurably narrower than the mockup. The shipped clock therefore uses Mockup
   A's own CSS font: headless Chrome renders `system-ui` 800 at 55 px (scaled
   292 → 390) into ten alpha PNG glyphs (`resources/drawables/digit0.png` …
-  `digit9.png`) with grayscale antialiasing. Each sits in a 52 × 58 cell with a
+  `digit9.png`) with ordered-dithered alpha. Each sits in a 52 × 58 cell with a
   54 px ink height and the real per-digit advances
   `[40, 32, 40, 40, 42, 40, 40, 40, 40, 40]`; the SDK's bitmap-font
-  `antialias="true"` flag still compiles to a 1-bit mask here. This keeps the
-  curves smooth, the narrow `1` honest, and the time centred as the hour changes.
+  `antialias="true"` flag still compiles to a 1-bit mask here. The generator now
+  dithers every antialiased edge into a 4 × 4 transparent/opaque pattern, so the
+  panel renders intermediate coverage as a fine texture instead of jagged
+  staircase steps. Cell sizes and advances are unchanged.
 * The date was moved out from between the clock and the middle card, where it
   crowded the face, to its own quiet row under the weekly bars. The header stays
   battery-only.
@@ -126,22 +133,24 @@ clears to black instead of drawing a dim clock, so AOD has nothing to burn in.
 
 ```
 FR165ResourceWatch/
-├── manifest.xml                     # app id, version 1.0.4, products, permissions
+├── manifest.xml                     # app id, version 1.1.0, products, permissions
 ├── monkey.jungle                    # build config
 ├── developer_key.der                # signing key used by monkeyc -y
 ├── source/
 │   ├── FR165WatchApp.mc             # AppBase entry point, settings view hook
 │   ├── FR165WatchView.mc            # drawing, themes, mini lane, data, storage
-│   └── FR165Settings.mc             # on-device settings menu (8 rows)
+│   └── FR165Settings.mc             # on-device settings menu (10 rows)
 └── resources/
     ├── drawables/drawables.xml      # all declared drawables
     ├── drawables/launcher_icon.png  # 54 x 54 px
     ├── drawables/bg_radial.png      # Midnight 390 x 390 dithered background
     ├── drawables/bg_radial_sunset.png # Sunset 390 x 390 dithered background
+    ├── drawables/bg_radial_aurora.png # Aurora 390 x 390 dithered background
     ├── drawables/digit0.png … digit9.png
     ├── drawables/Gl*.png, Lg*.png   # tiny and enlarged alpha glyph atlases
     ├── drawables/Pulse0..3.png      # cyan pixel-heart frames
     ├── drawables/PulseS0..3.png     # amber pixel-heart frames
+    ├── drawables/PulseG0..3.png     # Aurora green pixel-heart frames
     └── strings/strings.xml
 docs/
 ├── preview.png                      # Midnight live simulator capture
@@ -196,10 +205,10 @@ The output is `bin/FR165ResourceWatch.prg`.
    **FR165 Resource Face**. Long-press again and choose **Settings** to change
    the theme, mini slots, cards and week bars.
 
-Status for `1.0.4`: **installed and hash-verified on the Forerunner 165**. The
-copy-back SHA-256 matched the local build exactly and the install script printed
-`VERIFIED: hashes match - install OK`. If it is not already active, select
-**FR165 Resource Face** on the watch.
+Status for `1.1.0`: **pending watch install**. The `fr165` PRG is built and
+hash-recorded in `docs/ui-refresh-verification.md`; the last hash-verified watch
+install was `1.0.4`. If the 1.1.0 build is not installed yet, copy it as above
+and select **FR165 Resource Face** on the watch.
 
 The watch exposes MTP only (no drive letter), and Windows reports every file in
 `GARMIN\APPS` as **0 bytes** — that is an MTP metadata quirk, not a failed copy.
@@ -239,24 +248,28 @@ store's developer upload flow.
   so every box clears the ring (inner radius 179.5 px).
 * **Permissions:** `SensorHistory` (heart-rate history for the sparkline) and
   `UserProfile` (max heart rate for the gauge scale).
-* **Radial assets:** `bg_radial.png` and `bg_radial_sunset.png` are generated by
-  `tools/makebg.ps1` from their four stops and the identical inset vignette.
-  The 8-phase column-shifted ordered dither uses only levels exact on a 5/6/5
-  (RGB565) panel, and the script verifies every 8 x 8 block mean against the
-  ideal radial colour (Midnight 0.47 / 255, Sunset 0.42 / 255). Regenerate them
-  with the generator if a palette or the centre ever changes;
+* **Radial assets:** `bg_radial.png`, `bg_radial_sunset.png` and
+  `bg_radial_aurora.png` are generated by `tools/makebg.ps1` from their four
+  stops and the identical inset vignette. The 8-phase column-shifted ordered
+  dither uses only levels exact on a 5/6/5 (RGB565) panel, and the script
+  verifies every 8 x 8 block mean against the ideal radial colour. Regenerate
+  them with the generator if a palette or the centre ever changes;
   `tools/check-ui-refresh.ps1` checks the rest of the UI invariants.
-* **Clock edges:** `Dc.setAntiAlias(true)` only affects primitives, and the font
+* **Type edges:** `Dc.setAntiAlias(true)` only affects primitives, and the font
   converter emits a 1-bit glyph mask on this device even with `antialias="true"`.
-  The clock therefore uses PNG alpha bitmaps; `drawBitmap()` blends them through
-  the device's `alphaBlendingSupport`, preserving the supersampled edge levels.
+  The clock and tiny atlases therefore use PNG alpha bitmaps whose antialiased
+  edges are converted to a 4 × 4 Bayer dither of alpha 0/255 by
+  `tools/makeglyphs.ps1`. That preserves apparent coverage through the 1-bit
+  alpha path without enlarging any glyph cell.
 * **Nullable members:** a typed member that can be null must be declared
   `as SomeType or Null`; `private var x as SomeType;` is rejected by the compiler
   even though it has no initialiser.
 * **Storage keys:** `dataCenter`, `dataLeft`, `dataRight`, `dataChart` and
-  `showDateBottom` hold the wearer's choices. Version `1.0.4` adds `colorTheme`
-  (0 Midnight, 1 Sunset), `miniLeft` and `miniRight`; missing or hand-edited
-  values fall back to Midnight / Floors / Active minutes. Weekly history uses
+  `showDateBottom` hold the wearer's choices. Version `1.1.0` adds `colorTheme`
+  (0 Midnight, 1 Sunset, 2 Aurora), `miniLeft`, `miniRight` and `appCheck`
+  (0 Spotify, 1 Komoot, 2 YouTube Music, 3 Strava Relative Effort); missing or
+  hand-edited values fall back to Midnight / Floors / Active minutes / Spotify.
+  Weekly history uses
   `weekM2` / `weekKey2` for distance (kept for compatibility with earlier
   builds) and `histV<n>` / `histK<n>` for the other chart metrics, where `<n>` is
   the metric id. The `2` suffix on the distance keys discards data written by an

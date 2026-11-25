@@ -2,7 +2,7 @@
 #
 # The Connect IQ font converter still emits a 1-bit mask on the FR165 panel, so
 # every piece of type that has to match the mockup's small sizes is drawn as a
-# supersampled, antialiased alpha PNG. Four sets are produced:
+# supersampled, ordered-dithered alpha PNG. Four sets are produced:
 #   digit0..digit9.png  52x58 clock numerals, Chrome system-ui 800 at 55px
 #   val0..valDash.png   20x24 card values, Chrome system-ui 700 at 16px
 #   Gl*.png             8x12 tiny glyphs (9 px ink) for date/battery/units
@@ -29,6 +29,35 @@ $clockFontCss = '800 55px system-ui'
 $valueFontCss = '700 16px system-ui'
 $LARGE_GLYPH_PREFIX = "Lg"
 $PULSE_FRAME_COUNT = 4
+$STRIP_WIDTH = 1500      # 20 value glyphs at 50 CSS px + margin, scaled to panel
+
+# The FR165 bitmap path keeps only 1-bit alpha. Convert each antialiased edge to
+# a 4x4 ordered dither of fully transparent / fully opaque pixels so the panel
+# shows the intermediate coverage as a fine texture instead of a hard staircase.
+$DITHER4 = @(
+  0, 8, 2, 10,
+  12, 4, 14, 6,
+  3, 11, 1, 9,
+  15, 7, 13, 5
+)
+
+function Get-BayerThreshold {
+  param([int]$X, [int]$Y)
+  $i = (($Y % 4) * 4) + ($X % 4)
+  return (($DITHER4[$i] + 0.5) * 16.0)
+}
+
+function Convert-DitheredAlpha {
+  param([System.Drawing.Bitmap]$Bitmap)
+  for ($y = 0; $y -lt $Bitmap.Height; $y++) {
+    for ($x = 0; $x -lt $Bitmap.Width; $x++) {
+      $p = $Bitmap.GetPixel($x, $y)
+      if ($p.A -le 0) { continue }
+      $alpha = if ($p.A -gt (Get-BayerThreshold -X $x -Y $y)) { 255 } else { 0 }
+      $Bitmap.SetPixel($x, $y, [System.Drawing.Color]::FromArgb([int]$alpha, 255, 255, 255))
+    }
+  }
+}
 
 function Render-ChromeStrip {
     param(
@@ -41,7 +70,7 @@ function Render-ChromeStrip {
     )
     $htmlPath = Join-Path $TempDir ('glyphs_' + [guid]::NewGuid().ToString('N') + '.html')
     $sb = New-Object System.Text.StringBuilder
-    [void]$sb.Append("<!DOCTYPE html><html><head><meta charset='utf-8'><style>*{margin:0;padding:0;box-sizing:border-box}body{width:1100px;height:120px;overflow:hidden;background:#000}.wrap{width:1100px;height:120px;transform:scale($scale);transform-origin:top left}.g{position:absolute;top:${TopCss}px;font:$FontCss;letter-spacing:-3px;color:#fff;line-height:1}</style></head><body><div class='wrap'>")
+    [void]$sb.Append("<!DOCTYPE html><html><head><meta charset='utf-8'><style>*{margin:0;padding:0;box-sizing:border-box}body{width:${STRIP_WIDTH}px;height:120px;overflow:hidden;background:#000}.wrap{width:${STRIP_WIDTH}px;height:120px;transform:scale($scale);transform-origin:top left}.g{position:absolute;top:${TopCss}px;font:$FontCss;letter-spacing:-3px;color:#fff;line-height:1}</style></head><body><div class='wrap'>")
     for ($i = 0; $i -lt $Chars.Count; $i++) {
         [void]$sb.AppendFormat("<div class='g' style='left:{0}px'>{1}</div>", (10 + $i * $StepCss), $Chars[$i])
     }
@@ -49,7 +78,7 @@ function Render-ChromeStrip {
     [System.IO.File]::WriteAllText($htmlPath, $sb.ToString())
 
     $url = 'file:///' + ($htmlPath -replace '\\','/')
-    & $chrome --headless=new --disable-gpu --hide-scrollbars --force-device-scale-factor=1 --window-size=1100,120 --screenshot="$Png" $url 2>$null | Out-Null
+    & $chrome --headless=new --disable-gpu --hide-scrollbars --force-device-scale-factor=1 --window-size=$STRIP_WIDTH,120 --screenshot="$Png" $url 2>$null | Out-Null
     Remove-Item $htmlPath -Force -ErrorAction SilentlyContinue
     if (-not (Test-Path $Png)) { throw "Chrome screenshot failed: $Png" }
     return [System.Drawing.Bitmap]::FromFile($Png)
@@ -108,7 +137,8 @@ function Save-ChromeGlyph {
                 $dx = $left + ($x - $minX)
                 $dy = $dyBase + ($y - $referenceY)
                 if ($dx -ge 0 -and $dx -lt $W -and $dy -ge 0 -and $dy -lt $H) {
-                    $sprite.SetPixel($dx, $dy, [System.Drawing.Color]::FromArgb($lum,255,255,255))
+                    $alpha = if ($lum -gt (Get-BayerThreshold -X $dx -Y $dy)) { 255 } else { 0 }
+                    $sprite.SetPixel($dx, $dy, [System.Drawing.Color]::FromArgb($alpha,255,255,255))
                 }
             }
         }
@@ -128,9 +158,9 @@ for ($d = 0; $d -le 9; $d++) {
 $clockBmp.Dispose()
 
 # Card values: digits plus the punctuation used by metricText().
-$valueChars = @('0','1','2','3','4','5','6','7','8','9',',','.','K','-')
+$valueChars = @('0','1','2','3','4','5','6','7','8','9',',','.','K','-','Y','E','S','N','O','%')
 $valueBmp = Render-ChromeStrip -Chars $valueChars -StepCss 50 -FontCss $valueFontCss -TopCss 20 -Png (Join-Path $temp 'fr165_value_strip.png') -TempDir $temp
-$valueNames = @('Val0','Val1','Val2','Val3','Val4','Val5','Val6','Val7','Val8','Val9','ValComma','ValDot','ValK','ValDash')
+$valueNames = @('Val0','Val1','Val2','Val3','Val4','Val5','Val6','Val7','Val8','Val9','ValComma','ValDot','ValK','ValDash','ValY','ValE','ValS','ValN','ValO','ValPct')
 $valueBaseY = Get-ChromeInkTop -Bitmap $valueBmp -PenX ([int][Math]::Round(10*$scale)) -NextPenX ([int][Math]::Round(60*$scale))
 for ($i = 0; $i -lt $valueChars.Count; $i++) {
     $penX = [int][Math]::Round((10 + $i*50) * $scale)
@@ -178,6 +208,7 @@ function New-Glyph {
     $g2.PixelOffsetMode = [System.Drawing.Drawing2D.PixelOffsetMode]::HighQuality
     $g2.DrawImage($hi, 0, 0, $W, $H)
     $g2.Dispose()
+    Convert-DitheredAlpha -Bitmap $small
     $small.Save((Join-Path $out "$Name.png"), [System.Drawing.Imaging.ImageFormat]::Png)
     $small.Dispose()
     $hi.Dispose()
@@ -292,8 +323,12 @@ New-PixelHeartFrame -Index 0 -Name "PulseS0" -Ink 0xFFB86B
 New-PixelHeartFrame -Index 1 -Name "PulseS1" -Ink 0xFFB86B
 New-PixelHeartFrame -Index 2 -Name "PulseS2" -Ink 0xFFB86B
 New-PixelHeartFrame -Index 3 -Name "PulseS3" -Ink 0xFFB86B
+New-PixelHeartFrame -Index 0 -Name "PulseG0" -Ink 0x7EF7B0
+New-PixelHeartFrame -Index 1 -Name "PulseG1" -Ink 0x7EF7B0
+New-PixelHeartFrame -Index 2 -Name "PulseG2" -Ink 0x7EF7B0
+New-PixelHeartFrame -Index 3 -Name "PulseG3" -Ink 0x7EF7B0
 
-Write-Output "generated 10 Chrome clock digits, $($valueChars.Count) Chrome value glyphs, $($chars.Count) tiny glyphs, $($largeChars.Count) large glyphs and $($PULSE_FRAME_COUNT * 2) pixel heart frames in $out"
+Write-Output "generated 10 Chrome clock digits, $($valueChars.Count) Chrome value glyphs, $($chars.Count) tiny glyphs, $($largeChars.Count) large glyphs and $($PULSE_FRAME_COUNT * 3) pixel heart frames in $out"
 
 # Ink metrics of the generated clock digits (for the harness / visual checks).
 foreach ($n in @('digit0','digit1','digit8')) {

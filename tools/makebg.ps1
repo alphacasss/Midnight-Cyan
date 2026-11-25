@@ -1,8 +1,8 @@
 Add-Type -AssemblyName System.Drawing
 
-# Two fixed palettes from Mockup A and the Sunset Amber variant. The ramp is
+# Three fixed palettes: Mockup A, Sunset Amber and Aurora Green. The ramp is
 # radial from 28%/18% of the square to the farthest corner, with the same inset
-# vignette for both. Each theme gets its own baked 390x390 dithered PNG.
+# vignette for all three. Each theme gets its own baked 390x390 dithered PNG.
 $W = 390; $H = 390
 $CX = 109.0; $CY = 70.0
 $R = 426.0
@@ -23,6 +23,15 @@ $THEMES = @(
       @{ p = 0.32; c = @(0x3d,0x19,0x2a) },
       @{ p = 0.68; c = @(0x1f,0x0e,0x1b) },
       @{ p = 1.00; c = @(0x0d,0x07,0x10) }
+    )
+  },
+  @{
+    file = 'bg_radial_aurora.png'
+    stops = @(
+      @{ p = 0.00; c = @(0x12,0x3f,0x35) },
+      @{ p = 0.32; c = @(0x0c,0x2e,0x29) },
+      @{ p = 0.68; c = @(0x07,0x1c,0x1a) },
+      @{ p = 1.00; c = @(0x03,0x0b,0x0b) }
     )
   }
 )

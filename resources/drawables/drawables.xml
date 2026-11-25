@@ -4,6 +4,7 @@
          dither is what keeps the gradient from banding. See makebg.ps1. -->
     <bitmap id="BgRadial" filename="bg_radial.png" />
     <bitmap id="BgRadialSunset" filename="bg_radial_sunset.png" />
+    <bitmap id="BgRadialAurora" filename="bg_radial_aurora.png" />
     <!-- Clock numerals as alpha bitmaps. The SDK's bitmap-font antialias flag
          still compiles to a 1-bit mask on this device; PNG alpha survives. -->
     <bitmap id="Digit0" filename="digit0.png" />
@@ -32,6 +33,12 @@
     <bitmap id="ValDot" filename="ValDot.png" />
     <bitmap id="ValK" filename="ValK.png" />
     <bitmap id="ValDash" filename="ValDash.png" />
+    <bitmap id="ValY" filename="ValY.png" />
+    <bitmap id="ValE" filename="ValE.png" />
+    <bitmap id="ValS" filename="ValS.png" />
+    <bitmap id="ValN" filename="ValN.png" />
+    <bitmap id="ValO" filename="ValO.png" />
+    <bitmap id="ValPct" filename="ValPct.png" />
     <!-- Four crisp pixel frames for the awake-only HR heart pulse. Frame 0 is
          the resting heart; the other three contract, flare and settle. -->
     <bitmap id="Pulse0" filename="Pulse0.png" />
@@ -43,6 +50,11 @@
     <bitmap id="PulseS1" filename="PulseS1.png" />
     <bitmap id="PulseS2" filename="PulseS2.png" />
     <bitmap id="PulseS3" filename="PulseS3.png" />
+    <!-- Aurora Green pixel heart frames. -->
+    <bitmap id="PulseG0" filename="PulseG0.png" />
+    <bitmap id="PulseG1" filename="PulseG1.png" />
+    <bitmap id="PulseG2" filename="PulseG2.png" />
+    <bitmap id="PulseG3" filename="PulseG3.png" />
     <!-- Tiny alpha glyphs for the date, battery label and units. The built-in
          FONT_XTINY is ~19 px tall on the FR165; Mockup A needs ~9 px. See
          tools/makeglyphs.ps1. -->

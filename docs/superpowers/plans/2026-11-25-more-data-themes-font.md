@@ -1,0 +1,106 @@
+# Plan — more data, smoother type, and a third theme
+
+Spec: `docs/superpowers/specs/2026-11-25-more-data-themes-font-design.md`
+
+## Global constraints
+
+- Do not change any glyph cell size, advance, card x/y, ring angle, bar geometry,
+  or date format.
+- Keep Midnight Cyan and Sunset Amber assets and palette bytes stable.
+- Keep the existing 300 ms awake-only HR pulse and blank AOD path.
+- Version `1.1.0`; both targets build warning-free with SDK 9.3.0.
+- Write tests first, watch them fail, then implement.
+
+## Task 1 — Battery and installed-app data
+
+**Interfaces:** Task 1 extends the value atlas; Task 3 changes the generator.
+Agreement: Task 1 adds characters, Task 3 changes only alpha treatment, so both
+operate on the same final generator without conflicting.
+
+RED:
+
+1. Add harness assertions for `METRIC_BATTERY = 6`, `METRIC_APP = 7`,
+   `appCheck`/id `9`, app-name and URI helpers, metrics in the options list,
+   `checkAppInstalled()`, card text `YES`/`NO`, mini text `APP Y`/`APP N`,
+   battery icon, app icon, and `ValY/ValE/ValS/ValN/ValO/ValPct` resources.
+2. Add generated-asset assertions that the six new value PNGs exist and carry
+   opaque pixels.
+3. Run `powershell -ExecutionPolicy Bypass -File tools\check-ui-refresh.ps1`;
+   expected: fail with a new-data assertion.
+
+GREEN:
+
+1. Update `FR165Settings.mc` with the two metrics, app target setting, names,
+   URIs, option lists, and menu row.
+2. Update `FR165WatchView.mc` with cached app-installed state, data dispatch,
+   mini text, value IDs/advances, and the battery/app icons.
+3. Update `tools/makeglyphs.ps1` and `drawables.xml` for the six extra value
+   glyphs; regenerate glyphs.
+4. Run the harness; expected: `UI refresh checks PASS` except for later tasks.
+
+## Task 2 — Aurora Green theme
+
+RED:
+
+1. Add harness assertions for `THEME_AURORA = 2`, `SET_THEME_AURORA = 2`,
+   Aurora stops in `makebg.ps1`, `bg_radial_aurora.png`, `BgRadialAurora`,
+   all seven three-entry palette arrays, third pulse set, and PulseG pixel
+   colour/alpha.
+2. Run the harness; expected: fail with an Aurora assertion.
+
+GREEN:
+
+1. Add the third theme to `makebg.ps1` and regenerate backgrounds.
+2. Add Aurora drawables and pulse frames to `makeglyphs.ps1`/`drawables.xml`.
+3. Update theme cycling in `FR165Settings.mc` and palette/background/pulse
+   dispatch in `FR165WatchView.mc`.
+4. Run the harness; expected: theme assertions pass.
+
+## Task 3 — Ordered-dithered type edges
+
+RED:
+
+1. Add harness assertions for a 4×4 Bayer threshold helper in
+   `makeglyphs.ps1` and for generated `digit0`, `Val0`, `GlA`, `LgA`, `ValY`,
+   `ValPct` PNGs having alpha values only `0` or `255` plus both transparent
+   and opaque edge pixels.
+2. Run the harness; expected: fail with an alpha/dither assertion.
+
+GREEN:
+
+1. Add the dither helper and apply it to Chrome glyphs and GDI tiny glyphs;
+   regenerate all glyphs.
+2. Confirm generated glyph cells and advances are unchanged.
+3. Run the harness; expected: `UI refresh checks PASS`.
+
+## Task 4 — Version, builds, docs, install, publish
+
+1. Bump manifest/harness/README to `1.1.0`.
+2. Update README and `docs/ui-refresh-verification.md` for new data, themes,
+   dithered type, build hashes, and install status.
+3. Run the full harness and both `monkeyc.bat` builds.
+4. Hash artifacts; install `fr165` via MTP and verify copy-back hash if present.
+5. Upload changed files to `alphacasss/Midnight-Cyan` via GitHub API and verify
+   remote commit and key-file hashes. No local Git binary/repo exists.
+
+## Status — 2026-11-25
+
+- [x] Task 1 — Battery and installed-app data (harness RED→GREEN, build green).
+- [x] Task 2 — Aurora Green theme (harness RED→GREEN, background worst error
+  0.45/255, build green).
+- [x] Task 3 — Ordered-dithered type edges (harness RED→GREEN; alpha 0/255 only,
+  cell sizes and advances unchanged).
+- [x] Task 4 steps 1–3 — version `1.1.0`, docs, harness and both builds green.
+- [ ] Task 4 step 4 — watch install pending; the Forerunner 165 was not present
+  in MTP when the build finished. PRGs are hashed in
+  `docs/ui-refresh-verification.md`.
+- [ ] Task 4 step 5 — GitHub publish pending a fresh PAT (no local git/gh binary
+  or credential remains in this session).
+
+## Review focus
+
+- New metrics must not overflow cards or mini chips, and must not change type
+  sizes.
+- App check must fail closed when the ID is absent or the API throws.
+- Theme cycling and pulse indices must stay within 0..2 / 0..3.
+- Dithered alpha must not alter glyph placement or cell dimensions.

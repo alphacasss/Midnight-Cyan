@@ -102,11 +102,11 @@ const LARGE_GLYPH_IDS = [
     Rez.Drawables.LgColon];
 
 // ---------------------------------------------------------------------------
-//  Palette - two baked backgrounds share one ink colour and one vignette.
+//  Palette - three baked backgrounds share one ink colour and one vignette.
 //  Midnight Cyan keeps Mockup A's radial ramp from #0D3A4E through #0A2C3E and
-//  #071426 into #02070E. Sunset Amber uses the same geometry with #5A2438,
-//  #3D192A, #1F0E1B and #0D0710. Only the background, accent, colon and pulse
-//  ink change with the theme; text stays near-white C_INK in both.
+//  #071426 into #02070E. Sunset Amber uses #5A2438, #3D192A, #1F0E1B and
+//  #0D0710. Aurora Green uses #123F35, #0C2E29, #071C1A and #030B0B. Only the
+//  background, accent, colon and pulse ink change; text stays near-white C_INK.
 //
 //  bgAt(x, y) mirrors tools/makebg.ps1 exactly so every pre-blended mark uses
 //  the colour actually under it, not the colour on the centre row.
@@ -121,24 +121,25 @@ const BG_VIGNETTE_A = 0.55;
 
 const THEME_MIDNIGHT = 0;
 const THEME_SUNSET = 1;
+const THEME_AURORA = 2;
 
-// Index 0 = Midnight Cyan, 1 = Sunset Amber. These values must stay in parity
-// with the stops in tools/makebg.ps1.
-const THEME_BG0 = [0x0D3A4E, 0x5A2438];
-const THEME_BG1 = [0x0A2C3E, 0x3D192A];
-const THEME_BG2 = [0x071426, 0x1F0E1B];
-const THEME_BG3 = [0x02070E, 0x0D0710];
-const THEME_ACCENT = [0x7EE9F8, 0xFFB86B];
-const THEME_COLON = [0x6CE6F5, 0xFFB86B];
+// Index 0 = Midnight Cyan, 1 = Sunset Amber, 2 = Aurora Green. These values
+// must stay in parity with the stops in tools/makebg.ps1.
+const THEME_BG0 = [0x0D3A4E, 0x5A2438, 0x123F35];
+const THEME_BG1 = [0x0A2C3E, 0x3D192A, 0x0C2E29];
+const THEME_BG2 = [0x071426, 0x1F0E1B, 0x071C1A];
+const THEME_BG3 = [0x02070E, 0x0D0710, 0x030B0B];
+const THEME_ACCENT = [0x7EE9F8, 0xFFB86B, 0x7EF7B0];
+const THEME_COLON = [0x6CE6F5, 0xFFB86B, 0x7EF7B0];
 
 const C_INK = 0xF2FAFC;         // near-white, cool: reads on every stop
 
 //! Full-screen watch face for the Forerunner 165.
 //!
-//! Marks are drawn procedurally in onUpdate() over one of two full-screen
-//! pre-dithered radial bitmaps on the 390x390 round AMOLED panel. The roughly
-//! 465 KB 1.0.4 PRG size is the accepted trade for matching Mockup A exactly
-//! in two switchable themes; both targets build and load without a warning.
+//! Marks are drawn procedurally in onUpdate() over one of three full-screen
+//! pre-dithered radial bitmaps on the 390x390 round AMOLED panel. The PRG size
+//! is the accepted trade for matching Mockup A exactly in three switchable
+//! themes; both targets build and load without a warning.
 class FR165WatchView extends WatchUi.WatchFace {
 
     // ---- live data -------------------------------------------------------
@@ -161,6 +162,8 @@ class FR165WatchView extends WatchUi.WatchFace {
     private var _showDate as Boolean = true;
     private var _miniLeft as Number = METRIC_FLOORS;
     private var _miniRight as Number = METRIC_ACTIVE;
+    private var _appTarget as Number = 0;
+    private var _appInstalled as Boolean = false;
 
     // ---- seven day history (index 0 = Monday ... 6 = Sunday) --------------
     private var _weekV as Array<Number> = [0, 0, 0, 0, 0, 0, 0];
@@ -200,6 +203,18 @@ class FR165WatchView extends WatchUi.WatchFace {
         _theme = fr165Theme();
         _miniLeft = fr165MiniMetric(SET_KEY_MINI_LEFT, METRIC_FLOORS);
         _miniRight = fr165MiniMetric(SET_KEY_MINI_RIGHT, METRIC_ACTIVE);
+        _appTarget = fr165AppTarget();
+        _appInstalled = checkAppInstalled();
+    }
+
+    //! Ask the system only about the app chosen in the customize menu. A bad or
+    //! missing target fails closed; the face never guesses that an app exists.
+    private function checkAppInstalled() as Boolean {
+        try {
+            return System.isAppInstalled(fr165AppUri(_appTarget));
+        } catch (e) {
+            return false;
+        }
     }
 
     // -----------------------------------------------------------------------
@@ -304,6 +319,7 @@ class FR165WatchView extends WatchUi.WatchFace {
         var stats = System.getSystemStats();
         _battery = stats.battery;
         _charging = stats.charging;
+        _appInstalled = checkAppInstalled();
 
         try {
             var mon = ActivityMonitor.getInfo();
@@ -409,7 +425,9 @@ class FR165WatchView extends WatchUi.WatchFace {
     const PULSE_IDS = [[Rez.Drawables.Pulse0, Rez.Drawables.Pulse1,
                         Rez.Drawables.Pulse2, Rez.Drawables.Pulse3],
                        [Rez.Drawables.PulseS0, Rez.Drawables.PulseS1,
-                        Rez.Drawables.PulseS2, Rez.Drawables.PulseS3]];
+                        Rez.Drawables.PulseS2, Rez.Drawables.PulseS3],
+                       [Rez.Drawables.PulseG0, Rez.Drawables.PulseG1,
+                        Rez.Drawables.PulseG2, Rez.Drawables.PulseG3]];
 
     //! Static heart for the HR card. Two lobes plus a point, in the theme accent.
     //! Only the mini lane pulses; the card keeps Mockup A's resting silhouette.
@@ -532,15 +550,20 @@ class FR165WatchView extends WatchUi.WatchFace {
         }
     }
 
-    //! Clamp a stored theme index to the two palettes compiled into the PRG.
+    //! Clamp a stored theme index to the three palettes compiled into the PRG.
     private function themeIndex() as Number {
         if (_theme == THEME_SUNSET) { return THEME_SUNSET; }
+        if (_theme == THEME_AURORA) { return THEME_AURORA; }
         return THEME_MIDNIGHT;
     }
 
     private function currentBackgroundResource() as Lang.ResourceId {
-        if (themeIndex() == THEME_SUNSET) {
+        var idx = themeIndex();
+        if (idx == THEME_SUNSET) {
             return Rez.Drawables.BgRadialSunset;
+        }
+        if (idx == THEME_AURORA) {
+            return Rez.Drawables.BgRadialAurora;
         }
         return Rez.Drawables.BgRadial;
     }
@@ -884,12 +907,18 @@ class FR165WatchView extends WatchUi.WatchFace {
     const VALUE_DOT_ID = Rez.Drawables.ValDot;
     const VALUE_K_ID = Rez.Drawables.ValK;
     const VALUE_DASH_ID = Rez.Drawables.ValDash;
+    const VALUE_EXTRA_CHARS = ["Y", "E", "S", "N", "O", "%"];
+    const VALUE_EXTRA_IDS = [
+        Rez.Drawables.ValY, Rez.Drawables.ValE, Rez.Drawables.ValS,
+        Rez.Drawables.ValN, Rez.Drawables.ValO, Rez.Drawables.ValPct
+    ];
 
     //! Chrome's measured advances at 16px, scaled 292 -> 390 and rounded.
     private function valueAdv(ch as String) as Number {
         if (ch.equals(",") || ch.equals(".")) { return 6; }
         if (ch.equals("K")) { return 14; }
         if (ch.equals("-")) { return 9; }
+        if (ch.equals("%")) { return 16; }
         return 12;
     }
 
@@ -898,6 +927,9 @@ class FR165WatchView extends WatchUi.WatchFace {
         if (ch.equals(".")) { return VALUE_DOT_ID; }
         if (ch.equals("K")) { return VALUE_K_ID; }
         if (ch.equals("-")) { return VALUE_DASH_ID; }
+        for (var i = 0; i < VALUE_EXTRA_CHARS.size(); i++) {
+            if (ch.equals(VALUE_EXTRA_CHARS[i])) { return VALUE_EXTRA_IDS[i]; }
+        }
         var d = ch.toNumber();
         if (d >= 0 && d < 10) { return VALUE_IDS[d]; }
         return null;
@@ -970,6 +1002,8 @@ class FR165WatchView extends WatchUi.WatchFace {
         if (metric == METRIC_CAL)    { drawFlame(dc, cx, cy); }
         if (metric == METRIC_FLOORS) { drawStairs(dc, cx, cy); }
         if (metric == METRIC_ACTIVE) { drawMiniClock(dc, cx, cy); }
+        if (metric == METRIC_BATTERY) { drawCardBatteryIcon(dc, cx, cy); }
+        if (metric == METRIC_APP) { drawAppIcon(dc, cx, cy); }
     }
 
     private function metricText(metric as Number) as String {
@@ -979,6 +1013,8 @@ class FR165WatchView extends WatchUi.WatchFace {
         if (metric == METRIC_CAL)    { return thousands(_calories); }
         if (metric == METRIC_FLOORS) { return _floors.format("%d"); }
         if (metric == METRIC_ACTIVE) { return _activeMin.format("%d"); }
+        if (metric == METRIC_BATTERY) { return _battery.toNumber().format("%d"); }
+        if (metric == METRIC_APP) { return _appInstalled ? "YES" : "NO"; }
         return "--";
     }
 
@@ -988,6 +1024,7 @@ class FR165WatchView extends WatchUi.WatchFace {
         if (metric == METRIC_CAL)    { return "KCAL"; }
         if (metric == METRIC_FLOORS) { return "FLOORS"; }
         if (metric == METRIC_ACTIVE) { return "MIN"; }
+        if (metric == METRIC_BATTERY) { return "%"; }
         return null;
     }
 
@@ -1010,6 +1047,10 @@ class FR165WatchView extends WatchUi.WatchFace {
         if (metric == METRIC_CAL) { return "CAL " + compactCount(_calories); }
         if (metric == METRIC_FLOORS) { return "FLR " + _floors.format("%d"); }
         if (metric == METRIC_ACTIVE) { return "ACT " + _activeMin.format("%d"); }
+        if (metric == METRIC_BATTERY) {
+            return "BAT " + _battery.toNumber().format("%d") + "%";
+        }
+        if (metric == METRIC_APP) { return _appInstalled ? "APP Y" : "APP N"; }
         return "";
     }
 
@@ -1092,6 +1133,29 @@ class FR165WatchView extends WatchUi.WatchFace {
         dc.drawCircle(cx, cy, 8);
         dc.drawLine(cx, cy, cx, cy - 5);
         dc.drawLine(cx, cy, cx + 4, cy + 2);
+        dc.setPenWidth(1);
+    }
+
+    //! Card-sized battery: a small gauge filled to the live percentage.
+    private function drawCardBatteryIcon(dc as Graphics.Dc, cx as Number,
+                                         cy as Number) as Void {
+        dc.setColor(accentColor(), Graphics.COLOR_TRANSPARENT);
+        dc.setPenWidth(1);
+        dc.drawRoundedRectangle(cx - 8, cy - 6, 15, 12, 2);
+        dc.fillRectangle(cx + 7, cy - 3, 2, 6);
+        var fill = (_battery.toNumber() * 11) / 100;
+        if (fill < 1) { fill = 1; }
+        if (fill > 11) { fill = 11; }
+        dc.fillRectangle(cx - 6, cy - 4, fill, 8);
+    }
+
+    //! Card-sized app check: a simple device outline with a status dot.
+    private function drawAppIcon(dc as Graphics.Dc, cx as Number,
+                                 cy as Number) as Void {
+        dc.setColor(accentColor(), Graphics.COLOR_TRANSPARENT);
+        dc.setPenWidth(2);
+        dc.drawRoundedRectangle(cx - 7, cy - 8, 14, 16, 3);
+        dc.fillCircle(cx, cy + 6, 1);
         dc.setPenWidth(1);
     }
 

@@ -8,7 +8,24 @@ $xml = Get-Content (Join-Path $root 'resources\drawables\drawables.xml') -Raw
 $readme = Get-Content (Join-Path $root 'README.md') -Raw
 $manifest = Get-Content (Join-Path $root 'manifest.xml') -Raw
 function Assert($ok, $msg) { if (-not $ok) { throw $msg } }
-Assert ($manifest -match 'version="1\.0\.4"') 'manifest version not 1.0.4'
+function Assert-DitheredGlyph($name) {
+  $path = Join-Path $PSScriptRoot "..\resources\drawables\$name.png"
+  Assert (Test-Path $path) "$name.png missing for alpha dither check"
+  $bmp = [System.Drawing.Bitmap]::FromFile($path)
+  $transparent = 0; $opaque = 0; $partial = 0
+  for ($y = 0; $y -lt $bmp.Height; $y++) {
+    for ($x = 0; $x -lt $bmp.Width; $x++) {
+      $a = $bmp.GetPixel($x, $y).A
+      if ($a -eq 0) { $transparent++ }
+      elseif ($a -eq 255) { $opaque++ }
+      else { $partial++ }
+    }
+  }
+  $bmp.Dispose()
+  Assert ($partial -eq 0) "$name.png has $partial partially transparent pixels; expected ordered dither"
+  Assert ($transparent -gt 0 -and $opaque -gt 0) "$name.png lacks dithered transparent/opaque edge mix"
+}
+Assert ($manifest -match 'version="1\.1\.0"') 'manifest version not 1.1.0'
 function Get-MethodBody($text, $name) {
     $start = $text.IndexOf("function $name")
     if ($start -lt 0) { return '' }
@@ -61,12 +78,12 @@ Assert (Test-Path $sunsetBg) 'sunset background missing'
 Assert ((Get-Item $sunsetBg).Length -gt 10000) 'sunset background missing dithered content'
 Assert ($xml -match 'id="BgRadialSunset"\s+filename="bg_radial_sunset\.png"') 'sunset background drawable missing'
 foreach ($p in @(
-  @{ name = 'THEME_BG0'; text = '0x0D3A4E, 0x5A2438' },
-  @{ name = 'THEME_BG1'; text = '0x0A2C3E, 0x3D192A' },
-  @{ name = 'THEME_BG2'; text = '0x071426, 0x1F0E1B' },
-  @{ name = 'THEME_BG3'; text = '0x02070E, 0x0D0710' },
-  @{ name = 'THEME_ACCENT'; text = '0x7EE9F8, 0xFFB86B' },
-  @{ name = 'THEME_COLON'; text = '0x6CE6F5, 0xFFB86B' }
+  @{ name = 'THEME_BG0'; text = '0x0D3A4E, 0x5A2438, 0x123F35' },
+  @{ name = 'THEME_BG1'; text = '0x0A2C3E, 0x3D192A, 0x0C2E29' },
+  @{ name = 'THEME_BG2'; text = '0x071426, 0x1F0E1B, 0x071C1A' },
+  @{ name = 'THEME_BG3'; text = '0x02070E, 0x0D0710, 0x030B0B' },
+  @{ name = 'THEME_ACCENT'; text = '0x7EE9F8, 0xFFB86B, 0x7EF7B0' },
+  @{ name = 'THEME_COLON'; text = '0x6CE6F5, 0xFFB86B, 0x7EF7B0' }
 )) {
   $pattern = 'const\s+' + $p.name + '\s*=\s*\[' + [regex]::Escape($p.text) + '\]'
   Assert ($src -match $pattern) "palette $($p.name) missing or wrong"
@@ -164,7 +181,10 @@ Assert ($readme -match 'radial') 'README does not describe the radial gradient'
 Assert ($readme -match 'cyan') 'README does not describe the cyan accents'
 Assert ($readme -match 'conic ring') 'README does not describe the conic ring'
 Assert ($readme -match '12\s+ticks|twelve\s+ticks') 'README does not describe the 12-tick index'
-Assert ($readme -match '465,452|465\s*KB') 'README does not disclose the 1.0.4 accepted size trade'
+Assert ($readme -match 'version\s+`1\.1\.0`\s+builds are\s+larger') 'README does not disclose the 1.1.0 accepted size trade'
+Assert ($readme -match 'Aurora Green') 'README does not describe the Aurora Green theme'
+Assert ($readme -match 'App check') 'README does not describe the installed-app option'
+Assert ($readme -match '4 × 4 Bayer') 'README does not describe the ordered-dithered type edges'
 
 # Review finding (Minor): source comment must not claim the old memory budget.
 Assert ($src -notmatch '128\s*KB') 'source still claims the 128 KB budget'
@@ -336,5 +356,103 @@ Assert ($src -match 'fillRectangle\(cx\s*-\s*7,\s*cy\s*-\s*7,\s*14,\s*7\)') 'ste
 # Icons scaled to Mockup A's ~17 px ink height.
 Assert ($src -match 'fillCircle\(cx,\s*cy,\s*7\)') 'steps radius not 7'
 Assert ($src -match 'drawCircle\(cx,\s*cy,\s*7\)') 'distance radius not 7'
+
+# Task 3: ordered-dithered type edges.
+Assert ($glyphGen -match '\$DITHER4\s*=') '4x4 Bayer matrix missing from glyph generator'
+Assert ($glyphGen -match 'function\s+Get-BayerThreshold') 'Bayer threshold helper missing'
+Assert ($glyphGen -match 'function\s+Convert-DitheredAlpha') 'alpha dither helper missing'
+foreach ($glyphName in @('digit0','Val0','GlA','LgA','ValY','ValPct')) {
+  Assert-DitheredGlyph $glyphName
+}
+
+# Task 2: third theme — Aurora Green.
+Assert ($set -match 'SET_THEME_AURORA\s*=\s*2') 'Aurora theme setting id missing'
+$themeBody = Get-MethodBody $set 'fr165Theme'
+Assert ($themeBody -match 'SET_THEME_AURORA') 'stored theme is not clamped to Aurora'
+$themeNameBody = Get-MethodBody $set 'fr165ThemeName'
+Assert ($themeNameBody -match '"Aurora"') 'Aurora theme label missing'
+Assert ($set -match 'SET_THEME_AURORA[\s\S]*?SET_THEME_MIDNIGHT') 'theme cycle does not wrap from Aurora to Midnight'
+Assert ($gen -match 'bg_radial_aurora\.png') 'Aurora background generator missing'
+foreach ($v in @('0x12,0x3f,0x35','0x0c,0x2e,0x29','0x07,0x1c,0x1a','0x03,0x0b,0x0b')) {
+  Assert ($gen -match [regex]::Escape($v)) "Aurora stop $v missing"
+}
+$auroraBg = Join-Path $root 'resources\drawables\bg_radial_aurora.png'
+Assert (Test-Path $auroraBg) 'Aurora background missing'
+Assert ((Get-Item $auroraBg).Length -gt 10000) 'Aurora background missing dithered content'
+Assert ($xml -match 'id="BgRadialAurora"\s+filename="bg_radial_aurora\.png"') 'Aurora background drawable missing'
+Assert ($src -match 'const\s+THEME_AURORA\s*=\s*2') 'Aurora theme index missing'
+Assert ($src -match 'BgRadialAurora') 'Aurora background not loaded by view'
+$themeIndexBody = Get-MethodBody $src 'themeIndex'
+Assert ($themeIndexBody -match 'THEME_AURORA') 'view theme index not clamped to Aurora'
+Assert ($glyphGen -match 'PulseG0') 'Aurora pulse generator missing'
+Assert ($glyphGen -match '0x7EF7B0') 'Aurora pulse ink missing'
+foreach ($i in 0..3) {
+  Assert ($xml -match ('id="PulseG' + $i + '"\s+filename="PulseG' + $i + '\.png"')) "PulseG$i drawable declaration missing"
+  $gp = Join-Path $root "resources\drawables\PulseG$i.png"
+  Assert (Test-Path $gp) "PulseG$i.png missing"
+  $gb = [System.Drawing.Bitmap]::FromFile($gp)
+  $inkOk = $false; $alphaOk = $true
+  for ($gy = 0; $gy -lt $gb.Height; $gy++) {
+    for ($gx = 0; $gx -lt $gb.Width; $gx++) {
+      $p = $gb.GetPixel($gx, $gy)
+      if ($p.A -ne 0 -and $p.A -ne 255) { $alphaOk = $false }
+      if ($p.A -eq 255 -and $p.R -eq 0x7E -and $p.G -eq 0xF7 -and $p.B -eq 0xB0) {
+        $inkOk = $true
+      }
+    }
+  }
+  $gb.Dispose()
+  Assert $alphaOk "PulseG$i alpha is not hard 0/255 pixel art"
+  Assert $inkOk "PulseG$i ink is not Aurora 7EF7B0"
+}
+
+# Task 1: extra custom data — battery and installed-app check.
+Assert ($set -match 'SET_KEY_APP\s*=\s*"appCheck"') 'app check setting key missing'
+Assert ($set -match 'SET_ID_APP\s*=\s*9') 'app check setting id missing'
+Assert ($set -match 'const\s+METRIC_BATTERY\s*=\s*6') 'battery metric id missing'
+Assert ($set -match 'const\s+METRIC_APP\s*=\s*7') 'app check metric id missing'
+Assert ($set -match 'function\s+fr165AppTarget\(\)\s+as\s+Number') 'app target reader missing'
+Assert ($set -match 'function\s+fr165AppName\(target as Number\)\s+as\s+String') 'app target label missing'
+Assert ($set -match 'function\s+fr165AppUri\(target as Number\)\s+as\s+String') 'app target URI helper missing'
+foreach ($uri in @(
+  'store-id://30c6c876-ba43-4cbb-b4c7-03583a7cb66b',
+  'store-id://d918ae1e-9e7b-4fdf-b336-46141a0ccd6a',
+  'store-id://b841615b-6b4c-4425-a912-377827866362',
+  'store-id://6b53eedd-bf67-4c18-a2d6-af1d59518357'
+)) {
+  Assert ($set -match [regex]::Escape($uri)) "app check URI missing: $uri"
+}
+$optionsBody = Get-MethodBody $set 'fr165Options'
+Assert ($optionsBody -match 'METRIC_BATTERY') 'battery not offered in custom data options'
+Assert ($optionsBody -match 'METRIC_APP') 'app check not offered in custom data options'
+Assert ($set -match 'MenuItem\("App check"') 'app check row missing from customize menu'
+Assert ($src -match 'private\s+var\s+_appInstalled\s+as\s+Boolean') 'cached app installed state missing'
+Assert ($src -match 'function\s+checkAppInstalled\(\)\s+as\s+Boolean') 'app installed check missing'
+Assert ($src -match 'System\.isAppInstalled\(fr165AppUri\(_appTarget\)\)') 'app check does not use the selected store ID'
+$metricTextBody = Get-MethodBody $src 'metricText'
+Assert ($metricTextBody -match 'METRIC_BATTERY[\s\S]*?_battery\.toNumber\(\)\.format\("%d"\)') 'battery card value missing'
+Assert ($metricTextBody -match 'METRIC_APP[\s\S]*?"YES"\s*:\s*"NO"') 'app check card value missing'
+$miniTextBody = Get-MethodBody $src 'miniText'
+Assert ($miniTextBody -match 'METRIC_BATTERY[\s\S]*?"BAT "') 'battery mini text missing'
+Assert ($miniTextBody -match 'METRIC_APP[\s\S]*?"APP Y"[\s\S]*?"APP N"') 'app check mini text missing'
+$drawMetricIcon = Get-MethodBody $src 'drawMetricIcon'
+Assert ($drawMetricIcon -match 'METRIC_BATTERY[\s\S]*?drawCardBatteryIcon') 'battery card icon missing'
+Assert ($drawMetricIcon -match 'METRIC_APP[\s\S]*?drawAppIcon') 'app check card icon missing'
+Assert ($src -match 'function\s+drawCardBatteryIcon\(dc as Graphics\.Dc') 'battery card icon implementation missing'
+Assert ($src -match 'function\s+drawAppIcon\(dc as Graphics\.Dc') 'app check card icon implementation missing'
+foreach ($name in @('ValY','ValE','ValS','ValN','ValO','ValPct')) {
+  Assert ($xml -match ('id="' + $name + '"')) "$name drawable declaration missing"
+  $path = Join-Path $root "resources\drawables\$name.png"
+  Assert (Test-Path $path) "$name.png missing"
+  $vb = [System.Drawing.Bitmap]::FromFile($path)
+  $opaque = $false
+  for ($vy = 0; $vy -lt $vb.Height; $vy++) {
+    for ($vx = 0; $vx -lt $vb.Width; $vx++) {
+      if ($vb.GetPixel($vx, $vy).A -eq 255) { $opaque = $true }
+    }
+  }
+  $vb.Dispose()
+  Assert $opaque "$name.png has no opaque ink"
+}
 
 Write-Output 'UI refresh checks PASS'

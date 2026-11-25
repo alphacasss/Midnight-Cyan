@@ -1,0 +1,11 @@
+# SDD ledger — plan: docs/superpowers/plans/2026-11-25-more-data-themes-font.md
+
+Pre-flight: Task 1 extends the value glyph atlas and Task 3 changes glyph alpha. Ruling: Task 1 adds characters only; Task 3 applies ordered dithering to the final full atlas — costs nothing if wrong because the harness checks both character presence and alpha behavior.
+Pre-flight: Task 2 adds Aurora pulse frames and Task 3 dithers type only. Ruling: pulse alpha stays hard 0/255 as the spec requires — if wrong, the pixel-heart harness reports it.
+Ruling: no local Git binary/repository exists — use the GitHub API for the final commit, as in the prior release — cost: remote commit is a single API-created snapshot rather than a local history.
+Task 1: Ruling: the App check menu row selects a target app, not a metric — harness assertion changed from fr165MenuEntry() to MenuItem() before GREEN — cost: a future change to a metric-style helper would not cover this row.
+Task 1: complete (no local git; tests: powershell -ExecutionPolicy Bypass -File tools/check-ui-refresh.ps1 → UI refresh checks PASS; RED observed: app check setting key missing)
+Task 2: Ruling: the harness asserts literal PulseG0..3 generator lines — replaced the equivalent loop with explicit calls so all four IDs are visible in the generator — cost: four duplicated lines.
+Task 2: complete (no local git; tests: powershell -ExecutionPolicy Bypass -File tools/check-ui-refresh.ps1 → UI refresh checks PASS; RED observed: palette THEME_BG0 missing or wrong; makebg Aurora worst block error 0.45/255)
+Task 3: complete (no local git; tests: powershell -ExecutionPolicy Bypass -File tools/check-ui-refresh.ps1 → UI refresh checks PASS; RED observed: 4x4 Bayer matrix missing from glyph generator; dithered digit0/Val0/GlA/LgA/ValY/ValPct alpha is 0/255 only)
+Task 4: builds verified — both `monkeyc.bat` invocations `BUILD SUCCESSFUL`, no warnings; fr165 624,188 bytes E49C3246…, fr165m 624,188 bytes 70D7CBD1…; final harness PASS. Watch install attempted but blocked: "Forerunner 165 not found in MTP"; docs record pending status. GitHub publish blocked: no git/gh binary and no PAT available in this session — request a fresh token from the user (old token in chat must be revoked).
