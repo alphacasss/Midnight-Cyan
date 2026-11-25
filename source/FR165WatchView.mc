@@ -39,7 +39,7 @@ const DATE_Y = 356;             // date ink centre, Mockup A y352..360
 // carry the meaning, so the cards need no "HR" / "DIST" / "BPM" captions.
 const CARD_ICON_Y = 242;        // Mockup A icon ink y237..249 after scaling
 const CARD_VALUE_Y = 263;       // Mockup A 197/292 scaled to 390
-const CARD_FOOT_Y = 285;        // sparkline / "km" unit, Mockup A 213/292
+const CARD_FOOT_Y = 289;        // value ink ends at y280; foot ink starts at y284
 
 // B1: pull the side cards inward so their icons clear the outer ring while the
 // Mockup A type sizes and foot row stay untouched.
@@ -80,9 +80,12 @@ const GLYPH_IDS = [Rez.Drawables.GlA, Rez.Drawables.GlB, Rez.Drawables.GlC,
                    Rez.Drawables.GlColon];
 
 // A second, larger atlas for the two pieces of type the wearer asked to make
-// easier to read: the battery percentage and the bottom date. Same characters,
-// Chrome raster and order as GLYPH_IDS, but 12x14 cells on a 12 px advance.
+// easier to read: the battery percentage and the bottom date. Same characters
+// and Chrome raster as GLYPH_IDS, but 12x14 cells on a 12 px advance. '%' is
+// the one exception: both reference atlases give it a wider xadvance, so it
+// uses an 18x14 cell on LARGE_PCT_ADV to avoid clipping its 15 px source ink.
 const LARGE_ADVANCE = 12;
+const LARGE_PCT_ADV = 18;
 const LARGE_GLYPH_IDS = [
     Rez.Drawables.LgA, Rez.Drawables.LgB, Rez.Drawables.LgC,
     Rez.Drawables.LgD, Rez.Drawables.LgE, Rez.Drawables.LgF,
@@ -726,21 +729,40 @@ class FR165WatchView extends WatchUi.WatchFace {
     }
 
     // -----------------------------------------------------------------------
-    //! The enlarged battery/date atlas uses the same glyph order, with a 12 px
-    //! advance and a 14 px cell whose ink top sits two rows down.
+    //! Per-glyph advance for the enlarged atlas. Digits stay on LARGE_ADVANCE;
+    //! '%' uses LARGE_PCT_ADV, matching the reference .fnt xadvance discipline.
+    private function largeAdv(ch as String) as Number {
+        if (ch.equals("%")) { return LARGE_PCT_ADV; }
+        return LARGE_ADVANCE;
+    }
+
+    //! Measured width used for both centring and the low-battery underline, so
+    //! the rule ends with the '%' ink instead of a guessed cell count.
+    private function measureLargeText(text as String) as Number {
+        var total = 0;
+        for (var i = 0; i < text.length(); i++) {
+            total += largeAdv(text.substring(i, i + 1));
+        }
+        return total - 1;
+    }
+
+    //! The enlarged battery/date atlas uses the same glyph order, with a 14 px
+    //! cell whose ink top sits two rows down. Cell widths come from largeAdv().
     private function drawLargeTinyText(dc as Graphics.Dc, x as Number, cy as Number,
                                         text as String, centered as Boolean) as Void {
-        var n = text.length();
-        var totalW = n * LARGE_ADVANCE - 1;
+        var totalW = measureLargeText(text);
         var start = centered ? (x - (totalW / 2)) : x;
-        for (var i = 0; i < n; i++) {
-            var idx = glyphIndex(text.substring(i, i + 1));
+        var pen = start;
+        for (var i = 0; i < text.length(); i++) {
+            var ch = text.substring(i, i + 1);
+            var idx = glyphIndex(ch);
             try {
-                dc.drawBitmap(start + i * LARGE_ADVANCE, cy - 7,
+                dc.drawBitmap(pen, cy - 7,
                               WatchUi.loadResource(LARGE_GLYPH_IDS[idx]) as WatchUi.BitmapResource);
             } catch (e) {
                 // A missing glyph must never blank the whole face.
             }
+            pen += largeAdv(ch);
         }
     }
 
@@ -751,7 +773,7 @@ class FR165WatchView extends WatchUi.WatchFace {
         var label = batteryPct.toString() + "%";
         var iconW = 19;
         var gap = 4;
-        var textW = label.length() * LARGE_ADVANCE - 1;
+        var textW = measureLargeText(label);
         var totalW = iconW + gap + textW;
         var x = CX - (totalW / 2);
 
@@ -788,52 +810,88 @@ class FR165WatchView extends WatchUi.WatchFace {
     // -----------------------------------------------------------------------
     //  Clock
     // -----------------------------------------------------------------------
-    //! The clock numerals are alpha bitmaps rather than a bitmap font: the SDK
-    //! font converter still emits a 1-bit mask on this device even with
-    //! antialias="true", while PNG alpha is blended by the panel. The glyphs are
-    //! rendered by headless Chrome with Mockup A's own font (system-ui 800 at
-    //! 55px, scaled 292 -> 390), so both the letterforms and the per-digit
-    //! advances are the mockup's raster, not GDI+ Segoe UI Bold 700. Regenerate
-    //! with tools/makeglyphs.ps1.
-    const DIGIT_ADV = [40, 32, 40, 40, 42, 40, 40, 40, 40, 40];
-    const DIGIT_CELL_H = 58;
-    const DIGIT_PAD = 0;
+    //! The clock runs are whole-hour / whole-minute alpha bitmaps rather than
+    //! a bitmap font: both the SDK font converter and PNG alpha collapse to a
+    //! 1-bit mask on this panel (a 341-pixel grayscale-alpha probe produced no
+    //! extra on-screen greys). Coverage is spread with Floyd-Steinberg diffusion
+    //! across the whole run before the PNG is saved, and Chrome's own letter
+    //! spacing is baked into the sprite, so no pair of digits can collide.
+    //! The runs are rendered by headless Chrome with Mockup A's own font family
+    //! (system-ui 800 at 57px, scaled 292 -> 390). Regenerate with
+    //! tools/makeglyphs.ps1.
+    const RUN_CELL_W = 93;
+    const RUN_CELL_H = 58;
     const COLON_SLOT = 20;
 
-    //! The hours and minutes are drawn as two separate runs of digits with the
-    //! colon replaced by a pair of dots. Each digit uses its real Chrome advance
-    //! (the narrow "1" no longer wastes a full tabular cell), and the separator
-    //! gets Mockup A's 20 px slot, so "10:42" lands on the mockup's exact ink
-    //! positions. The hour is not zero padded, so the clock shows "9:42"
-    //! rather than "09:42" and stays centred as the width changes.
-    //!
-    //! The AM/PM suffix is deliberately not drawn.
+    //! H0..H23 cover 24-hour mode; 12-hour mode reuses H1..H12.
+    const HOUR_IDS = [
+        Rez.Drawables.H0,  Rez.Drawables.H1,  Rez.Drawables.H2,  Rez.Drawables.H3,
+        Rez.Drawables.H4,  Rez.Drawables.H5,  Rez.Drawables.H6,  Rez.Drawables.H7,
+        Rez.Drawables.H8,  Rez.Drawables.H9,  Rez.Drawables.H10, Rez.Drawables.H11,
+        Rez.Drawables.H12, Rez.Drawables.H13, Rez.Drawables.H14, Rez.Drawables.H15,
+        Rez.Drawables.H16, Rez.Drawables.H17, Rez.Drawables.H18, Rez.Drawables.H19,
+        Rez.Drawables.H20, Rez.Drawables.H21, Rez.Drawables.H22, Rez.Drawables.H23
+    ];
+    //! M00..M59 cover every valid minute in both modes.
+    const MIN_IDS = [
+        Rez.Drawables.M00, Rez.Drawables.M01, Rez.Drawables.M02, Rez.Drawables.M03,
+        Rez.Drawables.M04, Rez.Drawables.M05, Rez.Drawables.M06, Rez.Drawables.M07,
+        Rez.Drawables.M08, Rez.Drawables.M09, Rez.Drawables.M10, Rez.Drawables.M11,
+        Rez.Drawables.M12, Rez.Drawables.M13, Rez.Drawables.M14, Rez.Drawables.M15,
+        Rez.Drawables.M16, Rez.Drawables.M17, Rez.Drawables.M18, Rez.Drawables.M19,
+        Rez.Drawables.M20, Rez.Drawables.M21, Rez.Drawables.M22, Rez.Drawables.M23,
+        Rez.Drawables.M24, Rez.Drawables.M25, Rez.Drawables.M26, Rez.Drawables.M27,
+        Rez.Drawables.M28, Rez.Drawables.M29, Rez.Drawables.M30, Rez.Drawables.M31,
+        Rez.Drawables.M32, Rez.Drawables.M33, Rez.Drawables.M34, Rez.Drawables.M35,
+        Rez.Drawables.M36, Rez.Drawables.M37, Rez.Drawables.M38, Rez.Drawables.M39,
+        Rez.Drawables.M40, Rez.Drawables.M41, Rez.Drawables.M42, Rez.Drawables.M43,
+        Rez.Drawables.M44, Rez.Drawables.M45, Rez.Drawables.M46, Rez.Drawables.M47,
+        Rez.Drawables.M48, Rez.Drawables.M49, Rez.Drawables.M50, Rez.Drawables.M51,
+        Rez.Drawables.M52, Rez.Drawables.M53, Rez.Drawables.M54, Rez.Drawables.M55,
+        Rez.Drawables.M56, Rez.Drawables.M57, Rez.Drawables.M58, Rez.Drawables.M59
+    ];
+
+    //! Draw one pre-rasterised run at x, vertically centred on cy. If the
+    //! sprite cannot be loaded, fall back to the SDK's medium number font.
+    private function drawClockRun(dc as Graphics.Dc, x as Number, cy as Number,
+                                  ids as Array, index as Number, text as String) as Void {
+        if (index < 0 || index >= ids.size()) { return; }
+        try {
+            var bmp = WatchUi.loadResource(ids[index]) as WatchUi.BitmapResource;
+            dc.drawBitmap(x, cy - RUN_CELL_H / 2, bmp);
+        } catch (e) {
+            dc.setColor(C_INK, Graphics.COLOR_TRANSPARENT);
+            dc.drawText(x, cy, Graphics.FONT_NUMBER_MEDIUM, text,
+                        Graphics.TEXT_JUSTIFY_LEFT | Graphics.TEXT_JUSTIFY_VCENTER);
+        }
+    }
+
+    //! Both cells are RUN_CELL_W wide, so the colon stays exactly on CX and the
+    //! whole clock stays centred for every time value. The hour is not zero
+    //! padded; the AM/PM suffix is deliberately not drawn.
     private function drawClock(dc as Graphics.Dc) as Void {
         var t = System.getClockTime();
         var is24 = System.getDeviceSettings().is24Hour;
-        var track = 0;   // advances are baked into DIGIT_ADV
 
-        var hh;
+        var hi;
         if (is24) {
-            hh = t.hour.format("%d");
+            hi = t.hour;
         } else {
-            var h = t.hour % 12;
-            if (h == 0) { h = 12; }
-            hh = h.format("%d");
+            hi = t.hour % 12;
+            if (hi == 0) { hi = 12; }
         }
-        var mm = t.min.format("%02d");
+        var hourText = hi.format("%d");
+        var mi = t.min;
+        var minText = mi.format("%02d");
 
-        var hW = trackedWidth(hh, track);
-        var mW = trackedWidth(mm, track);
-        var colon = COLON_SLOT;         // width of the dot separator slot
-        var totalW = hW + colon + mW;
+        var totalW = 2 * RUN_CELL_W + COLON_SLOT;
         var x0 = CX - (totalW / 2);
 
-        drawDigits(dc, x0, TIME_CY, hh, track);
+        drawClockRun(dc, x0, TIME_CY, HOUR_IDS, hi, hourText);
 
         // colon: a soft shadow with a solid core, so it reads as an accent
         // rather than a piece of type
-        var dotX = x0 + hW + (colon / 2);
+        var dotX = x0 + RUN_CELL_W + (COLON_SLOT / 2);
         dc.setColor(accentOver(bgAt(dotX, TIME_CY), 0.24), Graphics.COLOR_TRANSPARENT);
         dc.fillCircle(dotX, TIME_CY - 11, 3);
         dc.fillCircle(dotX, TIME_CY + 11, 3);
@@ -841,50 +899,7 @@ class FR165WatchView extends WatchUi.WatchFace {
         dc.fillCircle(dotX, TIME_CY - 11, 2);
         dc.fillCircle(dotX, TIME_CY + 11, 2);
 
-        drawDigits(dc, x0 + hW + colon, TIME_CY, mm, track);
-    }
-
-    //! Width of a run of glyphs including the tracking between them.
-    private function trackedWidth(s as String, track as Number) as Number {
-        var w = 0;
-        var n = s.length();
-        for (var i = 0; i < n; i++) {
-            w += DIGIT_ADV[s.substring(i, i + 1).toNumber()] + track;
-        }
-        if (n > 0) { w -= track; }
-        return w;
-    }
-
-    //! Draw a run of glyphs one at a time with tracking between them. Returns
-    //! the x coordinate just past the run.
-    private function drawDigits(dc as Graphics.Dc, x as Number, cy as Number,
-                                s as String, track as Number) as Number {
-        var ids = [
-            Rez.Drawables.Digit0, Rez.Drawables.Digit1,
-            Rez.Drawables.Digit2, Rez.Drawables.Digit3,
-            Rez.Drawables.Digit4, Rez.Drawables.Digit5,
-            Rez.Drawables.Digit6, Rez.Drawables.Digit7,
-            Rez.Drawables.Digit8, Rez.Drawables.Digit9
-        ];
-        var cx = x;
-        var n = s.length();
-        for (var i = 0; i < n; i++) {
-            var d = s.substring(i, i + 1).toNumber();
-            if (d >= 0 && d < 10) {
-                try {
-                    var bmp = WatchUi.loadResource(ids[d]) as WatchUi.BitmapResource;
-                    dc.drawBitmap(cx - DIGIT_PAD,
-                                  cy - (DIGIT_CELL_H / 2), bmp);
-                } catch (e) {
-                    dc.setColor(C_INK, Graphics.COLOR_TRANSPARENT);
-                    dc.drawText(cx, cy, Graphics.FONT_NUMBER_MEDIUM, d.format("%d"),
-                                Graphics.TEXT_JUSTIFY_LEFT | Graphics.TEXT_JUSTIFY_VCENTER);
-                }
-            }
-            cx += DIGIT_ADV[d] + track;
-        }
-        if (n > 0) { cx -= track; }
-        return cx;
+        drawClockRun(dc, x0 + RUN_CELL_W + COLON_SLOT, TIME_CY, MIN_IDS, mi, minText);
     }
 
     // -----------------------------------------------------------------------
@@ -912,14 +927,26 @@ class FR165WatchView extends WatchUi.WatchFace {
         Rez.Drawables.ValY, Rez.Drawables.ValE, Rez.Drawables.ValS,
         Rez.Drawables.ValN, Rez.Drawables.ValO, Rez.Drawables.ValPct
     ];
+    // Measured from each Val* PNG's rightmost ink pixel, plus at least 2 px
+    // before the next cell starts. The old uniform 12 px advance let wide
+    // glyphs such as Val0 (ink to x13) touch the following glyph.
+    const VALUE_ADV_DIGITS = [15, 12, 14, 14, 16, 14, 16, 15, 15, 15];
 
-    //! Chrome's measured advances at 16px, scaled 292 -> 390 and rounded.
+    //! Advances measured from the Chrome raster's ink boxes, not guesses.
     private function valueAdv(ch as String) as Number {
-        if (ch.equals(",") || ch.equals(".")) { return 6; }
-        if (ch.equals("K")) { return 14; }
-        if (ch.equals("-")) { return 9; }
-        if (ch.equals("%")) { return 16; }
-        return 12;
+        if (ch.equals(",")) { return 6; }
+        if (ch.equals(".")) { return 7; }
+        if (ch.equals("K")) { return 17; }
+        if (ch.equals("-")) { return 10; }
+        if (ch.equals("%")) { return 22; }
+        if (ch.equals("Y")) { return 17; }
+        if (ch.equals("E")) { return 14; }
+        if (ch.equals("S")) { return 15; }
+        if (ch.equals("N")) { return 19; }
+        if (ch.equals("O")) { return 20; }
+        var d = ch.toNumber();
+        if (d >= 0 && d < 10) { return VALUE_ADV_DIGITS[d]; }
+        return 14;
     }
 
     private function valueId(ch as String) as Lang.ResourceId or Null {

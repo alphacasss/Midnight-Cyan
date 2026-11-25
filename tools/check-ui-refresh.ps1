@@ -8,23 +8,109 @@ $xml = Get-Content (Join-Path $root 'resources\drawables\drawables.xml') -Raw
 $readme = Get-Content (Join-Path $root 'README.md') -Raw
 $manifest = Get-Content (Join-Path $root 'manifest.xml') -Raw
 function Assert($ok, $msg) { if (-not $ok) { throw $msg } }
-function Assert-DitheredGlyph($name) {
+$alphaHelper = Join-Path $PSScriptRoot '..\tools\glyph-alpha.ps1'
+Assert (Test-Path $alphaHelper) 'glyph alpha helper missing'
+. $alphaHelper
+
+function Assert-ErrorDiffusedAlpha {
+  $bmp = New-Object System.Drawing.Bitmap 16, 16, ([System.Drawing.Imaging.PixelFormat]::Format32bppArgb)
+  for ($y = 0; $y -lt 16; $y++) {
+    for ($x = 0; $x -lt 16; $x++) {
+      $a = $x * 17
+      $bmp.SetPixel($x, $y, [System.Drawing.Color]::FromArgb($a, 255, 255, 255))
+    }
+  }
+  Convert-ErrorDiffusedAlpha -Bitmap $bmp
+  $opaque = 0; $partial = 0
+  for ($y = 0; $y -lt 16; $y++) {
+    for ($x = 0; $x -lt 16; $x++) {
+      $a = $bmp.GetPixel($x, $y).A
+      if ($a -eq 255) { $opaque++ }
+      elseif ($a -ne 0) { $partial++ }
+    }
+  }
+  Assert ($partial -eq 0) "error diffusion left $partial partial-alpha pixels"
+  Assert ($opaque -ge 130 -and $opaque -le 132) "error diffusion coverage is $opaque/256, expected 131 at bias 0.06"
+  Assert ($bmp.GetPixel(0, 8).A -eq 0) 'fully transparent column became opaque'
+  Assert ($bmp.GetPixel(15, 8).A -eq 255) 'fully opaque column became transparent'
+  $bmp.Dispose()
+}
+
+function Assert-InkBox($name, $minW, $minH, $cellW, $cellH) {
   $path = Join-Path $PSScriptRoot "..\resources\drawables\$name.png"
-  Assert (Test-Path $path) "$name.png missing for alpha dither check"
+  Assert (Test-Path $path) "$name.png missing for ink check"
   $bmp = [System.Drawing.Bitmap]::FromFile($path)
-  $transparent = 0; $opaque = 0; $partial = 0
+  Assert ($bmp.Width -eq $cellW -and $bmp.Height -eq $cellH) "$name.png cell changed from ${cellW}x${cellH}"
+  $minX = 999; $maxX = -1; $minY = 999; $maxY = -1; $partial = 0
   for ($y = 0; $y -lt $bmp.Height; $y++) {
     for ($x = 0; $x -lt $bmp.Width; $x++) {
       $a = $bmp.GetPixel($x, $y).A
-      if ($a -eq 0) { $transparent++ }
-      elseif ($a -eq 255) { $opaque++ }
-      else { $partial++ }
+      if ($a -gt 0 -and $a -lt 255) { $partial++ }
+      if ($a -gt 0) {
+        if ($x -lt $minX) { $minX = $x }
+        if ($x -gt $maxX) { $maxX = $x }
+        if ($y -lt $minY) { $minY = $y }
+        if ($y -gt $maxY) { $maxY = $y }
+      }
     }
   }
   $bmp.Dispose()
-  Assert ($partial -eq 0) "$name.png has $partial partially transparent pixels; expected ordered dither"
-  Assert ($transparent -gt 0 -and $opaque -gt 0) "$name.png lacks dithered transparent/opaque edge mix"
+  Assert ($partial -eq 0) "$name.png has $partial partial-alpha pixels; the panel needs a binary mask"
+  Assert ($maxX -ge 0) "$name.png has no ink"
+  $w = $maxX - $minX + 1
+  $h = $maxY - $minY + 1
+  Assert ($w -ge $minW) "$name.png ink width $w is below $minW"
+  Assert ($h -ge $minH) "$name.png ink height $h is below $minH"
 }
+
+function Get-InkBox($name) {
+  $path = Join-Path $PSScriptRoot "..\resources\drawables\$name.png"
+  Assert (Test-Path $path) "$name.png missing for metrics check"
+  $bmp = [System.Drawing.Bitmap]::FromFile($path)
+  $minX = 999; $maxX = -1; $minY = 999; $maxY = -1; $partial = 0
+  for ($y = 0; $y -lt $bmp.Height; $y++) {
+    for ($x = 0; $x -lt $bmp.Width; $x++) {
+      $a = $bmp.GetPixel($x, $y).A
+      if ($a -gt 0 -and $a -lt 255) { $partial++ }
+      if ($a -gt 0) {
+        if ($x -lt $minX) { $minX = $x }
+        if ($x -gt $maxX) { $maxX = $x }
+        if ($y -lt $minY) { $minY = $y }
+        if ($y -gt $maxY) { $maxY = $y }
+      }
+    }
+  }
+  $bmp.Dispose()
+  Assert ($partial -eq 0) "$name.png has $partial partial-alpha pixels"
+  return @{ minX = $minX; maxX = $maxX; minY = $minY; maxY = $maxY }
+}
+
+function Assert-ClockRunSprite($name) {
+  $path = Join-Path $PSScriptRoot "..\resources\drawables\$name.png"
+  Assert (Test-Path $path) "$name.png missing for clock run check"
+  $bmp = [System.Drawing.Bitmap]::FromFile($path)
+  Assert ($bmp.Width -eq 93 -and $bmp.Height -eq 58) "$name.png cell changed from 93x58"
+  $minX = 999; $maxX = -1; $minY = 999; $maxY = -1; $partial = 0
+  for ($y = 0; $y -lt $bmp.Height; $y++) {
+    for ($x = 0; $x -lt $bmp.Width; $x++) {
+      $a = $bmp.GetPixel($x, $y).A
+      if ($a -gt 0 -and $a -lt 255) { $partial++ }
+      if ($a -gt 0) {
+        if ($x -lt $minX) { $minX = $x }
+        if ($x -gt $maxX) { $maxX = $x }
+        if ($y -lt $minY) { $minY = $y }
+        if ($y -gt $maxY) { $maxY = $y }
+      }
+    }
+  }
+  $bmp.Dispose()
+  Assert ($partial -eq 0) "$name.png has $partial partial-alpha pixels"
+  Assert ($maxX -ge 0) "$name.png has no ink"
+  Assert ($minX -ge 2 -and $maxX -le 90) "$name.png ink touches a cell edge: $minX..$maxX"
+  Assert ($minY -ge 2 -and $maxY -le 56) "$name.png ink touches a cell edge: $minY..$maxY"
+  Assert (($maxY - $minY + 1) -ge 54) "$name.png ink is too short"
+}
+
 Assert ($manifest -match 'version="1\.1\.0"') 'manifest version not 1.1.0'
 function Get-MethodBody($text, $name) {
     $start = $text.IndexOf("function $name")
@@ -161,8 +247,7 @@ Assert ($src -notmatch 'const\s+RING_GAP\s*=') 'old RING_GAP still present'
 Assert ($src -notmatch 'drawArcBand\s*\(') 'drawArcBand still present'
 
 # Task 5: Review Focus regressions.
-Assert ($src -match 'var\s+hW\s*=\s*trackedWidth\(hh,\s*track\)') 'one/two-digit hour centring removed'
-Assert ($src -match 'var\s+totalW\s*=\s*hW\s*\+\s*colon\s*\+\s*mW') 'clock total width removed'
+Assert ($src -match 'var\s+totalW\s*=\s*2\s*\*\s*RUN_CELL_W\s*\+\s*COLON_SLOT') 'fixed clock run width removed'
 Assert ($src -match 'var\s+x0\s*=\s*CX\s*-\s*\(totalW\s*/\s*2\)') 'clock centring removed'
 Assert ($src -match 'km\s*>=\s*100\.0.*%.0f') 'distance 100km format missing'
 Assert ($src -match 'km\s*>=\s*10\.0.*%.1f') 'distance 10km format missing'
@@ -184,7 +269,7 @@ Assert ($readme -match '12\s+ticks|twelve\s+ticks') 'README does not describe th
 Assert ($readme -match 'version\s+`1\.1\.0`\s+builds are\s+larger') 'README does not disclose the 1.1.0 accepted size trade'
 Assert ($readme -match 'Aurora Green') 'README does not describe the Aurora Green theme'
 Assert ($readme -match 'App check') 'README does not describe the installed-app option'
-Assert ($readme -match '4 × 4 Bayer') 'README does not describe the ordered-dithered type edges'
+Assert ($readme -match 'error diffusion') 'README does not describe the error-diffused type edges'
 
 # Review finding (Minor): source comment must not claim the old memory budget.
 Assert ($src -notmatch '128\s*KB') 'source still claims the 128 KB budget'
@@ -194,7 +279,7 @@ Assert ($src -match 'BATTERY_Y\s*=\s*68') 'battery Y not 68'
 Assert ($src -match 'TIME_CY\s*=\s*146') 'clock centre Y not 146'
 Assert ($src -match 'CARD_ICON_Y\s*=\s*242') 'card icon Y not 242'
 Assert ($src -match 'CARD_VALUE_Y\s*=\s*263') 'card value Y not 263'
-Assert ($src -match 'CARD_FOOT_Y\s*=\s*285') 'card foot Y not 285'
+Assert ($src -match 'CARD_FOOT_Y\s*=\s*289') 'card foot Y not 289'
 Assert ($src -match 'BAR_BASE_Y\s*=\s*339') 'bar baseline not 339'
 Assert ($src -match 'BAR_MAX_H\s*=\s*56') 'bar max height not 56'
 Assert ($src -match 'DATE_Y\s*=\s*356') 'date Y not 356'
@@ -202,14 +287,27 @@ Assert ($src -match 'DATE_Y\s*=\s*356') 'date Y not 356'
 # Typography scale: the old clock/date were ~2x Mockup A and collided with the
 # ring and each other. Glyph sizes now match the mockup's 171x54 clock and 54x9
 # date; FONT_XTINY cannot render a 9 px date on this panel.
-# Clock digits are Chrome-rendered system-ui 800 glyphs from Mockup A, with the
-# font's real per-digit advances. GDI+ Segoe UI Bold 700 was visibly narrower.
-Assert ($src -match 'const\s+DIGIT_ADV\s*=\s*\[40,\s*32,\s*40,\s*40,\s*42,\s*40,\s*40,\s*40,\s*40,\s*40\]') 'per-digit clock advances missing'
+# Clock runs are whole-hour/whole-minute PNGs centred in a shared cell, so no
+# per-digit advance can collide and the colon stays on CX.
 Assert ($src -match 'const\s+COLON_SLOT\s*=\s*20') 'colon slot not 20'
-Assert ($src -notmatch 'DIGIT_ADVANCE') 'old fixed clock advance still present'
-Assert ($src -match 'const\s+DIGIT_CELL_H\s*=\s*58') 'clock cell height not 58'
+Assert ($src -match 'const\s+RUN_CELL_W\s*=\s*93') 'RUN_CELL_W not 93'
+Assert ($src -match 'const\s+RUN_CELL_H\s*=\s*58') 'RUN_CELL_H not 58'
+Assert ($src -match 'const\s+HOUR_IDS\s*=\s*\[') 'HOUR_IDS missing'
+Assert ($src -match 'const\s+MIN_IDS\s*=\s*\[') 'MIN_IDS missing'
+Assert ($src -match 'function\s+drawClockRun\(dc as Graphics\.Dc') 'drawClockRun missing'
+Assert ($src -match 'dc\.drawBitmap\(x,\s*cy\s*-\s*RUN_CELL_H\s*/\s*2') 'run bitmap not centred vertically'
+Assert ($src -match 'Graphics\.FONT_NUMBER_MEDIUM') 'clock fallback drawText missing'
+Assert ($src -notmatch 'const\s+DIGIT_ADV') 'old DIGIT_ADV still present'
+Assert ($src -notmatch 'function\s+drawDigits') 'old drawDigits still present'
+Assert ($src -notmatch 'function\s+trackedWidth') 'old trackedWidth still present'
+Assert ($src -match 'hi\s*=\s*t\.hour\s*%\s*12') '12-hour conversion missing'
+Assert ($src -match 'if\s*\(\s*hi\s*==\s*0\s*\)\s*\{\s*hi\s*=\s*12;\s*\}') '12-hour midnight not mapped to H12'
+Assert ($src -match 'var\s+minText\s*=\s*mi\.format\("%02d"\)') 'minute text not zero padded for M00'
+Assert ($src -match 'index\s*<\s*0\s*\|\|\s*index\s*>=\s*ids\.size\(\)') 'run index not bounds checked'
+Assert ($src -match 'drawClockRun\(dc, x0, TIME_CY, HOUR_IDS, hi, hourText\)') 'hour run not drawn from HOUR_IDS'
+Assert ($src -match 'drawClockRun\(dc, x0 \+ RUN_CELL_W \+ COLON_SLOT, TIME_CY, MIN_IDS, mi, minText\)') 'minute run not drawn from MIN_IDS'
 Assert ($glyphGen -match 'chrome.exe') 'clock glyphs not generated from Chrome system-ui'
-Assert ($glyphGen -match '800 55px system-ui') 'clock glyph weight/size not Mockup A'
+Assert ($glyphGen -match '800 57px system-ui') 'clock glyph not enlarged inside its unchanged cell'
 Assert ($src -match 'const\s+TINY_ADVANCE\s*=\s*9') 'tiny glyph advance not 9'
 Assert ($src -match 'function\s+drawTinyText\(dc as Graphics\.Dc') 'drawTinyText missing'
 # The label truncates the raw battery float; the warning rule must use the same
@@ -219,13 +317,56 @@ Assert ($src -match 'batteryPct\s*<=\s*20') 'low-battery rule threshold not tied
 Assert ($src -match 'drawTinyText\(dc,\s*x,\s*CARD_FOOT_Y') 'unit not tiny glyphs'
 Assert ($src -match 'return\s+"KM"') 'distance unit not uppercase (glyph atlas is uppercase-only)'
 Assert ($src -notmatch 'drawText\([^\r\n]*FONT_XTINY') 'FONT_XTINY still drawn (too large for Mockup A)'
-Assert ($glyphGen -match '\-Name "digit\$d".*\-W 52 \-H 58') 'clock glyph generator size wrong'
+Assert ($glyphGen -match 'Save-ChromeRun.*H0') 'hour run generator missing'
+Assert ($glyphGen -match 'Save-ChromeRun.*M00') 'minute run generator missing'
+Assert ($xml -match 'id="H0"\s+filename="H0\.png"') 'H0 drawable missing'
+Assert ($xml -match 'id="H23"\s+filename="H23\.png"') 'H23 drawable missing'
+Assert ($xml -match 'id="M00"\s+filename="M00\.png"') 'M00 drawable missing'
+Assert ($xml -match 'id="M59"\s+filename="M59\.png"') 'M59 drawable missing'
+Assert ($xml -notmatch 'id="Digit0"') 'dead Digit0 drawable still declared'
 Assert ($glyphGen -match '-W 8 -H 12') 'tiny glyph generator size wrong'
 Assert ($xml -match 'id="GlA"\s+filename="GlA\.png"') 'tiny glyph drawables missing'
 
+# Card value metrics: advances come from the Chrome raster's ink boxes, not
+# hand guesses. Every sprite must end at least 2 px before the next cell starts.
+$valueAdvBody = Get-MethodBody $src 'valueAdv'
+Assert ($src -match 'const\s+VALUE_ADV_DIGITS\s*=\s*\[15,\s*12,\s*14,\s*14,\s*16,\s*14,\s*16,\s*15,\s*15,\s*15\]\s*;') 'VALUE_ADV_DIGITS table missing or wrong'
+$expectedAdvances = @(
+  @{ ch = '0'; png = 'Val0'; adv = 15 }, @{ ch = '1'; png = 'Val1'; adv = 12 },
+  @{ ch = '2'; png = 'Val2'; adv = 14 }, @{ ch = '3'; png = 'Val3'; adv = 14 },
+  @{ ch = '4'; png = 'Val4'; adv = 16 }, @{ ch = '5'; png = 'Val5'; adv = 14 },
+  @{ ch = '6'; png = 'Val6'; adv = 16 }, @{ ch = '7'; png = 'Val7'; adv = 15 },
+  @{ ch = '8'; png = 'Val8'; adv = 15 }, @{ ch = '9'; png = 'Val9'; adv = 15 },
+  @{ ch = ','; png = 'ValComma'; adv = 6 }, @{ ch = '.'; png = 'ValDot'; adv = 7 },
+  @{ ch = 'K'; png = 'ValK'; adv = 17 }, @{ ch = '-'; png = 'ValDash'; adv = 10 },
+  @{ ch = 'Y'; png = 'ValY'; adv = 17 }, @{ ch = 'E'; png = 'ValE'; adv = 14 },
+  @{ ch = 'S'; png = 'ValS'; adv = 15 }, @{ ch = 'N'; png = 'ValN'; adv = 19 },
+  @{ ch = 'O'; png = 'ValO'; adv = 20 }, @{ ch = '%'; png = 'ValPct'; adv = 22 }
+)
+foreach ($entry in $expectedAdvances) {
+  if ($entry.ch -match '^\d$') {
+    Assert ($valueAdvBody -match 'VALUE_ADV_DIGITS\[d\]') 'valueAdv digits do not read VALUE_ADV_DIGITS'
+  } else {
+    $escapedCh = [regex]::Escape($entry.ch)
+    Assert ($valueAdvBody -match ('ch\.equals\("' + $escapedCh + '"\)\)\s*\{\s*return\s+' + $entry.adv + '\s*;\s*\}')) "valueAdv($($entry.ch)) does not return $($entry.adv)"
+  }
+  $box = Get-InkBox $entry.png
+  Assert (($entry.adv - $box.maxX) -ge 2) "$($entry.png) ink ends at x$($box.maxX), advance $($entry.adv) leaves no clearance"
+}
+
+# Foot row must clear the value ink: value cell y = 263-2, ink rows 2..19, so
+# value ink ends at 280. Tiny cell y = foot-6 with GlK/GlM ink starting at 1.
+$valueInkBottom = 263 - 2 + 19
+$tinyInkTop = 289 - 6 + (Get-InkBox 'GlK').minY
+Assert (($tinyInkTop - $valueInkBottom) -ge 3) "tiny foot ink starts at $tinyInkTop, only $($tinyInkTop - $valueInkBottom) rows below value ink"
+$sparkInkTop = (289 - 5) - 1   # 2 px pen centred on the sparkline path
+Assert (($sparkInkTop - $valueInkBottom) -ge 3) "sparkline ink starts at $sparkInkTop, only $($sparkInkTop - $valueInkBottom) rows below value ink"
+
 # Enlarged battery/date glyphs: a dedicated atlas, not stretched 8x9 bitmaps.
 Assert ($glyphGen -match 'LARGE_GLYPH_PREFIX\s*=\s*"Lg"') 'large glyph generator prefix missing'
-Assert ($glyphGen -match '-W 12 -H 14') 'large glyph generator size wrong'
+# Cell sizes are verified from the generated PNGs below (LgA/Lg0 12x14,
+# LgPct 18x14); a literal '-W 12 -H 14' source assert cannot cover the
+# per-glyph width exception without coupling to variable spelling.
 Assert ($xml -match 'id="LgA"\s+filename="LgA\.png"') 'large glyph drawables missing'
 Assert ($xml -match 'id="LgPct"\s+filename="LgPct\.png"') 'large percent glyph missing'
 Assert ($src -match 'const\s+LARGE_ADVANCE\s*=\s*12') 'large glyph advance not 12'
@@ -233,6 +374,56 @@ Assert ($src -match 'function\s+drawLargeTinyText\(dc as Graphics\.Dc') 'drawLar
 Assert ($src -match 'drawLargeTinyText\(dc,\s*x \+ iconW \+ gap,\s*BATTERY_Y') 'battery label not using large glyphs'
 Assert ($src -match 'drawLargeTinyText\(dc,\s*CX,\s*DATE_Y') 'date not using large glyphs'
 Assert ($src -match 'iconW\s*=\s*19') 'battery icon not enlarged'
+
+# Percent is wider than a digit in all three reference atlases
+# (victorpaul xadvance=18, kago width=18/xadvance=19, MoveToBeActive measures
+# text). It gets its own cell and advance; the 12 px digit cell must stay.
+$largeAdvBody = Get-MethodBody $src 'largeAdv'
+$measureLargeBody = Get-MethodBody $src 'measureLargeText'
+$drawLargeBody = Get-MethodBody $src 'drawLargeTinyText'
+$drawHeaderBody = Get-MethodBody $src 'drawHeader'
+Assert ($src -match 'const\s+LARGE_PCT_ADV\s*=\s*18') 'large percent advance not 18'
+Assert ($src -match 'function\s+largeAdv\(ch\s+as\s+String\)\s+as\s+Number') 'largeAdv missing'
+Assert ($src -match 'function\s+measureLargeText\(text\s+as\s+String\)\s+as\s+Number') 'measureLargeText missing'
+Assert ($largeAdvBody -match 'LARGE_PCT_ADV') 'largeAdv lacks the percent branch'
+Assert ($largeAdvBody -match 'LARGE_ADVANCE') 'largeAdv lacks the digit advance'
+Assert ($measureLargeBody -match 'largeAdv\(') 'measureLargeText does not sum per-glyph advances'
+Assert ($drawLargeBody -match 'measureLargeText\(text\)') 'drawLargeTinyText does not measure text width'
+Assert ($drawLargeBody -match 'largeAdv\(') 'drawLargeTinyText does not advance by glyph width'
+Assert ($drawLargeBody -notmatch 'n\s*\*\s*LARGE_ADVANCE') 'drawLargeTinyText still uses a fixed count advance'
+Assert ($drawHeaderBody -match 'measureLargeText\(label\)') 'battery textW does not use measured width'
+Assert ($drawHeaderBody -notmatch 'label\.length\(\)\s*\*\s*LARGE_ADVANCE') 'battery textW still uses label length'
+# Pin the exact arithmetic, not just token presence: a wrong return value, an
+# un-summed total or an unused measured width must fail the harness.
+Assert ($src -match 'const\s+CX\s*=\s*195') 'centre X changed from 195'
+Assert ($drawHeaderBody -match 'var\s+gap\s*=\s*4') 'battery icon gap changed from 4'
+Assert ($largeAdvBody -match 'return\s+LARGE_PCT_ADV') 'largeAdv does not return the percent advance'
+Assert ($largeAdvBody -match 'return\s+LARGE_ADVANCE') 'largeAdv does not return the digit advance'
+Assert ($measureLargeBody -match 'total\s*\+=\s*largeAdv\(') 'measureLargeText does not accumulate advances'
+Assert ($measureLargeBody -match 'return\s+total\s*-\s*1') 'measureLargeText lost the trailing-gap correction'
+Assert ($drawLargeBody -match 'var\s+totalW\s*=\s*measureLargeText\(text\)') 'drawLargeTinyText ignores the measured width'
+Assert ($drawLargeBody -match 'x\s*-\s*\(totalW\s*/\s*2\)') 'large text centring no longer uses totalW'
+Assert ($drawLargeBody -match 'pen\s*\+=\s*largeAdv\(ch\)') 'large text cursor does not advance per glyph'
+Assert ($drawHeaderBody -match 'var\s+textW\s*=\s*measureLargeText\(label\)') 'battery textW is not the measured width'
+Assert ($drawHeaderBody -match 'x\s*\+\s*iconW\s*\+\s*gap\s*\+\s*textW') 'battery rule no longer ends at the measured ink'
+Assert ($glyphGen -match 'largeChars\[\$i\] -eq ''%''') 'large generator has no percent-width exception'
+Assert-InkBox 'LgPct' 14 11 18 14
+$pctBox = Get-InkBox 'LgPct'
+$pctCellW = 18
+Assert (($pctCellW - 1 - $pctBox.maxX) -ge 2) 'LgPct ink touches the 18 px cell edge'
+# Every large cell except '%' must still be the untouched 12x14 digit atlas.
+# LgSpace is intentionally blank and has no ink box.
+foreach ($file in (Get-ChildItem (Join-Path $root 'resources\drawables\Lg*.png'))) {
+  $name = [System.IO.Path]::GetFileNameWithoutExtension($file.Name)
+  if ($name -eq 'LgSpace') { continue }
+  $cellW = if ($name -eq 'LgPct') { 18 } else { 12 }
+  Assert-InkBox $name 1 1 $cellW 14
+}
+
+# The 1-bit edge bias is a threshold tuning, never a claim of true greys.
+$alphaHelperSrc = Get-Content $alphaHelper -Raw
+Assert ($alphaHelperSrc -match '\[double\]\$Bias\s*=\s*0\.06') 'diffusion bias is not 0.06'
+Assert ($alphaHelperSrc -match '\$value\s*\+\s*\$Bias') 'diffusion threshold does not use the bias'
 
 # Pixel heart animation: four alpha sprites, generated and declared.
 Assert ($glyphGen -match 'PULSE_FRAME_COUNT\s*=\s*4') 'pulse frame count not 4'
@@ -299,7 +490,7 @@ Assert ($src -match 'drawDataCard\(dc,\s*CARD_RIGHT_X,\s*_rightMetric') 'right c
 Assert ($src -match 'drawValueText\(dc,\s*x,\s*CARD_VALUE_Y') 'card values not anchored at mockup ink top'
 Assert ($src -match 'const\s+VALUE_INK_OFFSET\s*=\s*2') 'value glyph ink offset not 2'
 Assert ($src -notmatch 'Graphics\.FONT_SMALL') 'FONT_SMALL still used for card values'
-Assert ($glyphGen -match '700 16px system-ui') 'card value glyph font not Mockup A'
+Assert ($glyphGen -match '700 19px system-ui') 'card value glyph not enlarged inside its unchanged cell'
 Assert ($glyphGen -match '-W 20 -H 24') 'card value glyph cell size wrong'
 Assert ($xml -match 'id="Val0"\s+filename="Val0\.png"') 'card value glyph drawables missing'
 Assert ($src -match 'var\s+gap\s*=\s*11') 'bar gap not 11'
@@ -357,13 +548,20 @@ Assert ($src -match 'fillRectangle\(cx\s*-\s*7,\s*cy\s*-\s*7,\s*14,\s*7\)') 'ste
 Assert ($src -match 'fillCircle\(cx,\s*cy,\s*7\)') 'steps radius not 7'
 Assert ($src -match 'drawCircle\(cx,\s*cy,\s*7\)') 'distance radius not 7'
 
-# Task 3: ordered-dithered type edges.
-Assert ($glyphGen -match '\$DITHER4\s*=') '4x4 Bayer matrix missing from glyph generator'
-Assert ($glyphGen -match 'function\s+Get-BayerThreshold') 'Bayer threshold helper missing'
-Assert ($glyphGen -match 'function\s+Convert-DitheredAlpha') 'alpha dither helper missing'
-foreach ($glyphName in @('digit0','Val0','GlA','LgA','ValY','ValPct')) {
-  Assert-DitheredGlyph $glyphName
+# Refinement: binary-alpha edges use error diffusion, not a visible 4x4 grid,
+# and the ink fills more of each unchanged cell.
+Assert ($glyphGen -match 'glyph-alpha\.ps1') 'glyph generator does not load the error diffusion helper'
+Assert (-not ($glyphGen -match '\$DITHER4')) '4x4 Bayer type dither still present'
+Assert-ErrorDiffusedAlpha
+foreach ($runName in @('H0','H12','H23','M00','M42','M59')) {
+  Assert-ClockRunSprite $runName
 }
+Assert-InkBox 'Val0' 13 17 20 24
+Assert-InkBox 'ValY' 13 17 20 24
+Assert-InkBox 'GlA' 8 10 8 12
+Assert-InkBox 'Gl0' 6 10 8 12
+Assert-InkBox 'LgA' 11 12 12 14
+Assert-InkBox 'Lg0' 9 12 12 14
 
 # Task 2: third theme — Aurora Green.
 Assert ($set -match 'SET_THEME_AURORA\s*=\s*2') 'Aurora theme setting id missing'
@@ -416,12 +614,19 @@ Assert ($set -match 'function\s+fr165AppName\(target as Number\)\s+as\s+String')
 Assert ($set -match 'function\s+fr165AppUri\(target as Number\)\s+as\s+String') 'app target URI helper missing'
 foreach ($uri in @(
   'store-id://30c6c876-ba43-4cbb-b4c7-03583a7cb66b',
-  'store-id://d918ae1e-9e7b-4fdf-b336-46141a0ccd6a',
+  'store-id://5a63426b-1c1e-4923-a287-97a02d7f1045',
   'store-id://b841615b-6b4c-4425-a912-377827866362',
   'store-id://6b53eedd-bf67-4c18-a2d6-af1d59518357'
 )) {
   Assert ($set -match [regex]::Escape($uri)) "app check URI missing: $uri"
 }
+$appNameBody = Get-MethodBody $set 'fr165AppName'
+Assert ($appNameBody -match '"Readiness\+"') 'Readiness+ not offered as an app check target'
+Assert (-not ($appNameBody -match '"Komoot"')) 'Komoot still offered as an app check target'
+$appUriBody = Get-MethodBody $set 'fr165AppUri'
+Assert ($appUriBody -match '5a63426b-1c1e-4923-a287-97a02d7f1045') 'Readiness+ store ID not returned by app URI helper'
+Assert (-not ($appUriBody -match 'd918ae1e-9e7b-4fdf-b336-46141a0ccd6a')) 'removed Komoot store ID still returned by app URI helper'
+Assert ($set -match '\(fr165AppTarget\(\) \+ 1\) % 4') 'app check cycle must still offer four targets'
 $optionsBody = Get-MethodBody $set 'fr165Options'
 Assert ($optionsBody -match 'METRIC_BATTERY') 'battery not offered in custom data options'
 Assert ($optionsBody -match 'METRIC_APP') 'app check not offered in custom data options'

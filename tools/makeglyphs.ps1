@@ -1,11 +1,12 @@
 # Regenerates the watch face's glyph bitmaps at Mockup A's 292 -> 390 scale.
 #
-# The Connect IQ font converter still emits a 1-bit mask on the FR165 panel, so
-# every piece of type that has to match the mockup's small sizes is drawn as a
-# supersampled, ordered-dithered alpha PNG. Four sets are produced:
-#   digit0..digit9.png  52x58 clock numerals, Chrome system-ui 800 at 55px
-#   val0..valDash.png   20x24 card values, Chrome system-ui 700 at 16px
-#   Gl*.png             8x12 tiny glyphs (9 px ink) for date/battery/units
+# The FR165 panel exposes only a 1-bit alpha channel, so every piece of type is
+# drawn as a supersampled PNG whose coverage is reduced to a binary mask with
+# Floyd-Steinberg error diffusion (tools/glyph-alpha.ps1). Four sets are produced:
+#   H0..H23.png         93x58 whole-hour clock runs, Chrome system-ui 800 at 57px
+#   M00..M59.png        93x58 whole-minute clock runs, same raster as the hours
+#   val0..valDash.png   20x24 card values, Chrome system-ui 700 at 19px
+#   Gl*.png             8x12 tiny glyphs for date/battery/units
 #   Pulse0..Pulse3.png  24x24 crisp HR heart frames (alpha 0 or 255 only)
 #
 # The clock and values are rendered by headless Chrome, the same rasteriser as
@@ -14,6 +15,7 @@
 # Run from the project root: powershell -ExecutionPolicy Bypass -File tools\makeglyphs.ps1
 
 Add-Type -AssemblyName System.Drawing
+. (Join-Path $PSScriptRoot 'glyph-alpha.ps1')
 
 $out = Join-Path $PSScriptRoot '..\resources\drawables'
 $out = [System.IO.Path]::GetFullPath($out)
@@ -25,39 +27,11 @@ $chrome = $chromeCandidates | Where-Object { Test-Path $_ } | Select-Object -Fir
 if (-not $chrome) { throw 'chrome.exe not found; Mockup A glyphs require Chrome rendering' }
 
 $scale = 1.3369863
-$clockFontCss = '800 55px system-ui'
-$valueFontCss = '700 16px system-ui'
+$clockFontCss = '800 57px system-ui'
+$valueFontCss = '700 19px system-ui'
 $LARGE_GLYPH_PREFIX = "Lg"
 $PULSE_FRAME_COUNT = 4
 $STRIP_WIDTH = 1500      # 20 value glyphs at 50 CSS px + margin, scaled to panel
-
-# The FR165 bitmap path keeps only 1-bit alpha. Convert each antialiased edge to
-# a 4x4 ordered dither of fully transparent / fully opaque pixels so the panel
-# shows the intermediate coverage as a fine texture instead of a hard staircase.
-$DITHER4 = @(
-  0, 8, 2, 10,
-  12, 4, 14, 6,
-  3, 11, 1, 9,
-  15, 7, 13, 5
-)
-
-function Get-BayerThreshold {
-  param([int]$X, [int]$Y)
-  $i = (($Y % 4) * 4) + ($X % 4)
-  return (($DITHER4[$i] + 0.5) * 16.0)
-}
-
-function Convert-DitheredAlpha {
-  param([System.Drawing.Bitmap]$Bitmap)
-  for ($y = 0; $y -lt $Bitmap.Height; $y++) {
-    for ($x = 0; $x -lt $Bitmap.Width; $x++) {
-      $p = $Bitmap.GetPixel($x, $y)
-      if ($p.A -le 0) { continue }
-      $alpha = if ($p.A -gt (Get-BayerThreshold -X $x -Y $y)) { 255 } else { 0 }
-      $Bitmap.SetPixel($x, $y, [System.Drawing.Color]::FromArgb([int]$alpha, 255, 255, 255))
-    }
-  }
-}
 
 function Render-ChromeStrip {
     param(
@@ -65,12 +39,14 @@ function Render-ChromeStrip {
         [int]$StepCss,
         [string]$FontCss,
         [int]$TopCss,
+        [float]$ScaleX = 1.0,
         [string]$Png,
-        [string]$TempDir
+        [string]$TempDir,
+        [int]$WidthPx = $STRIP_WIDTH
     )
     $htmlPath = Join-Path $TempDir ('glyphs_' + [guid]::NewGuid().ToString('N') + '.html')
     $sb = New-Object System.Text.StringBuilder
-    [void]$sb.Append("<!DOCTYPE html><html><head><meta charset='utf-8'><style>*{margin:0;padding:0;box-sizing:border-box}body{width:${STRIP_WIDTH}px;height:120px;overflow:hidden;background:#000}.wrap{width:${STRIP_WIDTH}px;height:120px;transform:scale($scale);transform-origin:top left}.g{position:absolute;top:${TopCss}px;font:$FontCss;letter-spacing:-3px;color:#fff;line-height:1}</style></head><body><div class='wrap'>")
+    [void]$sb.Append("<!DOCTYPE html><html><head><meta charset='utf-8'><style>*{margin:0;padding:0;box-sizing:border-box}body{width:${WidthPx}px;height:120px;overflow:hidden;background:#000}.wrap{width:${WidthPx}px;height:120px;transform:scale($scale);transform-origin:top left}.g{position:absolute;top:${TopCss}px;font:$FontCss;letter-spacing:-3px;color:#fff;line-height:1;transform:scaleX($ScaleX);transform-origin:left top}</style></head><body><div class='wrap'>")
     for ($i = 0; $i -lt $Chars.Count; $i++) {
         [void]$sb.AppendFormat("<div class='g' style='left:{0}px'>{1}</div>", (10 + $i * $StepCss), $Chars[$i])
     }
@@ -78,7 +54,7 @@ function Render-ChromeStrip {
     [System.IO.File]::WriteAllText($htmlPath, $sb.ToString())
 
     $url = 'file:///' + ($htmlPath -replace '\\','/')
-    & $chrome --headless=new --disable-gpu --hide-scrollbars --force-device-scale-factor=1 --window-size=$STRIP_WIDTH,120 --screenshot="$Png" $url 2>$null | Out-Null
+    & $chrome --headless=new --disable-gpu --hide-scrollbars --force-device-scale-factor=1 --window-size=$WidthPx,120 --screenshot="$Png" $url 2>$null | Out-Null
     Remove-Item $htmlPath -Force -ErrorAction SilentlyContinue
     if (-not (Test-Path $Png)) { throw "Chrome screenshot failed: $Png" }
     return [System.Drawing.Bitmap]::FromFile($Png)
@@ -137,25 +113,97 @@ function Save-ChromeGlyph {
                 $dx = $left + ($x - $minX)
                 $dy = $dyBase + ($y - $referenceY)
                 if ($dx -ge 0 -and $dx -lt $W -and $dy -ge 0 -and $dy -lt $H) {
-                    $alpha = if ($lum -gt (Get-BayerThreshold -X $dx -Y $dy)) { 255 } else { 0 }
-                    $sprite.SetPixel($dx, $dy, [System.Drawing.Color]::FromArgb($alpha,255,255,255))
+                    $sprite.SetPixel($dx, $dy, [System.Drawing.Color]::FromArgb($lum,255,255,255))
                 }
             }
         }
     }
+    Convert-ErrorDiffusedAlpha -Bitmap $sprite
+    $sprite.Save((Join-Path $out "$Name.png"), [System.Drawing.Imaging.ImageFormat]::Png)
+    $sprite.Dispose()
+}
+
+# Whole clock runs. One sprite per hour (H0..H23) and per minute (M00..M59) is
+# rasterised with Chrome's own letter-spacing and diffused as one image, so no
+# digit-to-digit advance can collide and the diffusion does not restart at a
+# digit boundary. The ink is centred in a shared 93x58 cell; measured maximum
+# ink is 82 px for hours and 89 px for minutes, leaving >=2 px on each side.
+function Save-ChromeRun {
+    param(
+        [System.Drawing.Bitmap]$Bitmap,
+        [string]$Name,
+        [int]$W,
+        [int]$H,
+        [int]$PenX,
+        [int]$NextPenX
+    )
+    $limitX = [Math]::Min($Bitmap.Width - 1, $NextPenX - 2)
+    $minX = [int]::MaxValue; $maxX = -1; $minY = [int]::MaxValue; $maxY = -1
+    for ($y = 0; $y -lt $Bitmap.Height; $y++) {
+        for ($x = [Math]::Max(0, $PenX - 3); $x -le $limitX; $x++) {
+            $p = $Bitmap.GetPixel($x, $y)
+            if ($p.R -gt 8 -or $p.G -gt 8 -or $p.B -gt 8) {
+                if ($x -lt $minX) { $minX = $x }
+                if ($x -gt $maxX) { $maxX = $x }
+                if ($y -lt $minY) { $minY = $y }
+                if ($y -gt $maxY) { $maxY = $y }
+            }
+        }
+    }
+    if ($maxX -lt 0) { throw "Chrome clock run not rendered: $Name" }
+
+    $inkW = $maxX - $minX + 1
+    $inkH = $maxY - $minY + 1
+    if ($inkW -gt ($W - 4)) { throw "$Name ink $inkW px is too wide for a $W px cell" }
+    if ($inkH -gt ($H - 2)) { throw "$Name ink $inkH px is too tall for a $H px cell" }
+
+    $sprite = New-Object System.Drawing.Bitmap $W, $H, ([System.Drawing.Imaging.PixelFormat]::Format32bppArgb)
+    $dxBase = [int][Math]::Floor(($W - $inkW) / 2.0)
+    $dyBase = 2
+    for ($y = $minY; $y -le $maxY; $y++) {
+        for ($x = $minX; $x -le $maxX; $x++) {
+            $p = $Bitmap.GetPixel($x, $y)
+            $lum = [int][Math]::Round(0.299*$p.R + 0.587*$p.G + 0.114*$p.B)
+            if ($lum -gt 0) {
+                $dx = $dxBase + ($x - $minX)
+                $dy = $dyBase + ($y - $minY)
+                if ($dx -ge 0 -and $dx -lt $W -and $dy -ge 0 -and $dy -lt $H) {
+                    $sprite.SetPixel($dx, $dy, [System.Drawing.Color]::FromArgb($lum,255,255,255))
+                }
+            }
+        }
+    }
+    Convert-ErrorDiffusedAlpha -Bitmap $sprite
     $sprite.Save((Join-Path $out "$Name.png"), [System.Drawing.Imaging.ImageFormat]::Png)
     $sprite.Dispose()
 }
 
 $temp = [System.IO.Path]::GetTempPath()
-$clockChars = @('0','1','2','3','4','5','6','7','8','9')
-$clockBmp = Render-ChromeStrip -Chars $clockChars -StepCss 80 -FontCss $clockFontCss -TopCss 10 -Png (Join-Path $temp 'fr165_clock_strip.png') -TempDir $temp
-for ($d = 0; $d -le 9; $d++) {
-    $penX = [int][Math]::Round((10 + $d*80) * $scale)
-    $nextPenX = if ($d -lt 9) { [int][Math]::Round((10 + ($d+1)*80) * $scale) } else { $clockBmp.Width }
-    Save-ChromeGlyph -Bitmap $clockBmp -Name "digit$d" -W 52 -H 58 -PenX $penX -NextPenX $nextPenX
+$RUN_CELL_W = 93
+$RUN_CELL_H = 58
+$RUN_STEP_CSS = 140
+
+$hourStrings = @(); for ($h = 0; $h -le 23; $h++) { $hourStrings += "$h" }
+$hourWidth = [int][Math]::Ceiling((10 + $hourStrings.Count * $RUN_STEP_CSS) * $scale) + 10
+$hourBmp = Render-ChromeStrip -Chars $hourStrings -StepCss $RUN_STEP_CSS -FontCss $clockFontCss -TopCss 10 -Png (Join-Path $temp 'fr165_hour_runs.png') -TempDir $temp -WidthPx $hourWidth
+for ($i = 0; $i -lt $hourStrings.Count; $i++) {
+    $penX = [int][Math]::Round((10 + $i*$RUN_STEP_CSS) * $scale)
+    $nextPenX = if ($i + 1 -lt $hourStrings.Count) { [int][Math]::Round((10 + ($i+1)*$RUN_STEP_CSS) * $scale) } else { $hourBmp.Width }
+    $name = "H" + $hourStrings[$i]
+    Save-ChromeRun -Bitmap $hourBmp -Name $name -W $RUN_CELL_W -H $RUN_CELL_H -PenX $penX -NextPenX $nextPenX # H0..H23
 }
-$clockBmp.Dispose()
+$hourBmp.Dispose()
+
+$minStrings = @(); for ($m = 0; $m -le 59; $m++) { $minStrings += ('{0:D2}' -f $m) }
+$minWidth = [int][Math]::Ceiling((10 + $minStrings.Count * $RUN_STEP_CSS) * $scale) + 10
+$minBmp = Render-ChromeStrip -Chars $minStrings -StepCss $RUN_STEP_CSS -FontCss $clockFontCss -TopCss 10 -Png (Join-Path $temp 'fr165_minute_runs.png') -TempDir $temp -WidthPx $minWidth
+for ($i = 0; $i -lt $minStrings.Count; $i++) {
+    $penX = [int][Math]::Round((10 + $i*$RUN_STEP_CSS) * $scale)
+    $nextPenX = if ($i + 1 -lt $minStrings.Count) { [int][Math]::Round((10 + ($i+1)*$RUN_STEP_CSS) * $scale) } else { $minBmp.Width }
+    $name = "M" + $minStrings[$i]
+    Save-ChromeRun -Bitmap $minBmp -Name $name -W $RUN_CELL_W -H $RUN_CELL_H -PenX $penX -NextPenX $nextPenX # M00..M59
+}
+$minBmp.Dispose()
 
 # Card values: digits plus the punctuation used by metricText().
 $valueChars = @('0','1','2','3','4','5','6','7','8','9',',','.','K','-','Y','E','S','N','O','%')
@@ -169,8 +217,27 @@ for ($i = 0; $i -lt $valueChars.Count; $i++) {
 }
 $valueBmp.Dispose()
 
-# Tiny glyphs: 8x12 cells, 9 px ink height. Used by the date, battery, and units.
-# These are small enough that GDI+ antialiasing matches Mockup A's 10px type.
+# Report the raster-derived ink widths so valueAdv() can be checked against the
+# actual Chrome output instead of hand-guessed advances.
+$valueWidthReport = @()
+for ($i = 0; $i -lt $valueNames.Count; $i++) {
+    $sprite = [System.Drawing.Bitmap]::FromFile((Join-Path $out ($valueNames[$i] + '.png')))
+    $inkMinX = [int]::MaxValue; $inkMaxX = -1
+    for ($y = 0; $y -lt $sprite.Height; $y++) {
+        for ($x = 0; $x -lt $sprite.Width; $x++) {
+            if ($sprite.GetPixel($x, $y).A -gt 0) {
+                if ($x -lt $inkMinX) { $inkMinX = $x }
+                if ($x -gt $inkMaxX) { $inkMaxX = $x }
+            }
+        }
+    }
+    $sprite.Dispose()
+    $valueWidthReport += ('{0}={1}' -f $valueNames[$i], ($inkMaxX - $inkMinX + 1))
+}
+Write-Host ('Value ink widths: ' + ($valueWidthReport -join ' '))
+
+# Tiny glyphs: 8x12 cells. Used by the date, battery, and units. GDI+ antialiasing
+# is supersampled down and diffused into the panel's binary alpha mask.
 function New-Glyph {
     param(
         [string]$Char,
@@ -208,7 +275,7 @@ function New-Glyph {
     $g2.PixelOffsetMode = [System.Drawing.Drawing2D.PixelOffsetMode]::HighQuality
     $g2.DrawImage($hi, 0, 0, $W, $H)
     $g2.Dispose()
-    Convert-DitheredAlpha -Bitmap $small
+    Convert-ErrorDiffusedAlpha -Bitmap $small
     $small.Save((Join-Path $out "$Name.png"), [System.Drawing.Imaging.ImageFormat]::Png)
     $small.Dispose()
     $hi.Dispose()
@@ -299,20 +366,23 @@ $chars = @(
     @{c=',';n='GlComma'}, @{c='-';n='GlDash'}, @{c=':';n='GlColon'}
 )
 foreach ($g in $chars) {
-    New-Glyph -Char $g.c -Name $g.n -W 8 -H 12 -FontPx 12.0 -Bold $false -Supersample 8
+    New-Glyph -Char $g.c -Name $g.n -W 8 -H 12 -FontPx 13.0 -Bold $true -Supersample 8
 }
 
 # Enlarged battery/date glyphs: same character order as the tiny atlas, but a
-# 12x14 Chrome-rendered cell with an 11 px ink height and a 12 px advance.
-$largeFontCss = '700 12px system-ui'
+# 12x14 Chrome-rendered cell with a 12 px advance. '%' is the reference-atlas
+# exception: victorpaul uses xadvance=18 and kago width=18/xadvance=19, so it
+# gets an 18 px cell instead of being clipped into the digit cell.
+$largeFontCss = '700 13px system-ui'
 $largeChars = @($chars | ForEach-Object { $_.c })
 $largeNames = @($chars | ForEach-Object { $LARGE_GLYPH_PREFIX + $_.n.Substring(2) })
-$largeBmp = Render-ChromeStrip -Chars $largeChars -StepCss 12 -FontCss $largeFontCss -TopCss 8 -Png (Join-Path $temp 'fr165_large_strip.png') -TempDir $temp
+$largeBmp = Render-ChromeStrip -Chars $largeChars -StepCss 12 -FontCss $largeFontCss -TopCss 8 -ScaleX 0.98 -Png (Join-Path $temp 'fr165_large_strip.png') -TempDir $temp
 $largeBaseY = Get-ChromeInkTop -Bitmap $largeBmp -PenX ([int][Math]::Round(10*$scale)) -NextPenX ([int][Math]::Round(22*$scale))
 for ($i = 0; $i -lt $largeChars.Count; $i++) {
     $penX = [int][Math]::Round((10 + $i*12) * $scale)
     $nextPenX = if ($i + 1 -lt $largeChars.Count) { [int][Math]::Round((10 + ($i+1)*12) * $scale) } else { $largeBmp.Width }
-    Save-ChromeGlyph -Bitmap $largeBmp -Name $largeNames[$i] -W 12 -H 14 -PenX $penX -NextPenX $nextPenX -BaseY $largeBaseY
+    $cellW = if ($largeChars[$i] -eq '%') { 18 } else { 12 }
+    Save-ChromeGlyph -Bitmap $largeBmp -Name $largeNames[$i] -W $cellW -H 14 -PenX $penX -NextPenX $nextPenX -BaseY $largeBaseY
 }
 $largeBmp.Dispose()
 
@@ -328,12 +398,12 @@ New-PixelHeartFrame -Index 1 -Name "PulseG1" -Ink 0x7EF7B0
 New-PixelHeartFrame -Index 2 -Name "PulseG2" -Ink 0x7EF7B0
 New-PixelHeartFrame -Index 3 -Name "PulseG3" -Ink 0x7EF7B0
 
-Write-Output "generated 10 Chrome clock digits, $($valueChars.Count) Chrome value glyphs, $($chars.Count) tiny glyphs, $($largeChars.Count) large glyphs and $($PULSE_FRAME_COUNT * 3) pixel heart frames in $out"
+Write-Output "generated $($hourStrings.Count) Chrome hour runs, $($minStrings.Count) Chrome minute runs, $($valueChars.Count) Chrome value glyphs, $($chars.Count) tiny glyphs, $($largeChars.Count) large glyphs and $($PULSE_FRAME_COUNT * 3) pixel heart frames in $out"
 
-# Ink metrics of the generated clock digits (for the harness / visual checks).
-foreach ($n in @('digit0','digit1','digit8')) {
+# Ink metrics of representative clock runs (for the harness / visual checks).
+foreach ($n in @('H0','H12','H23','M00','M42','M59')) {
     $b = [System.Drawing.Bitmap]::FromFile((Join-Path $out "$n.png"))
-    $minX = 999; $maxX = -1; $minY = 999; $maxY = -1
+    $minX = [int]::MaxValue; $maxX = -1; $minY = [int]::MaxValue; $maxY = -1
     for ($y = 0; $y -lt $b.Height; $y++) {
         for ($x = 0; $x -lt $b.Width; $x++) {
             if ($b.GetPixel($x, $y).A -gt 40) {

@@ -16,30 +16,82 @@ increase over 1.0.4 comes from the third 390×390 dithered background, the six
 extra card-value glyphs and the third pulse set. That is the explicit trade
 accepted for three switchable themes, Battery / App check data and dithered type.
 
+App-target revision (same `1.1.0` version; Komoot replaced by Readiness+ at the
+wearer's request):
+
+| Product | File | Size | SHA-256 |
+|---|---|---:|---|
+| `fr165` | `bin/FR165ResourceWatch.prg` | 624,188 bytes | `3AB0D489CA5794693A20D6310DCB1812BE404E78A1ADBBC2668312B3A1655CB5` |
+| `fr165m` | `bin/FR165ResourceWatch_fr165m.prg` | 624,188 bytes | `17E23236371B45DFAD65FA21457FBBDD38FE2C91B2BA5030ABF4820B5B6BBD8C` |
+
+Both revision builds also report `BUILD SUCCESSFUL` with no warnings; the size is
+unchanged. Stored `appCheck` value `1` now selects Readiness+ instead of Komoot.
+
+Type-ink revision (same `1.1.0` version; the wearer reported jagged, small text):
+
+| Product | File | Size | SHA-256 |
+|---|---|---:|---|
+| `fr165` | `bin/FR165ResourceWatch.prg` | 624,188 bytes | `CA26595B250280C61E0F0566852F0E7A63F00D8BC406AEA251ACB34BCF9DEF3A` |
+| `fr165m` | `bin/FR165ResourceWatch_fr165m.prg` | 624,188 bytes | `A4BCDD990FA087C27E9CED16EFFDD06C0E366F2577B00BCBE68DBA346F6F643B` |
+
+Both type-ink builds report `BUILD SUCCESSFUL` with no warnings and keep the same
+size. Clock digits grew from 41×54 to 42×55 ink pixels in the unchanged 52×58
+cell; card values from 12×15 to 13×18 in 20×24; large glyphs from 11×11 to
+12×12 in 12×14. Cell sizes and all advances are unchanged.
+
+Clock-run revision (same `1.1.0` version; the wearer reported colliding digits
+and asked for a PNG clock with smoother edges):
+
+| Product | File | Size | SHA-256 |
+|---|---|---:|---|
+| `fr165` | `bin/FR165ResourceWatch.prg` | 683,548 bytes | `E0BE46A931B6E134B57E868BAD11EBCA3FEF28CFD19CE3C24A12927F9C28CA17` |
+| `fr165m` | `bin/FR165ResourceWatch_fr165m.prg` | 683,548 bytes | `E56825F986E420FB261BE75592455FB03A31AD61E3F012D4D54F51141B56DCF2` |
+
+Both builds report `BUILD SUCCESSFUL` with no warnings. The ten per-digit clock
+PNGs were replaced by 24 hour runs (`H0`…`H23`) and 60 minute runs (`M00`…`M59`),
+each centred in a 93×58 cell; the colon stays on `CX` because both cells are
+equal width. Measured maximum ink is 82 px for hours and 89 px for minutes,
+leaving at least 2 px clearance on each side. Diffusion now spans the whole
+run, and the old `DIGIT_ADV` table, `drawDigits` and `trackedWidth` are gone.
+
+Harness: `powershell -ExecutionPolicy Bypass -File tools\check-ui-refresh.ps1`
+→ `UI refresh checks PASS`, including run sprite size/alpha/edge assertions and
+12-hour midnight → `H12`, `%02d` minutes, index bounds and `drawText` fallback.
+
+Install status: **BLOCKED — built but not installed.** The retry printed
+`Forerunner 165 not found in MTP`; the `CA26595B…` build remains the installed
+one. Copy back and compare the new hash when the watch is connected.
+
 ## 1.1.0 verification
 
 - `tools/check-ui-refresh.ps1` → `UI refresh checks PASS`; the version assertion
   locks `manifest.xml` to `1.1.0`.
 - Battery and App check join the card and mini-slot metric lists. App check uses
   `System.isAppInstalled("store-id://…")` for the app chosen in the customize
-  menu (Spotify, Komoot, YouTube Music, Strava Relative Effort) and fails closed
+  menu (Spotify, Readiness+, YouTube Music, Strava Relative Effort) and fails closed
   on an invalid or missing target. Connect IQ cannot enumerate installed apps;
   the menu is a fixed ID picker, not a live app browser.
 - Aurora Green adds stops `0x123F35`, `0x0C2E29`, `0x071C1A`, `0x030B0B` with
   `0x7EF7B0` accent/colon/pulse; text ink stays `0xF2FAFC` in all three themes.
   `tools/makebg.ps1` reports a worst 8×8 block mean error of `0.45 / 255` for
   Aurora (target `< 1.0`), with Midnight and Sunset byte-stable.
-- `tools/makeglyphs.ps1` applies a 4×4 Bayer dither to every antialiased edge so
-  the panel's 1-bit alpha path renders intermediate coverage as a fine texture.
-  Cell sizes and advances are unchanged; the harness checks alpha 0/255 only.
-- Install status: **installed and hash-verified on the Forerunner 165**. The
-  install script resolved `GARMIN\Apps`, copied `bin\FR165ResourceWatch.prg`,
-  read back 624,188 bytes with SHA-256
-  `E49C32461407D63939CE91C3C86366F94B72306920179B8FD1B9449034DE15B6`, and
-  printed `VERIFIED: hashes match - install OK`. The watch reported the remote
-  entry as 0 bytes, the known MTP metadata quirk; the copy-back hash is
-  authoritative. If it is not already active, select Settings → Watch Face →
-  **FR165 Resource Face** on the watch.
+- `tools/glyph-alpha.ps1` applies Floyd–Steinberg error diffusion to every
+  antialiased edge so the panel's 1-bit alpha path renders intermediate coverage
+  without the old repeating 4×4 grid. A simulator probe with 341 partially
+  transparent pixels in the earlier `digit0.png` produced no extra on-screen
+  grey levels, confirming the binary-alpha limit: a whole-clock PNG cannot add
+  true greys, but diffusing the whole run avoids a visible per-digit pattern.
+  The clock now uses 93×58 whole-run cells; the card, tiny and large atlases
+  keep their unchanged cells and advances. The harness checks alpha 0/255 and
+  cell size everywhere, at least 2 px ink clearance on all four sides for the
+  clock runs, and right-edge clearance for the battery `%`.
+- Install status: that clock-run revision was **built but not installed**
+  (**BLOCKED**: watch absent over MTP). The previous type-ink revision was
+  installed and hash-verified: the script copied 624,188 bytes to `GARMIN\Apps`
+  and read back SHA-256
+  `CA26595B250280C61E0F0566852F0E7A63F00D8BC406AEA251ACB34BCF9DEF3A`, printing
+  `VERIFIED: hashes match - install OK`. The watch's 0-byte remote size is the
+  known MTP metadata quirk. The current build supersedes that one locally only.
 
 ## 1.0.4 builds
 
@@ -333,4 +385,49 @@ at 300,428 bytes with SHA-256
 `26EFA32BA4954CBB67DBDF4E3D16E8BE371974BA57F1B5E8FF95086E512494FB`. Connect the
 watch, copy `bin\FR165ResourceWatch.prg` to `GARMIN\Apps`, verify the read-back
 hash, then select Settings → Watch Face → **FR165 Resource Face**.
+
+## Battery percent per-glyph advance — 2026-11-25
+
+Harness `UI refresh checks PASS` with the new invariants: `LARGE_PCT_ADV = 18`,
+`largeAdv()`/`measureLargeText()` used by both centring and the low-battery rule,
+`LgPct.png` at 18×14 with ≥2 px right clearance, and a named `+0.06` diffusion
+coverage bias that still emits only alpha 0/255.
+
+| Target | Result | Size | SHA-256 |
+|---|---|---:|---|
+| `fr165` | `BUILD SUCCESSFUL`, no warnings | 684,572 | `7F7E86C2D799B53E1AD5452D09A8B652154CA578EBB513196626D50F5D61F6A4` |
+| `fr165m` | `BUILD SUCCESSFUL`, no warnings | 684,572 | `0FA58C09A0BD25810AD7D48AA9F3ED5CB6CB19CA60633804FAE15BE6F9DCD296` |
+
+Generated `LgPct.png`: 18×14 cell, ink `x0..13`, `y2..13` (14×12), zero partial
+alpha pixels, 4 px **right** clearance. The Chrome strip contains 15 source
+columns for `%` (`x591..605`); the old 12 px cell dropped the last three, while
+the 18 px cell keeps all 15. The faint final source column diffuses to alpha 0,
+so 14 columns are opaque. Ink starting at `x0` and ending at `y13` is the atlas
+convention shared by every 12×14 large glyph, not clipping.
+
+Simulator verification used `simulator.exe -t fr165`, `monkeydo.bat` with the new
+PRG, and a full-client capture because the window position changed between runs.
+The face was located at client `(87,231)`; its radial bright stop at face
+`(109,70)` reads `(90,36,57)`. The battery label rendered near-white runs
+`187..194`, `198..206`, `210..223`: two digit cells at origins `186` and `198`
+(exact digits not read from the capture), then a 14 px `%` ink ending at `x223`
+from origin `210`. The `%` cell spans `210..227`, giving 4 px right clearance in
+the rendered face as well. Capture:
+`C:\Users\ASUS\AppData\Local\Temp\opencode\cap\battery-pct\face.png`.
+
+Install status: **VERIFIED — installed on the Forerunner 165**. The watch
+reappeared over MTP; `bin\FR165ResourceWatch.prg` was copied to `GARMIN\Apps` and
+copied back through the shell. Both source and read-back hashes are
+`7F7E86C2D799B53E1AD5452D09A8B652154CA578EBB513196626D50F5D61F6A4` (684,572
+bytes), and the install script printed `VERIFIED: hashes match - install OK`.
+The superseded installed hash was
+`CA26595B250280C61E0F0566852F0E7A63F00D8BC406AEA251ACB34BCF9DEF3A`. Windows
+still reports the MTP item as 0 bytes; that is the known metadata quirk, not a
+failed copy.
+
+On a later check the PRG was no longer listed in `GARMIN\Apps` — most likely the
+earlier script's queued MTP delete completing after its own copy. It was copied
+again **without deleting** any existing item and read back once more:
+684,572 bytes, hash `7F7E86C2D799B53E1AD5452D09A8B652154CA578EBB513196626D50F5D61F6A4`,
+`VERIFIED: hashes match - install OK`.
 

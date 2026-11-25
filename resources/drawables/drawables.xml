@@ -5,18 +5,94 @@
     <bitmap id="BgRadial" filename="bg_radial.png" />
     <bitmap id="BgRadialSunset" filename="bg_radial_sunset.png" />
     <bitmap id="BgRadialAurora" filename="bg_radial_aurora.png" />
-    <!-- Clock numerals as alpha bitmaps. The SDK's bitmap-font antialias flag
-         still compiles to a 1-bit mask on this device; PNG alpha survives. -->
-    <bitmap id="Digit0" filename="digit0.png" />
-    <bitmap id="Digit1" filename="digit1.png" />
-    <bitmap id="Digit2" filename="digit2.png" />
-    <bitmap id="Digit3" filename="digit3.png" />
-    <bitmap id="Digit4" filename="digit4.png" />
-    <bitmap id="Digit5" filename="digit5.png" />
-    <bitmap id="Digit6" filename="digit6.png" />
-    <bitmap id="Digit7" filename="digit7.png" />
-    <bitmap id="Digit8" filename="digit8.png" />
-    <bitmap id="Digit9" filename="digit9.png" />
+    <!-- Whole clock runs as binary-alpha bitmaps. Each hour (H0..H23) and
+         minute (M00..M59) is one 93x58 sprite, so digit spacing is baked into
+         the raster and diffusion spans the run. PNG alpha collapses to a 1-bit
+         mask on this panel, so coverage is error-diffused before saving. -->
+    <bitmap id="H0" filename="H0.png" />
+    <bitmap id="H1" filename="H1.png" />
+    <bitmap id="H2" filename="H2.png" />
+    <bitmap id="H3" filename="H3.png" />
+    <bitmap id="H4" filename="H4.png" />
+    <bitmap id="H5" filename="H5.png" />
+    <bitmap id="H6" filename="H6.png" />
+    <bitmap id="H7" filename="H7.png" />
+    <bitmap id="H8" filename="H8.png" />
+    <bitmap id="H9" filename="H9.png" />
+    <bitmap id="H10" filename="H10.png" />
+    <bitmap id="H11" filename="H11.png" />
+    <bitmap id="H12" filename="H12.png" />
+    <bitmap id="H13" filename="H13.png" />
+    <bitmap id="H14" filename="H14.png" />
+    <bitmap id="H15" filename="H15.png" />
+    <bitmap id="H16" filename="H16.png" />
+    <bitmap id="H17" filename="H17.png" />
+    <bitmap id="H18" filename="H18.png" />
+    <bitmap id="H19" filename="H19.png" />
+    <bitmap id="H20" filename="H20.png" />
+    <bitmap id="H21" filename="H21.png" />
+    <bitmap id="H22" filename="H22.png" />
+    <bitmap id="H23" filename="H23.png" />
+    <bitmap id="M00" filename="M00.png" />
+    <bitmap id="M01" filename="M01.png" />
+    <bitmap id="M02" filename="M02.png" />
+    <bitmap id="M03" filename="M03.png" />
+    <bitmap id="M04" filename="M04.png" />
+    <bitmap id="M05" filename="M05.png" />
+    <bitmap id="M06" filename="M06.png" />
+    <bitmap id="M07" filename="M07.png" />
+    <bitmap id="M08" filename="M08.png" />
+    <bitmap id="M09" filename="M09.png" />
+    <bitmap id="M10" filename="M10.png" />
+    <bitmap id="M11" filename="M11.png" />
+    <bitmap id="M12" filename="M12.png" />
+    <bitmap id="M13" filename="M13.png" />
+    <bitmap id="M14" filename="M14.png" />
+    <bitmap id="M15" filename="M15.png" />
+    <bitmap id="M16" filename="M16.png" />
+    <bitmap id="M17" filename="M17.png" />
+    <bitmap id="M18" filename="M18.png" />
+    <bitmap id="M19" filename="M19.png" />
+    <bitmap id="M20" filename="M20.png" />
+    <bitmap id="M21" filename="M21.png" />
+    <bitmap id="M22" filename="M22.png" />
+    <bitmap id="M23" filename="M23.png" />
+    <bitmap id="M24" filename="M24.png" />
+    <bitmap id="M25" filename="M25.png" />
+    <bitmap id="M26" filename="M26.png" />
+    <bitmap id="M27" filename="M27.png" />
+    <bitmap id="M28" filename="M28.png" />
+    <bitmap id="M29" filename="M29.png" />
+    <bitmap id="M30" filename="M30.png" />
+    <bitmap id="M31" filename="M31.png" />
+    <bitmap id="M32" filename="M32.png" />
+    <bitmap id="M33" filename="M33.png" />
+    <bitmap id="M34" filename="M34.png" />
+    <bitmap id="M35" filename="M35.png" />
+    <bitmap id="M36" filename="M36.png" />
+    <bitmap id="M37" filename="M37.png" />
+    <bitmap id="M38" filename="M38.png" />
+    <bitmap id="M39" filename="M39.png" />
+    <bitmap id="M40" filename="M40.png" />
+    <bitmap id="M41" filename="M41.png" />
+    <bitmap id="M42" filename="M42.png" />
+    <bitmap id="M43" filename="M43.png" />
+    <bitmap id="M44" filename="M44.png" />
+    <bitmap id="M45" filename="M45.png" />
+    <bitmap id="M46" filename="M46.png" />
+    <bitmap id="M47" filename="M47.png" />
+    <bitmap id="M48" filename="M48.png" />
+    <bitmap id="M49" filename="M49.png" />
+    <bitmap id="M50" filename="M50.png" />
+    <bitmap id="M51" filename="M51.png" />
+    <bitmap id="M52" filename="M52.png" />
+    <bitmap id="M53" filename="M53.png" />
+    <bitmap id="M54" filename="M54.png" />
+    <bitmap id="M55" filename="M55.png" />
+    <bitmap id="M56" filename="M56.png" />
+    <bitmap id="M57" filename="M57.png" />
+    <bitmap id="M58" filename="M58.png" />
+    <bitmap id="M59" filename="M59.png" />
     <!-- Card values rendered with the same Chrome system-ui 700 raster as
          Mockup A, so their 15 px ink clears the icons. See makeglyphs.ps1. -->
     <bitmap id="Val0" filename="Val0.png" />

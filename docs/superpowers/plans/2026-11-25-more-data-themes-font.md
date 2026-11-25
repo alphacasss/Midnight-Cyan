@@ -97,10 +97,24 @@ GREEN:
   API in commit `2e772db294099f1e34c237c23ec55afbdabbfda3`; 131 changed/new
   files uploaded, 13 key files verified byte-identical remotely.
 
+## Follow-up — jagged/small text (same 2026-11-25)
+
+- [x] Probe confirmed the FR165 collapses PNG alpha to a binary mask; the 4×4
+  Bayer grid was causing the visible jaggedness.
+- [x] RED→GREEN: replaced ordered dither with Floyd–Steinberg diffusion in
+  `tools/glyph-alpha.ps1`, grew ink inside unchanged cells/advances, and kept
+  alpha at 0/255. Harness: `UI refresh checks PASS`.
+- [x] Both `monkeyc.bat` targets `BUILD SUCCESSFUL`, no warnings; fr165
+  `CA26595B…`, fr165m `A4BCDD99…`, 624,188 bytes each.
+- [x] Watch install: current PRG copied to `GARMIN\Apps`; copy-back SHA-256
+  `CA26595B250280C61E0F0566852F0E7A63F00D8BC406AEA251ACB34BCF9DEF3A` matched,
+  `VERIFIED: hashes match - install OK`.
+- [ ] GitHub publish: skipped by user choice; needs a fresh PAT with `repo` scope.
+
 ## Review focus
 
-- New metrics must not overflow cards or mini chips, and must not change type
-  sizes.
+- New metrics must not overflow cards or mini chips. Cells and advances stayed
+  fixed; the follow-up text fix intentionally grew ink inside those cells.
 - App check must fail closed when the ID is absent or the API throws.
 - Theme cycling and pulse indices must stay within 0..2 / 0..3.
 - Dithered alpha must not alter glyph placement or cell dimensions.

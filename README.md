@@ -5,8 +5,8 @@ A procedurally drawn Connect IQ watch face for the **Garmin Forerunner 165** and
 
 Marks are drawn procedurally in `onUpdate()` over one of three full-screen
 390 x 390 pre-dithered radial backgrounds (Midnight Cyan, Sunset Amber or
-Aurora Green), blitted once. The remaining assets are ordered-dithered alpha
-clock digits, card values, large battery/date glyphs and pixel-heart frames.
+Aurora Green), blitted once. The remaining assets are error-diffused alpha
+clock runs, card values, large battery/date glyphs and pixel-heart frames.
 Each background is stored near-raw in the PRG, so version `1.1.0` builds are
 larger per target — a size trade accepted with the "exact mockup" design
 choice; both targets still build and load in the simulator without a warning.
@@ -20,7 +20,7 @@ Live 390 × 390 simulator captures of the default face:
 | ![Midnight Cyan watch face](docs/preview.png) | ![Sunset Amber watch face](docs/preview-sunset.png) |
 
 The 1.1.0 release adds Aurora Green (`#123F35` → `#030B0B`, mint accents) and
-ordered-dithered glyph edges; the default layout, type sizes and data are unchanged.
+error-diffused glyph edges; the default layout, type sizes and data are unchanged.
 
 ---
 
@@ -39,9 +39,9 @@ ordered-dithered glyph edges; the default layout, type sizes and data are unchan
 |                  | #1F0E1B → #0D0710; Aurora Green uses #123F35 → #0C2E29 → #071C1A → #030B0B. |
 |                  | The battery icon and enlarged percentage sit up top in near-white ink.       |
 | Centre           | Digital clock rasterised from Mockup A's **system-ui 800** via headless      |
-|                  | Chrome, with real per-digit advances and a theme-coloured two-dot separator; |
-|                  | the hour is not zero padded, so 9:42 reads `9:42`. AM/PM is not shown. An     |
-|                  | icon and the selected middle field sit below.                                |
+|                  | Chrome as whole-hour/whole-minute PNG runs with a theme-coloured two-dot     |
+|                  | separator; the hour is not zero padded, so 9:42 reads `9:42`. AM/PM is not   |
+|                  | shown. An icon and the selected middle field sit below.                      |
 | Mini lane        | A compact chip on each side of the pixel heart at y205. Defaults are Floors  |
 |                  | (`FLR`) and Active minutes (`ACT`); both are configurable, including Off.    |
 | Left card        | Icon-led data field at x111: heart rate by default, with a static heart icon |
@@ -73,7 +73,7 @@ settings** flow instead:
 The middle, left and right cards can each show Steps, Distance, Heart rate,
 Calories, Floors, Active minutes, Battery or App check, or be turned **Off**.
 The app check displays `YES` / `NO` for the app selected in the **App check**
-row (Spotify, Komoot, YouTube Music or Strava Relative Effort). Connect IQ can
+row (Spotify, Readiness+, YouTube Music or Strava Relative Effort). Connect IQ can
 test a known app ID but cannot list installed apps, so this is a fixed choice
 rather than a live app browser. The seven day bars can show Distance, Steps,
 Calories, Floors or Active minutes. The date row can be switched between
@@ -108,15 +108,13 @@ clears to black instead of drawing a dim clock, so AOD has nothing to burn in.
 * The Talina demo font has no numerals. Lilita One read too rough at watch size,
   Poppins SemiBold still felt soft, and an early GDI+ Montserrat Bold raster was
   measurably narrower than the mockup. The shipped clock therefore uses Mockup
-  A's own CSS font: headless Chrome renders `system-ui` 800 at 55 px (scaled
-  292 → 390) into ten alpha PNG glyphs (`resources/drawables/digit0.png` …
-  `digit9.png`) with ordered-dithered alpha. Each sits in a 52 × 58 cell with a
-  54 px ink height and the real per-digit advances
-  `[40, 32, 40, 40, 42, 40, 40, 40, 40, 40]`; the SDK's bitmap-font
-  `antialias="true"` flag still compiles to a 1-bit mask here. The generator now
-  dithers every antialiased edge into a 4 × 4 transparent/opaque pattern, so the
-  panel renders intermediate coverage as a fine texture instead of jagged
-  staircase steps. Cell sizes and advances are unchanged.
+  A's own CSS font: headless Chrome renders `system-ui` 800 at 57 px (scaled
+  292 → 390) into 24 hour runs (`resources/drawables/H0.png` … `H23.png`) and
+  60 minute runs (`M00.png` … `M59.png`). Each whole run is centred in one
+  93 × 58 cell and diffused as a single image, so Chrome's letter spacing is
+  baked in and no pair of digits can collide. The SDK's bitmap-font
+  `antialias="true"` flag still compiles to a 1-bit mask here; Floyd–Steinberg
+  diffusion spreads the intermediate coverage instead of a visible 4 × 4 grid.
 * The date was moved out from between the clock and the middle card, where it
   crowded the face, to its own quiet row under the weekly bars. The header stays
   battery-only.
@@ -124,10 +122,9 @@ clears to black instead of drawing a dim clock, so AOD has nothing to burn in.
   bars, which give a useful at-a-glance sense of the week without adding type.
 * The centre steps dial is replaced by a footprint icon and a small step total,
   so the middle stays light while still showing today's steps.
-* The clock's colon is drawn as two dots in the theme's separator colour, the
-  hours and minutes are drawn as separate runs with their real Chrome advances,
-  and the hour is not zero padded (`9:42`, not `09:42`) with the whole clock kept
-  centred. AM/PM is not shown.
+* The clock's colon is drawn as two dots in the theme's separator colour between
+  two equally wide run cells, so it sits exactly on the centre line. The hour is
+  not zero padded (`9:42`, not `09:42`) and AM/PM is not shown.
 * Pace is not available to a watch face (there is no active activity), so the
   right card shows today's distance instead.
 * `ActivityMonitor.Info.distance` is documented in **centimetres**, not metres,
@@ -157,7 +154,7 @@ FR165ResourceWatch/
     ├── drawables/bg_radial.png      # Midnight 390 x 390 dithered background
     ├── drawables/bg_radial_sunset.png # Sunset 390 x 390 dithered background
     ├── drawables/bg_radial_aurora.png # Aurora 390 x 390 dithered background
-    ├── drawables/digit0.png … digit9.png
+    ├── drawables/H0.png … H23.png, M00.png … M59.png  # whole clock runs
     ├── drawables/Gl*.png, Lg*.png   # tiny and enlarged alpha glyph atlases
     ├── drawables/Pulse0..3.png      # cyan pixel-heart frames
     ├── drawables/PulseS0..3.png     # amber pixel-heart frames
@@ -216,10 +213,12 @@ The output is `bin/FR165ResourceWatch.prg`.
    **FR165 Resource Face**. Long-press again and choose **Settings** to change
    the theme, mini slots, cards and week bars.
 
-Status for `1.1.0`: **installed and hash-verified on the Forerunner 165**. The
-copy-back SHA-256 matched the local build exactly and the install script printed
-`VERIFIED: hashes match - install OK`. If it is not already active, select
-**FR165 Resource Face** on the watch.
+Status: this battery-percent revision of `1.1.0` is **installed and
+hash-verified** on the Forerunner 165. The `fr165` PRG is 684,572 bytes with
+SHA-256 `7F7E86C2D799B53E1AD5452D09A8B652154CA578EBB513196626D50F5D61F6A4`;
+copying it back off the watch through MTP produced the same hash
+(`VERIFIED: hashes match - install OK`). The previous installed build was
+`CA26595B250280C61E0F0566852F0E7A63F00D8BC406AEA251ACB34BCF9DEF3A`.
 
 The watch exposes MTP only (no drive letter), and Windows reports every file in
 `GARMIN\APPS` as **0 bytes** — that is an MTP metadata quirk, not a failed copy.
@@ -266,19 +265,25 @@ store's developer upload flow.
   verifies every 8 x 8 block mean against the ideal radial colour. Regenerate
   them with the generator if a palette or the centre ever changes;
   `tools/check-ui-refresh.ps1` checks the rest of the UI invariants.
-* **Type edges:** `Dc.setAntiAlias(true)` only affects primitives, and the font
-  converter emits a 1-bit glyph mask on this device even with `antialias="true"`.
-  The clock and tiny atlases therefore use PNG alpha bitmaps whose antialiased
-  edges are converted to a 4 × 4 Bayer dither of alpha 0/255 by
-  `tools/makeglyphs.ps1`. That preserves apparent coverage through the 1-bit
-  alpha path without enlarging any glyph cell.
+* **Type edges:** `Dc.setAntiAlias(true)` only affects primitives, and both the
+  font converter and PNG alpha collapse to a 1-bit mask on the FR165 (measured:
+  a 341-pixel grayscale-alpha digitis produced no extra on-screen grey levels).
+  The atlases therefore use binary alpha masks whose intermediate coverage is
+  spread with Floyd–Steinberg error diffusion by `tools/glyph-alpha.ps1`, called
+  from `tools/makeglyphs.ps1`, with a small `+0.06` coverage bias tuning which
+  binary edge pixels turn on. That avoids the visible 4 × 4 grid of the older
+  ordered dither without claiming true anti-aliasing. The clock now uses
+  whole-run PNGs in one 93 × 58 cell per run; the card, tiny and large atlases
+  keep their unchanged cells and advances, except the battery `%`, which uses
+  its own 18 px cell and advance (matching the wider `xadvance` in the reference
+  font atlases) so its ink is no longer clipped into a digit-width cell.
 * **Nullable members:** a typed member that can be null must be declared
   `as SomeType or Null`; `private var x as SomeType;` is rejected by the compiler
   even though it has no initialiser.
 * **Storage keys:** `dataCenter`, `dataLeft`, `dataRight`, `dataChart` and
   `showDateBottom` hold the wearer's choices. Version `1.1.0` adds `colorTheme`
   (0 Midnight, 1 Sunset, 2 Aurora), `miniLeft`, `miniRight` and `appCheck`
-  (0 Spotify, 1 Komoot, 2 YouTube Music, 3 Strava Relative Effort); missing or
+  (0 Spotify, 1 Readiness+, 2 YouTube Music, 3 Strava Relative Effort); missing or
   hand-edited values fall back to Midnight / Floors / Active minutes / Spotify.
   Weekly history uses
   `weekM2` / `weekKey2` for distance (kept for compatibility with earlier

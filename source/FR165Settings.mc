@@ -51,7 +51,7 @@ const METRIC_APP = 7;
 // App-check targets are fixed Connect IQ store IDs: SDK 9.3 can test one known
 // app with System.isAppInstalled() but cannot enumerate installed apps.
 const SET_APP_SPOTIFY = 0;
-const SET_APP_KOMOOT = 1;
+const SET_APP_READINESS = 1;
 const SET_APP_YOUTUBE = 2;
 const SET_APP_STRAVA = 3;
 
@@ -94,15 +94,15 @@ function fr165AppTarget() as Number {
 }
 
 function fr165AppName(target as Number) as String {
-    if (target == SET_APP_KOMOOT)   { return "Komoot"; }
-    if (target == SET_APP_YOUTUBE)  { return "YouTube"; }
-    if (target == SET_APP_STRAVA)   { return "Strava"; }
+    if (target == SET_APP_READINESS) { return "Readiness+"; }
+    if (target == SET_APP_YOUTUBE)   { return "YouTube"; }
+    if (target == SET_APP_STRAVA)    { return "Strava"; }
     return "Spotify";
 }
 
 function fr165AppUri(target as Number) as String {
-    if (target == SET_APP_KOMOOT) {
-        return "store-id://d918ae1e-9e7b-4fdf-b336-46141a0ccd6a";
+    if (target == SET_APP_READINESS) {
+        return "store-id://5a63426b-1c1e-4923-a287-97a02d7f1045";
     }
     if (target == SET_APP_YOUTUBE) {
         return "store-id://b841615b-6b4c-4425-a912-377827866362";
