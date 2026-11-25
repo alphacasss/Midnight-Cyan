@@ -11,6 +11,17 @@ Each background is stored near-raw in the PRG, so version `1.1.0` builds are
 larger per target — a size trade accepted with the "exact mockup" design
 choice; both targets still build and load in the simulator without a warning.
 
+## Preview
+
+Live 390 × 390 simulator captures of the default face:
+
+| Midnight Cyan | Sunset Amber |
+| --- | --- |
+| ![Midnight Cyan watch face](docs/preview.png) | ![Sunset Amber watch face](docs/preview-sunset.png) |
+
+The 1.1.0 release adds Aurora Green (`#123F35` → `#030B0B`, mint accents) and
+ordered-dithered glyph edges; the default layout, type sizes and data are unchanged.
+
 ---
 
 ## What it shows
