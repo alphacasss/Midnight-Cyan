@@ -109,7 +109,8 @@ GREEN:
 - [x] Watch install: current PRG copied to `GARMIN\Apps`; copy-back SHA-256
   `CA26595B250280C61E0F0566852F0E7A63F00D8BC406AEA251ACB34BCF9DEF3A` matched,
   `VERIFIED: hashes match - install OK`.
-- [ ] GitHub publish: skipped by user choice; needs a fresh PAT with `repo` scope.
+- [x] GitHub publish: initially skipped; completed later on explicit user request
+  (see "GitHub publish" below).
 
 ## Review focus
 
@@ -118,3 +119,19 @@ GREEN:
 - App check must fail closed when the ID is absent or the API throws.
 - Theme cycling and pulse indices must stay within 0..2 / 0..3.
 - Dithered alpha must not alter glyph placement or cell dimensions.
+
+## GitHub publish (explicit user request, 2026-11-25)
+
+- Pushed directly to `main` of private `alphacasss/Midnight-Cyan` through the
+  GitHub REST API (no local `git`/`gh`, no credential helper on this machine).
+- Base `25941a97ed05da0149011314863824ef7db22f51` → commit
+  `1124f90d90e52a9d6cb0337c200a96d5162d8c00`; 210 blobs uploaded, 10 stale
+  `digit0..9.png` blobs deleted. The stale debug artifact
+  `bin/FR165ResourceWatch_alphatest.prg.debug.xml` was intentionally excluded.
+- Post-push recursive tree check compared all 274 tracked paths with locally
+  computed Git blob SHAs: `mismatches=0`. The PAT lived only in the command
+  environment and was not written to any repository file; the user should
+  revoke it at `https://github.com/settings/tokens`.
+- Scope of the commit: clock-run `H0..H23` / `M00..M59` atlas replacing
+  `digit0..9`, card metric and theme work, per-glyph `%` advance with 18 px cell,
+  0.06 diffusion bias, refreshed PRGs, harness and verification docs.

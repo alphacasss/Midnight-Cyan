@@ -64,7 +64,7 @@
 - Task 2: complete
 - Task 3: complete
 - Task 4: complete
-- Overall: code, harness, both builds, simulator verification and MTP install with copy-back hash verification complete. Publish remains skipped (not explicitly requested).
+- Overall: code, harness, both builds, simulator verification and MTP install with copy-back hash verification complete. Publish was skipped until the user explicitly requested it; see "GitHub publish" below.
 
 ## Final review disposition
 
@@ -79,3 +79,10 @@
 - A fresh MTP check found `FR165ResourceWatch.prg` absent from `GARMIN\Apps`; the earlier `watch-install2.ps1` had invoked a delete verb before copying, which likely completed asynchronously after the successful read-back.
 - Reinstalled with `C:\Users\ASUS\AppData\Local\Temp\opencode\cap\install-now.ps1` — copy only, no delete. Watch item reappeared; read-back 684,572 bytes with hash `7F7E86C2D799B53E1AD5452D09A8B652154CA578EBB513196626D50F5D61F6A4`; `VERIFIED: hashes match - install OK`.
 - `README.md` and `docs/ui-refresh-verification.md` remain accurate; the verification doc records the re-copy and its likely cause.
+
+## GitHub publish (user requested "push ke github")
+
+- No local `git`/`gh` and no saved credentials; published through GitHub REST API with a user-supplied PAT held only in the command environment (never written to a repo file). User chose direct `main`, no PR.
+- Base `25941a97ed05da0149011314863824ef7db22f51`, commit `1124f90d90e52a9d6cb0337c200a96d5162d8c00`, new tree `3b9206c4d6f38d7b0906c5768e602ef4705e49d8`: 115 changed + 95 added blobs uploaded, 10 stale `digit0..9.png` blobs deleted, 64 unchanged. Stale `bin/FR165ResourceWatch_alphatest.prg.debug.xml` excluded; 1,024 SDK cache files under `bin/*/` also excluded.
+- Every uploaded blob's returned SHA was checked against the locally computed Git blob SHA. Recursive post-push tree comparison: 274 paths, `mismatches=0`.
+- A follow-up commit records the publish itself in the plan and this ledger, so the remote tree matches the final local state. The PAT should be revoked by the user at `https://github.com/settings/tokens`.
