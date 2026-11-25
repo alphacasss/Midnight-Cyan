@@ -216,10 +216,10 @@ The output is `bin/FR165ResourceWatch.prg`.
    **FR165 Resource Face**. Long-press again and choose **Settings** to change
    the theme, mini slots, cards and week bars.
 
-Status for `1.1.0`: **pending watch install**. The `fr165` PRG is built and
-hash-recorded in `docs/ui-refresh-verification.md`; the last hash-verified watch
-install was `1.0.4`. If the 1.1.0 build is not installed yet, copy it as above
-and select **FR165 Resource Face** on the watch.
+Status for `1.1.0`: **installed and hash-verified on the Forerunner 165**. The
+copy-back SHA-256 matched the local build exactly and the install script printed
+`VERIFIED: hashes match - install OK`. If it is not already active, select
+**FR165 Resource Face** on the watch.
 
 The watch exposes MTP only (no drive letter), and Windows reports every file in
 `GARMIN\APPS` as **0 bytes** — that is an MTP metadata quirk, not a failed copy.

@@ -91,9 +91,8 @@ GREEN:
 - [x] Task 3 — Ordered-dithered type edges (harness RED→GREEN; alpha 0/255 only,
   cell sizes and advances unchanged).
 - [x] Task 4 steps 1–3 — version `1.1.0`, docs, harness and both builds green.
-- [ ] Task 4 step 4 — watch install pending; the Forerunner 165 was not present
-  in MTP when the build finished. PRGs are hashed in
-  `docs/ui-refresh-verification.md`.
+- [x] Task 4 step 4 — `fr165` PRG installed on the Forerunner 165 via MTP and
+  verified by copy-back SHA-256; recorded in `docs/ui-refresh-verification.md`.
 - [x] Task 4 step 5 — published to private `alphacasss/Midnight-Cyan` via GitHub
   API in commit `2e772db294099f1e34c237c23ec55afbdabbfda3`; 131 changed/new
   files uploaded, 13 key files verified byte-identical remotely.

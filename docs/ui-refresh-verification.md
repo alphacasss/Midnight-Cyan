@@ -32,9 +32,14 @@ accepted for three switchable themes, Battery / App check data and dithered type
 - `tools/makeglyphs.ps1` applies a 4×4 Bayer dither to every antialiased edge so
   the panel's 1-bit alpha path renders intermediate coverage as a fine texture.
   Cell sizes and advances are unchanged; the harness checks alpha 0/255 only.
-- Install status: **pending** — the watch was not connected to MTP when the
-  1.1.0 build finished (`Forerunner 165 not found in MTP`). The last verified
-  watch install remains 1.0.4; see its record below for the copy-back method.
+- Install status: **installed and hash-verified on the Forerunner 165**. The
+  install script resolved `GARMIN\Apps`, copied `bin\FR165ResourceWatch.prg`,
+  read back 624,188 bytes with SHA-256
+  `E49C32461407D63939CE91C3C86366F94B72306920179B8FD1B9449034DE15B6`, and
+  printed `VERIFIED: hashes match - install OK`. The watch reported the remote
+  entry as 0 bytes, the known MTP metadata quirk; the copy-back hash is
+  authoritative. If it is not already active, select Settings → Watch Face →
+  **FR165 Resource Face** on the watch.
 
 ## 1.0.4 builds
 
