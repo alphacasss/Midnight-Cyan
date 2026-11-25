@@ -94,8 +94,9 @@ GREEN:
 - [ ] Task 4 step 4 — watch install pending; the Forerunner 165 was not present
   in MTP when the build finished. PRGs are hashed in
   `docs/ui-refresh-verification.md`.
-- [ ] Task 4 step 5 — GitHub publish pending a fresh PAT (no local git/gh binary
-  or credential remains in this session).
+- [x] Task 4 step 5 — published to private `alphacasss/Midnight-Cyan` via GitHub
+  API in commit `2e772db294099f1e34c237c23ec55afbdabbfda3`; 131 changed/new
+  files uploaded, 13 key files verified byte-identical remotely.
 
 ## Review focus
 
