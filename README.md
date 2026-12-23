@@ -256,13 +256,13 @@ The output is `bin/FR165ResourceWatch.prg`.
    **FR165 Resource Face**. Long-press again and choose **Settings** to change
    the theme, mini slots, cards and week bars.
 
-Status: the previous `1.1.0` battery-percent build (684,572 bytes, SHA-256
-`7F7E86C2D799B53E1AD5452D09A8B652154CA578EBB513196626D50F5D61F6A4`) is
-installed and hash-verified on the Forerunner 165. This `1.1.1` opaque-sprite
-build is 2,568,924 bytes with SHA-256
-`46CBC39CB5E3E611E38678F3F686783C96B2B48B4001F2874A55AA491765A87A`;
-it is built and simulator-checked locally and awaits USB install and copy-back
-verification.
+Status: this `1.1.1` opaque-sprite build (2,568,924 bytes, SHA-256
+`46CBC39CB5E3E611E38678F3F686783C96B2B48B4001F2874A55AA491765A87A`) is
+installed and hash-verified on the Forerunner 165. Copying it back off the
+watch through MTP produced the same hash (`VERIFIED: hashes match - install OK`).
+The previous `1.1.0` battery-percent build (684,572 bytes, SHA-256
+`7F7E86C2D799B53E1AD5452D09A8B652154CA578EBB513196626D50F5D61F6A4`) was
+previously installed and verified.
 
 The watch exposes MTP only (no drive letter), and Windows reports every file in
 `GARMIN\APPS` as **0 bytes** — that is an MTP metadata quirk, not a failed copy.
