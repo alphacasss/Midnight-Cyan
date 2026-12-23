@@ -532,7 +532,11 @@ class FR165WatchView extends WatchUi.WatchFace {
 
     //! Reload the baked background when the stored theme changes. The bitmap is
     //! cached so ordinary 300 ms animation redraws do not reload a resource.
+    //! Re-read Storage here, not just in loadSettings(): returning from the
+    //! on-device Customize menu can redraw the face without onShow or
+    //! onSettingsChanged firing, and a stale _theme kept the old palette pinned.
     private function syncTheme() as Void {
+        _theme = fr165Theme();
         var idx = themeIndex();
         if (_loadedTheme == idx && _bgTile != null) { return; }
         try {

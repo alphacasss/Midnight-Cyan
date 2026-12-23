@@ -56,7 +56,7 @@ makeglyphs = read("tools/makeglyphs.ps1")
 # ---------------------------------------------------------------------------
 # Build metadata and generator architecture
 # ---------------------------------------------------------------------------
-need('version="1.1.1"' in manifest, "manifest version is not 1.1.1")
+need('version="1.1.2"' in manifest, "manifest version is not 1.1.2")
 need("gen_aa_assets.py" in makeglyphs, "makeglyphs.ps1 no longer calls gen_aa_assets.py")
 need(not os.path.exists(os.path.join(ROOT, "tools", "glyph-alpha.ps1")),
      "obsolete glyph-alpha.ps1 still present")
@@ -283,6 +283,15 @@ need("_view != null" in app_settings and "reloadSettings();" in app_settings
      and "WatchUi.requestUpdate();" in app_settings,
      "AppBase.onSettingsChanged theme sync wiring missing")
 need("function reloadSettings() as Void" in src, "view reloadSettings missing")
+app_get_settings = get_body(app, "getSettingsView")
+need("new FR165DataMenu()" in app_get_settings
+     and "new FR165DataMenuDelegate(menu)" in app_get_settings,
+     "getSettingsView does not open the data menu directly")
+need("FR165SettingsView" not in settings and "FR165SettingsDelegate" not in settings,
+     "obsolete MENU landing screen still present")
+sync_theme = get_body(src, "syncTheme")
+need("_theme = fr165Theme();" in sync_theme,
+     "syncTheme does not re-read the stored theme on redraw")
 
 # Settings coverage for themes, mini slots, battery and app check.
 for pattern, msg in (
@@ -326,7 +335,8 @@ for needle, msg in (
     ("opaque RGB sprites", "README omits opaque RGB sprite architecture"),
     ("binary 0/255 alpha", "README omits binary alpha rule"),
     ("gen_aa_assets.py", "README omits asset generator"),
-    ("1.1.1", "README omits current version"),
+    ("1.1.2", "README omits current version"),
+    ("Customize", "README omits on-watch Customize flow"),
     ("KM", "README omits full-string unit sprite note"),
     ("CARD_BAT", "README omits card battery sprites"),
     ("BAT_ICON", "README omits header battery icon sprites"),

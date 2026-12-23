@@ -17,9 +17,13 @@ class FR165WatchApp extends Application.AppBase {
         return [view];
     }
 
-    //! Long-press settings, where the wearer chooses which data each card shows.
+    //! Customize flow, where the wearer chooses which data each card shows and
+    //! cycles the colour theme. Return the data menu directly: the FR165 has no
+    //! MENU-labelled button for an intermediate "press MENU" landing screen.
     function getSettingsView() as [WatchUi.Views] or [WatchUi.Views, WatchUi.InputDelegates] or Null {
-        return [new FR165SettingsView(), new FR165SettingsDelegate()];
+        var menu = new FR165DataMenu();
+        return [menu, new FR165DataMenuDelegate(menu)]
+               as [WatchUi.Views, WatchUi.InputDelegates];
     }
 
     //! SDK 9.3 calls AppBase (not WatchUi.View) when settings change while the

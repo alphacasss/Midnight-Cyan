@@ -431,3 +431,39 @@ again **without deleting** any existing item and read back once more:
 684,572 bytes, hash `7F7E86C2D799B53E1AD5452D09A8B652154CA578EBB513196626D50F5D61F6A4`,
 `VERIFIED: hashes match - install OK`.
 
+## 1.1.2 theme switching fix - 2026-12-23
+
+Issue: the wearer reported that the Midnight-Cyan theme could not be changed.
+Root cause was the Customize hand-off: `getSettingsView()` returned an
+intermediate `FR165SettingsView` that told the wearer to "Press MENU to choose",
+but the Forerunner 165 has no MENU-labelled button. In addition, `syncTheme()`
+used the cached `_theme` field, so a redraw after the settings view returned
+could keep the old palette until `onShow()` ran.
+
+Fix:
+- `FR165WatchApp.getSettingsView()` now returns `FR165DataMenu` and
+  `FR165DataMenuDelegate` directly, so Watch Face > Customize opens the data
+  menu with the Theme row immediately.
+- `FR165WatchView.syncTheme()` re-reads `fr165Theme()` from Storage before the
+  cache check on every redraw. Returning from Customize applies Midnight,
+  Sunset or Aurora even when the redraw does not pass through `onShow()` or
+  `onSettingsChanged()`.
+- Removed the obsolete `FR165SettingsView` / `FR165SettingsDelegate` landing
+  screen; README instructions now describe the FR165 hold-UP > Watch Face >
+  FR165 Resource Face > START > Customize path.
+- Version bumped to `1.1.2`; generated sprites, `MoAssets.mc`, backgrounds and
+  the opaque RGB binary-alpha architecture are unchanged.
+
+Verification:
+- `python tools/gen_aa_assets.py` was not rerun because no asset inputs changed.
+- `monkeyc.bat -f monkey.jungle -o bin\FR165ResourceWatch.prg -d fr165 ...`:
+  `BUILD SUCCESSFUL`, no warnings. PRG size 2,568,108 bytes, SHA-256
+  `F2D2F339681405A754D405640B42120792203235AFF6E70E822AF52A3E7F5C2F`.
+- `python tools/check_ui_refresh.py`: `UI refresh checks PASS` with new
+  assertions for the direct menu hand-off, removal of the landing screen and
+  the Storage re-read in `syncTheme()`.
+- Simulator loaded the rebuilt PRG with `monkeydo.bat` on `fr165` and rendered
+  the face without a runtime error.
+- Watch install: **not installed at commit time** - no Forerunner 165 was
+  present over MTP (`NO WATCH CONNECTED`). Copy `bin\FR165ResourceWatch.prg`
+  to `GARMIN\Apps` and verify the read-back SHA-256 when the watch is connected.

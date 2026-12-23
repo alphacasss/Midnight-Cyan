@@ -1,5 +1,4 @@
 import Toybox.Application.Storage;
-import Toybox.Graphics;
 import Toybox.Lang;
 import Toybox.WatchUi;
 
@@ -176,49 +175,9 @@ function fr165MenuEntry(label as String, metric as Number, id as Number) as Watc
     return new WatchUi.MenuItem(label, fr165MetricName(metric), id, null);
 }
 
-//! Simple landing view. On the watch this is reached from the long-press menu.
-class FR165SettingsView extends WatchUi.View {
-
-    function initialize() {
-        View.initialize();
-    }
-
-    function onUpdate(dc as Graphics.Dc) as Void {
-        dc.setColor(Graphics.COLOR_BLACK, Graphics.COLOR_BLACK);
-        dc.clear();
-        dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(dc.getWidth() / 2, (dc.getHeight() / 2) - 16,
-                    Graphics.FONT_SMALL, "Face data",
-                    Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
-        dc.drawText(dc.getWidth() / 2, (dc.getHeight() / 2) + 20,
-                    Graphics.FONT_XTINY, "Press MENU to choose",
-                    Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
-    }
-}
-
-class FR165SettingsDelegate extends WatchUi.BehaviorDelegate {
-
-    function initialize() {
-        BehaviorDelegate.initialize();
-    }
-
-    function openMenu() as Boolean {
-        var menu = new FR165DataMenu();
-        WatchUi.pushView(menu, new FR165DataMenuDelegate(menu), WatchUi.SLIDE_IMMEDIATE);
-        return true;
-    }
-
-    function onMenu() as Boolean {
-        return openMenu();
-    }
-
-    function onSelect() as Boolean {
-        return openMenu();
-    }
-}
-
-//! Selecting an item advances that field to its next option and updates the
-//! sub-label in place, so the whole configuration stays on one short screen.
+//! The customize screen. The Forerunner 165 opens this menu directly from the
+//! Watch Face > Customize flow, so there is no extra "press MENU" landing
+//! screen between the user and the Theme row.
 class FR165DataMenu extends WatchUi.Menu2 {
 
     function initialize() {
