@@ -265,13 +265,12 @@ The output is `bin/FR165ResourceWatch.prg`.
    directly; open **Theme** to switch between Midnight, Sunset and Aurora.
 
 Status: this `1.1.2` build (2,568,108 bytes, SHA-256
-`F2D2F339681405A754D405640B42120792203235AFF6E70E822AF52A3E7F5C2F`) is built
-and hash-checked locally. The watch was not connected over MTP when this
-release was prepared, so `1.1.2` was not installed yet; copy
-`bin\FR165ResourceWatch.prg` to `GARMIN\Apps` and verify the read-back hash.
+`F2D2F339681405A754D405640B42120792203235AFF6E70E822AF52A3E7F5C2F`) is
+installed and hash-verified on the Forerunner 165. Copying it back off the
+watch through MTP produced the same hash (`VERIFIED: hashes match - install OK`).
 The previous `1.1.1` opaque-sprite build (2,568,924 bytes, SHA-256
 `46CBC39CB5E3E611E38678F3F686783C96B2B48B4001F2874A55AA491765A87A`) was
-installed and verified. The older `1.1.0` battery-percent build
+installed and verified before it. The older `1.1.0` battery-percent build
 (684,572 bytes, SHA-256
 `7F7E86C2D799B53E1AD5452D09A8B652154CA578EBB513196626D50F5D61F6A4`) was
 installed before that.

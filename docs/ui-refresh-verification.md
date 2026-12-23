@@ -464,6 +464,9 @@ Verification:
   the Storage re-read in `syncTheme()`.
 - Simulator loaded the rebuilt PRG with `monkeydo.bat` on `fr165` and rendered
   the face without a runtime error.
-- Watch install: **not installed at commit time** - no Forerunner 165 was
-  present over MTP (`NO WATCH CONNECTED`). Copy `bin\FR165ResourceWatch.prg`
-  to `GARMIN\Apps` and verify the read-back SHA-256 when the watch is connected.
+- Watch install: **VERIFIED - installed on the Forerunner 165**. The watch
+  appeared over MTP as `Forerunner 165`; `bin\FR165ResourceWatch.prg` was copied
+  to `Internal Storage\GARMIN\Apps` and copied back to the PC. Both the local
+  PRG and read-back were 2,568,108 bytes with SHA-256
+  `F2D2F339681405A754D405640B42120792203235AFF6E70E822AF52A3E7F5C2F`;
+  the install script printed `VERIFIED: hashes match - install OK`.
