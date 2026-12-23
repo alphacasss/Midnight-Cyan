@@ -6,7 +6,7 @@
                     minApiLevel="5.0.0"
                     name="@Strings.AppName"
                     type="watchface"
-                    version="1.1.0">
+                    version="1.1.1">
         <iq:products>
             <iq:product id="fr165"/>
             <iq:product id="fr165m"/>

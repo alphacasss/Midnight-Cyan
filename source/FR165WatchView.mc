@@ -28,7 +28,7 @@ const RING_B1 = 381;            // battery lane end, wraps to 21
 
 // Type sizes matter as much as positions: Mockup A's clock ink is 171x54 px and
 // its date ink 54x9 px at 390. The old full-size clock/date overran the ring and
-// each other even after the positions were remapped. See tools/makeglyphs.ps1.
+// each other even after the positions were remapped. See tools/gen_aa_assets.py.
 const TIME_CY = 146;            // clock ink centre, Mockup A y119..172
 const BATTERY_Y = 68;           // battery ink centre, Mockup A y63..73
 const BAR_BASE_Y = 339;         // bars baseline, Mockup A 254/292 scaled to 390
@@ -53,56 +53,18 @@ const MINI_LEFT_X = 132;
 const MINI_RIGHT_X = 258;
 const MINI_CHIP_W = 74;
 
-// Tiny alpha glyphs for the date, battery label and units. Mockup A's date is
-// 54x9 px at 390; FONT_XTINY renders ~19 px here, so the built-in font cannot
-// match. Regenerate the PNGs with tools/makeglyphs.ps1.
+// Tiny opaque RGB glyphs for the date, battery label and units. Mockup A's
+// date is 54x9 px at 390; FONT_XTINY renders ~19 px here, so the built-in font
+// cannot match. Every sprite bakes the radial background under it into RGB
+// (binary alpha only) and is regenerated with tools/gen_aa_assets.py.
 const TINY_ADVANCE = 9;
+const LARGE_ADVANCE = 12;
+const LARGE_PCT_ADV = 18;
 const GLYPH_CHARS = ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J",
                      "K", "L", "M", "N", "O", "P", "Q", "R", "S", "T",
                      "U", "V", "W", "X", "Y", "Z",
                      "0", "1", "2", "3", "4", "5", "6", "7", "8", "9",
                      "%", " ", ".", ",", "-", ":"];
-const GLYPH_IDS = [Rez.Drawables.GlA, Rez.Drawables.GlB, Rez.Drawables.GlC,
-                   Rez.Drawables.GlD, Rez.Drawables.GlE, Rez.Drawables.GlF,
-                   Rez.Drawables.GlG, Rez.Drawables.GlH, Rez.Drawables.GlI,
-                   Rez.Drawables.GlJ, Rez.Drawables.GlK, Rez.Drawables.GlL,
-                   Rez.Drawables.GlM, Rez.Drawables.GlN, Rez.Drawables.GlO,
-                   Rez.Drawables.GlP, Rez.Drawables.GlQ, Rez.Drawables.GlR,
-                   Rez.Drawables.GlS, Rez.Drawables.GlT, Rez.Drawables.GlU,
-                   Rez.Drawables.GlV, Rez.Drawables.GlW, Rez.Drawables.GlX,
-                   Rez.Drawables.GlY, Rez.Drawables.GlZ,
-                   Rez.Drawables.Gl0, Rez.Drawables.Gl1, Rez.Drawables.Gl2,
-                   Rez.Drawables.Gl3, Rez.Drawables.Gl4, Rez.Drawables.Gl5,
-                   Rez.Drawables.Gl6, Rez.Drawables.Gl7, Rez.Drawables.Gl8,
-                   Rez.Drawables.Gl9, Rez.Drawables.GlPct,
-                   Rez.Drawables.GlSpace, Rez.Drawables.GlDot,
-                   Rez.Drawables.GlComma, Rez.Drawables.GlDash,
-                   Rez.Drawables.GlColon];
-
-// A second, larger atlas for the two pieces of type the wearer asked to make
-// easier to read: the battery percentage and the bottom date. Same characters
-// and Chrome raster as GLYPH_IDS, but 12x14 cells on a 12 px advance. '%' is
-// the one exception: both reference atlases give it a wider xadvance, so it
-// uses an 18x14 cell on LARGE_PCT_ADV to avoid clipping its 15 px source ink.
-const LARGE_ADVANCE = 12;
-const LARGE_PCT_ADV = 18;
-const LARGE_GLYPH_IDS = [
-    Rez.Drawables.LgA, Rez.Drawables.LgB, Rez.Drawables.LgC,
-    Rez.Drawables.LgD, Rez.Drawables.LgE, Rez.Drawables.LgF,
-    Rez.Drawables.LgG, Rez.Drawables.LgH, Rez.Drawables.LgI,
-    Rez.Drawables.LgJ, Rez.Drawables.LgK, Rez.Drawables.LgL,
-    Rez.Drawables.LgM, Rez.Drawables.LgN, Rez.Drawables.LgO,
-    Rez.Drawables.LgP, Rez.Drawables.LgQ, Rez.Drawables.LgR,
-    Rez.Drawables.LgS, Rez.Drawables.LgT, Rez.Drawables.LgU,
-    Rez.Drawables.LgV, Rez.Drawables.LgW, Rez.Drawables.LgX,
-    Rez.Drawables.LgY, Rez.Drawables.LgZ,
-    Rez.Drawables.Lg0, Rez.Drawables.Lg1, Rez.Drawables.Lg2,
-    Rez.Drawables.Lg3, Rez.Drawables.Lg4, Rez.Drawables.Lg5,
-    Rez.Drawables.Lg6, Rez.Drawables.Lg7, Rez.Drawables.Lg8,
-    Rez.Drawables.Lg9, Rez.Drawables.LgPct,
-    Rez.Drawables.LgSpace, Rez.Drawables.LgDot,
-    Rez.Drawables.LgComma, Rez.Drawables.LgDash,
-    Rez.Drawables.LgColon];
 
 // ---------------------------------------------------------------------------
 //  Palette - three baked backgrounds share one ink colour and one vignette.
@@ -139,7 +101,10 @@ const C_INK = 0xF2FAFC;         // near-white, cool: reads on every stop
 
 //! Full-screen watch face for the Forerunner 165.
 //!
-//! Marks are drawn procedurally in onUpdate() over one of three full-screen
+//! Type, icons, chips and the colon are opaque RGB sprites rendered at 8x and
+//! reduced with Lanczos, with the current theme's radial background baked into
+//! each sprite (binary alpha only). Rings, ticks, bars and the sparkline are
+//! drawn natively with setAntiAlias(true) over one of three full-screen
 //! pre-dithered radial bitmaps on the 390x390 round AMOLED panel. The PRG size
 //! is the accepted trade for matching Mockup A exactly in three switchable
 //! themes; both targets build and load without a warning.
@@ -269,9 +234,9 @@ class FR165WatchView extends WatchUi.WatchFace {
         // card foot band, so drawing it last would cover a unit assigned to the
         // left or centre card (and the HR sparkline) in non-default layouts.
         drawWeekChart(dc);
-        drawDataCard(dc, CARD_LEFT_X, _leftMetric, true, true);
-        drawDataCard(dc, CX, _centerMetric, false, false);
-        drawDataCard(dc, CARD_RIGHT_X, _rightMetric, true, true);
+        drawDataCard(dc, 0, CARD_LEFT_X, _leftMetric, true);
+        drawDataCard(dc, 1, CX, _centerMetric, false);
+        drawDataCard(dc, 2, CARD_RIGHT_X, _rightMetric, true);
         if (_showDate) { drawDate(dc); }
     }
 
@@ -422,15 +387,9 @@ class FR165WatchView extends WatchUi.WatchFace {
     // -----------------------------------------------------------------------
     //  Small monochrome icons
     // -----------------------------------------------------------------------
-    // Four 24x24 pixel frames for the awake-only HR pulse. Frame 0 is the
+    // Four 24x24 opaque frames for the awake-only HR pulse. Frame 0 is the
     // resting heart, so the static face still reads as Mockup A.
     const PULSE_FRAME_COUNT = 4;
-    const PULSE_IDS = [[Rez.Drawables.Pulse0, Rez.Drawables.Pulse1,
-                        Rez.Drawables.Pulse2, Rez.Drawables.Pulse3],
-                       [Rez.Drawables.PulseS0, Rez.Drawables.PulseS1,
-                        Rez.Drawables.PulseS2, Rez.Drawables.PulseS3],
-                       [Rez.Drawables.PulseG0, Rez.Drawables.PulseG1,
-                        Rez.Drawables.PulseG2, Rez.Drawables.PulseG3]];
 
     //! Static heart for the HR card. Two lobes plus a point, in the theme accent.
     //! Only the mini lane pulses; the card keeps Mockup A's resting silhouette.
@@ -454,7 +413,7 @@ class FR165WatchView extends WatchUi.WatchFace {
             _animFrame = 0;
         }
         try {
-            var bmp = WatchUi.loadResource(PULSE_IDS[_theme][_animFrame])
+            var bmp = WatchUi.loadResource(MoAssets.PULSE[themeIndex()][_animFrame])
                       as WatchUi.BitmapResource;
             dc.drawBitmap(cx - 12, cy - 12, bmp);
         } catch (e) {
@@ -703,7 +662,7 @@ class FR165WatchView extends WatchUi.WatchFace {
     }
 
     // -----------------------------------------------------------------------
-    //  Tiny alpha glyph text (date, battery label, units)
+    //  Tiny opaque glyph text (date, battery label, units)
     // -----------------------------------------------------------------------
     private function glyphIndex(ch as String) as Number {
         for (var i = 0; i < GLYPH_CHARS.size(); i++) {
@@ -713,7 +672,8 @@ class FR165WatchView extends WatchUi.WatchFace {
     }
 
     private function drawTinyText(dc as Graphics.Dc, x as Number, cy as Number,
-                                  text as String, centered as Boolean) as Void {
+                                  text as String, centered as Boolean,
+                                  glyphs as Array) as Void {
         var n = text.length();
         var totalW = n * TINY_ADVANCE - 1;
         var start = centered ? (x - (totalW / 2)) : x;
@@ -721,7 +681,7 @@ class FR165WatchView extends WatchUi.WatchFace {
             var idx = glyphIndex(text.substring(i, i + 1));
             try {
                 dc.drawBitmap(start + i * TINY_ADVANCE, cy - 6,
-                              WatchUi.loadResource(GLYPH_IDS[idx]) as WatchUi.BitmapResource);
+                              WatchUi.loadResource(glyphs[idx]) as WatchUi.BitmapResource);
             } catch (e) {
                 // A missing glyph must never blank the whole face.
             }
@@ -749,7 +709,8 @@ class FR165WatchView extends WatchUi.WatchFace {
     //! The enlarged battery/date atlas uses the same glyph order, with a 14 px
     //! cell whose ink top sits two rows down. Cell widths come from largeAdv().
     private function drawLargeTinyText(dc as Graphics.Dc, x as Number, cy as Number,
-                                        text as String, centered as Boolean) as Void {
+                                        text as String, centered as Boolean,
+                                        glyphs as Array) as Void {
         var totalW = measureLargeText(text);
         var start = centered ? (x - (totalW / 2)) : x;
         var pen = start;
@@ -758,7 +719,7 @@ class FR165WatchView extends WatchUi.WatchFace {
             var idx = glyphIndex(ch);
             try {
                 dc.drawBitmap(pen, cy - 7,
-                              WatchUi.loadResource(LARGE_GLYPH_IDS[idx]) as WatchUi.BitmapResource);
+                              WatchUi.loadResource(glyphs[idx]) as WatchUi.BitmapResource);
             } catch (e) {
                 // A missing glyph must never blank the whole face.
             }
@@ -770,6 +731,8 @@ class FR165WatchView extends WatchUi.WatchFace {
     // -----------------------------------------------------------------------
     private function drawHeader(dc as Graphics.Dc) as Void {
         var batteryPct = _battery.toNumber();
+        if (batteryPct < 0) { batteryPct = 0; }
+        if (batteryPct > 100) { batteryPct = 100; }
         var label = batteryPct.toString() + "%";
         var iconW = 19;
         var gap = 4;
@@ -777,8 +740,31 @@ class FR165WatchView extends WatchUi.WatchFace {
         var totalW = iconW + gap + textW;
         var x = CX - (totalW / 2);
 
-        drawBatteryIcon(dc, x, BATTERY_Y, iconW, 11);
-        drawLargeTinyText(dc, x + iconW + gap, BATTERY_Y, label, false);
+        var digits = label.length() - 1;
+        var pos = digits - 1;
+        if (pos < 0) { pos = 0; }
+        if (pos > 2) { pos = 2; }
+        var fill = (12 * batteryPct) / 100;
+        if (fill < 0) { fill = 0; }
+        if (fill > 12) { fill = 12; }
+
+        var drawn = false;
+        try {
+            var iconBmp = WatchUi.loadResource(MoAssets.BAT_ICON[themeIndex()][pos][fill])
+                          as WatchUi.BitmapResource;
+            dc.drawBitmap(x, BATTERY_Y - 6, iconBmp);
+            drawLargeTinyText(dc, x + iconW + gap, BATTERY_Y, label, false,
+                              MoAssets.LG_BAT[themeIndex()]);
+            drawn = true;
+        } catch (e) {
+            drawn = false;
+        }
+        if (!drawn) {
+            drawBatteryIcon(dc, x, BATTERY_Y, iconW, 11);
+            dc.setColor(C_INK, Graphics.COLOR_TRANSPARENT);
+            dc.drawText(x + iconW + gap, BATTERY_Y, Graphics.FONT_XTINY, label,
+                        Graphics.TEXT_JUSTIFY_LEFT | Graphics.TEXT_JUSTIFY_VCENTER);
+        }
 
         // Low battery gets a rule under the percentage: with a monochrome ink
         // there is no red to fall back on, so the warning is a mark not a hue.
@@ -810,46 +796,21 @@ class FR165WatchView extends WatchUi.WatchFace {
     // -----------------------------------------------------------------------
     //  Clock
     // -----------------------------------------------------------------------
-    //! The clock runs are whole-hour / whole-minute alpha bitmaps rather than
-    //! a bitmap font: both the SDK font converter and PNG alpha collapse to a
-    //! 1-bit mask on this panel (a 341-pixel grayscale-alpha probe produced no
-    //! extra on-screen greys). Coverage is spread with Floyd-Steinberg diffusion
-    //! across the whole run before the PNG is saved, and Chrome's own letter
-    //! spacing is baked into the sprite, so no pair of digits can collide.
-    //! The runs are rendered by headless Chrome with Mockup A's own font family
-    //! (system-ui 800 at 57px, scaled 292 -> 390). Regenerate with
-    //! tools/makeglyphs.ps1.
+    //! The clock runs are whole-hour / whole-minute opaque RGB bitmaps, one
+    //! per theme: the panel turns PNG alpha into a 1-bit mask and a 341-pixel
+    //! grayscale-alpha probe produced no extra on-screen greys. Each run is
+    //! rendered at 8x from headless Chrome with Mockup A's own font family
+    //! (system-ui 800 at 57px, scaled 292 -> 390), reduced with Lanczos, and
+    //! its edge coverage is baked into RGB over the matching radial background.
+    //! Chrome's letter-spacing is baked into the run, so digits cannot collide.
+    //! Regenerate with tools/gen_aa_assets.py.
     const RUN_CELL_W = 93;
     const RUN_CELL_H = 58;
     const COLON_SLOT = 20;
 
-    //! H0..H23 cover 24-hour mode; 12-hour mode reuses H1..H12.
-    const HOUR_IDS = [
-        Rez.Drawables.H0,  Rez.Drawables.H1,  Rez.Drawables.H2,  Rez.Drawables.H3,
-        Rez.Drawables.H4,  Rez.Drawables.H5,  Rez.Drawables.H6,  Rez.Drawables.H7,
-        Rez.Drawables.H8,  Rez.Drawables.H9,  Rez.Drawables.H10, Rez.Drawables.H11,
-        Rez.Drawables.H12, Rez.Drawables.H13, Rez.Drawables.H14, Rez.Drawables.H15,
-        Rez.Drawables.H16, Rez.Drawables.H17, Rez.Drawables.H18, Rez.Drawables.H19,
-        Rez.Drawables.H20, Rez.Drawables.H21, Rez.Drawables.H22, Rez.Drawables.H23
-    ];
-    //! M00..M59 cover every valid minute in both modes.
-    const MIN_IDS = [
-        Rez.Drawables.M00, Rez.Drawables.M01, Rez.Drawables.M02, Rez.Drawables.M03,
-        Rez.Drawables.M04, Rez.Drawables.M05, Rez.Drawables.M06, Rez.Drawables.M07,
-        Rez.Drawables.M08, Rez.Drawables.M09, Rez.Drawables.M10, Rez.Drawables.M11,
-        Rez.Drawables.M12, Rez.Drawables.M13, Rez.Drawables.M14, Rez.Drawables.M15,
-        Rez.Drawables.M16, Rez.Drawables.M17, Rez.Drawables.M18, Rez.Drawables.M19,
-        Rez.Drawables.M20, Rez.Drawables.M21, Rez.Drawables.M22, Rez.Drawables.M23,
-        Rez.Drawables.M24, Rez.Drawables.M25, Rez.Drawables.M26, Rez.Drawables.M27,
-        Rez.Drawables.M28, Rez.Drawables.M29, Rez.Drawables.M30, Rez.Drawables.M31,
-        Rez.Drawables.M32, Rez.Drawables.M33, Rez.Drawables.M34, Rez.Drawables.M35,
-        Rez.Drawables.M36, Rez.Drawables.M37, Rez.Drawables.M38, Rez.Drawables.M39,
-        Rez.Drawables.M40, Rez.Drawables.M41, Rez.Drawables.M42, Rez.Drawables.M43,
-        Rez.Drawables.M44, Rez.Drawables.M45, Rez.Drawables.M46, Rez.Drawables.M47,
-        Rez.Drawables.M48, Rez.Drawables.M49, Rez.Drawables.M50, Rez.Drawables.M51,
-        Rez.Drawables.M52, Rez.Drawables.M53, Rez.Drawables.M54, Rez.Drawables.M55,
-        Rez.Drawables.M56, Rez.Drawables.M57, Rez.Drawables.M58, Rez.Drawables.M59
-    ];
+    // H0..H23 cover 24-hour mode; 12-hour mode reuses H1..H12.
+
+    // M00..M59 cover every valid minute in both modes.
 
     //! Draw one pre-rasterised run at x, vertically centred on cy. If the
     //! sprite cannot be loaded, fall back to the SDK's medium number font.
@@ -887,19 +848,25 @@ class FR165WatchView extends WatchUi.WatchFace {
         var totalW = 2 * RUN_CELL_W + COLON_SLOT;
         var x0 = CX - (totalW / 2);
 
-        drawClockRun(dc, x0, TIME_CY, HOUR_IDS, hi, hourText);
+        drawClockRun(dc, x0, TIME_CY, MoAssets.HOUR[themeIndex()], hi, hourText);
 
-        // colon: a soft shadow with a solid core, so it reads as an accent
-        // rather than a piece of type
-        var dotX = x0 + RUN_CELL_W + (COLON_SLOT / 2);
-        dc.setColor(accentOver(bgAt(dotX, TIME_CY), 0.24), Graphics.COLOR_TRANSPARENT);
-        dc.fillCircle(dotX, TIME_CY - 11, 3);
-        dc.fillCircle(dotX, TIME_CY + 11, 3);
-        dc.setColor(colonColor(), Graphics.COLOR_TRANSPARENT);
-        dc.fillCircle(dotX, TIME_CY - 11, 2);
-        dc.fillCircle(dotX, TIME_CY + 11, 2);
+        // colon sprite: accent core + soft glow, already blended over the
+        // radial background at its fixed slot.
+        try {
+            dc.drawBitmap(187, 128,
+                          WatchUi.loadResource(MoAssets.COLON[themeIndex()][0]) as WatchUi.BitmapResource);
+        } catch (e) {
+            var dotX = x0 + RUN_CELL_W + (COLON_SLOT / 2);
+            dc.setColor(accentOver(bgAt(dotX, TIME_CY), 0.24), Graphics.COLOR_TRANSPARENT);
+            dc.fillCircle(dotX, TIME_CY - 11, 3);
+            dc.fillCircle(dotX, TIME_CY + 11, 3);
+            dc.setColor(colonColor(), Graphics.COLOR_TRANSPARENT);
+            dc.fillCircle(dotX, TIME_CY - 11, 2);
+            dc.fillCircle(dotX, TIME_CY + 11, 2);
+        }
 
-        drawClockRun(dc, x0 + RUN_CELL_W + COLON_SLOT, TIME_CY, MIN_IDS, mi, minText);
+        drawClockRun(dc, x0 + RUN_CELL_W + COLON_SLOT, TIME_CY,
+                     MoAssets.MIN[themeIndex()], mi, minText);
     }
 
     // -----------------------------------------------------------------------
@@ -912,24 +879,11 @@ class FR165WatchView extends WatchUi.WatchFace {
     //! gap and keeps the value inside its card.
     const VALUE_CELL_H = 24;
     const VALUE_INK_OFFSET = 2;          // cell rows above the glyph ink
-    const VALUE_IDS = [
-        Rez.Drawables.Val0, Rez.Drawables.Val1, Rez.Drawables.Val2,
-        Rez.Drawables.Val3, Rez.Drawables.Val4, Rez.Drawables.Val5,
-        Rez.Drawables.Val6, Rez.Drawables.Val7, Rez.Drawables.Val8,
-        Rez.Drawables.Val9
-    ];
-    const VALUE_COMMA_ID = Rez.Drawables.ValComma;
-    const VALUE_DOT_ID = Rez.Drawables.ValDot;
-    const VALUE_K_ID = Rez.Drawables.ValK;
-    const VALUE_DASH_ID = Rez.Drawables.ValDash;
-    const VALUE_EXTRA_CHARS = ["Y", "E", "S", "N", "O", "%"];
-    const VALUE_EXTRA_IDS = [
-        Rez.Drawables.ValY, Rez.Drawables.ValE, Rez.Drawables.ValS,
-        Rez.Drawables.ValN, Rez.Drawables.ValO, Rez.Drawables.ValPct
-    ];
-    // Measured from each Val* PNG's rightmost ink pixel, plus at least 2 px
+    // MoAssets.VAL[theme][cardSlot][glyph] matches VALUE_CHARS below.
+    const VALUE_CHARS = "0123456789,.K-YESNO%";
+    // Measured from each glyph's rightmost ink pixel, plus at least 2 px
     // before the next cell starts. The old uniform 12 px advance let wide
-    // glyphs such as Val0 (ink to x13) touch the following glyph.
+    // glyphs such as 0 touch the following glyph.
     const VALUE_ADV_DIGITS = [15, 12, 14, 14, 16, 14, 16, 15, 15, 15];
 
     //! Advances measured from the Chrome raster's ink boxes, not guesses.
@@ -949,23 +903,14 @@ class FR165WatchView extends WatchUi.WatchFace {
         return 14;
     }
 
-    private function valueId(ch as String) as Lang.ResourceId or Null {
-        if (ch.equals(",")) { return VALUE_COMMA_ID; }
-        if (ch.equals(".")) { return VALUE_DOT_ID; }
-        if (ch.equals("K")) { return VALUE_K_ID; }
-        if (ch.equals("-")) { return VALUE_DASH_ID; }
-        for (var i = 0; i < VALUE_EXTRA_CHARS.size(); i++) {
-            if (ch.equals(VALUE_EXTRA_CHARS[i])) { return VALUE_EXTRA_IDS[i]; }
-        }
-        var d = ch.toNumber();
-        if (d >= 0 && d < 10) { return VALUE_IDS[d]; }
-        return null;
+    private function valueIndex(ch as String) as Number or Null {
+        return VALUE_CHARS.find(ch);
     }
 
     //! Draw a centred metric value with its ink top at inkTop. The comma, dot
     //! and dash sprites keep their natural baseline offset inside the cell.
-    private function drawValueText(dc as Graphics.Dc, cx as Number, inkTop as Number,
-                                   s as String) as Void {
+    private function drawValueText(dc as Graphics.Dc, slot as Number, cx as Number,
+                                   inkTop as Number, s as String) as Void {
         var total = 0;
         var n = s.length();
         for (var i = 0; i < n; i++) {
@@ -973,12 +918,14 @@ class FR165WatchView extends WatchUi.WatchFace {
         }
         var x = cx - (total / 2);
         var y = inkTop - VALUE_INK_OFFSET;
+        var glyphs = MoAssets.VAL[themeIndex()][slot];
         for (var i = 0; i < n; i++) {
             var ch = s.substring(i, i + 1);
-            var id = valueId(ch);
-            if (id != null) {
+            var idx = valueIndex(ch);
+            if (idx != null) {
                 try {
-                    dc.drawBitmap(x, y, WatchUi.loadResource(id) as WatchUi.BitmapResource);
+                    dc.drawBitmap(x, y, WatchUi.loadResource(glyphs[idx])
+                                  as WatchUi.BitmapResource);
                 } catch (e) {
                     dc.setColor(C_INK, Graphics.COLOR_TRANSPARENT);
                     dc.drawText(x, inkTop + 5, Graphics.FONT_TINY, ch,
@@ -991,15 +938,35 @@ class FR165WatchView extends WatchUi.WatchFace {
 
     //! One card: an icon that names the metric, the value, and a quiet foot row.
     //! The foot is a heart-rate sparkline for HR, a short unit for the others.
-    private function drawDataCard(dc as Graphics.Dc, x as Number, metric as Number,
-                                  large as Boolean, showFoot as Boolean) as Void {
+    private function drawDataCard(dc as Graphics.Dc, slot as Number, x as Number,
+                                  metric as Number, showFoot as Boolean) as Void {
         if (metric == METRIC_NONE) {
             return;
         }
 
-        drawMetricIcon(dc, x, CARD_ICON_Y, metric);
+        if (metric == METRIC_BATTERY) {
+            // Live card battery: one opaque sprite per integer fill level.
+            var fill = (_battery.toNumber() * 11) / 100;
+            if (fill < 1) { fill = 1; }
+            if (fill > 11) { fill = 11; }
+            try {
+                dc.drawBitmap(x - 12, CARD_ICON_Y - 12,
+                              WatchUi.loadResource(MoAssets.CARD_BAT[themeIndex()][slot][fill - 1])
+                              as WatchUi.BitmapResource);
+            } catch (e) {
+                drawCardBatteryIcon(dc, x, CARD_ICON_Y);
+            }
+        } else {
+            try {
+                dc.drawBitmap(x - 12, CARD_ICON_Y - 12,
+                              WatchUi.loadResource(MoAssets.CARD_ICON[themeIndex()][slot][metric])
+                              as WatchUi.BitmapResource);
+            } catch (e) {
+                drawMetricIcon(dc, x, CARD_ICON_Y, metric);
+            }
+        }
 
-        drawValueText(dc, x, CARD_VALUE_Y, metricText(metric));
+        drawValueText(dc, slot, x, CARD_VALUE_Y, metricText(metric));
 
         if (!showFoot) {
             return;
@@ -1017,8 +984,34 @@ class FR165WatchView extends WatchUi.WatchFace {
 
         var unit = metricUnit(metric);
         if (unit != null) {
-            drawTinyText(dc, x, CARD_FOOT_Y, unit, true);
+            drawUnitText(dc, slot, x, CARD_FOOT_Y, unit);
         }
+    }
+
+    //! Unit strips in MoAssets.UNIT order; each strip is pre-rendered at its
+    //! card slot's exact x so the background baked into its RGB matches.
+    const UNIT_TEXTS = ["KM", "KCAL", "FLOORS", "MIN", "%"];
+
+    private function drawUnitText(dc as Graphics.Dc, slot as Number, cx as Number,
+                                  cy as Number, text as String) as Void {
+        var idx = -1;
+        for (var i = 0; i < UNIT_TEXTS.size(); i++) {
+            if (UNIT_TEXTS[i].equals(text)) { idx = i; break; }
+        }
+        if (idx >= 0) {
+            try {
+                var bmp = WatchUi.loadResource(MoAssets.UNIT[themeIndex()][slot][idx])
+                          as WatchUi.BitmapResource;
+                var totalW = text.length() * TINY_ADVANCE - 1;
+                dc.drawBitmap(cx - (totalW / 2.0), cy - 6, bmp);
+                return;
+            } catch (e) {
+                // Fall through to the tiny system font.
+            }
+        }
+        dc.setColor(C_INK, Graphics.COLOR_TRANSPARENT);
+        dc.drawText(cx, cy, Graphics.FONT_XTINY, text,
+                    Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
     }
 
     private function drawMetricIcon(dc as Graphics.Dc, cx as Number, cy as Number,
@@ -1093,15 +1086,22 @@ class FR165WatchView extends WatchUi.WatchFace {
     private function drawMiniChip(dc as Graphics.Dc, cx as Number,
                                   text as String) as Void {
         var y = MINI_LANE_Y - 9;
-        var bg = bgAt(cx, MINI_LANE_Y);
-        dc.setColor(inkOver(bg, 0.10), Graphics.COLOR_TRANSPARENT);
-        dc.fillRoundedRectangle(cx - (MINI_CHIP_W / 2), y,
-                                MINI_CHIP_W, 18, 5);
-        dc.setColor(inkOver(bg, 0.28), Graphics.COLOR_TRANSPARENT);
-        dc.setPenWidth(1);
-        dc.drawRoundedRectangle(cx - (MINI_CHIP_W / 2), y,
-                                MINI_CHIP_W, 18, 5);
-        drawTinyText(dc, cx, MINI_LANE_Y, text, true);
+        var chipIdx = (cx < CX) ? 0 : 1;
+        try {
+            dc.drawBitmap(cx - (MINI_CHIP_W / 2), y,
+                          WatchUi.loadResource(MoAssets.CHIP_BG[themeIndex()][chipIdx])
+                          as WatchUi.BitmapResource);
+        } catch (e) {
+            var bg = bgAt(cx, MINI_LANE_Y);
+            dc.setColor(inkOver(bg, 0.10), Graphics.COLOR_TRANSPARENT);
+            dc.fillRoundedRectangle(cx - (MINI_CHIP_W / 2), y,
+                                    MINI_CHIP_W, 18, 5);
+            dc.setColor(inkOver(bg, 0.28), Graphics.COLOR_TRANSPARENT);
+            dc.setPenWidth(1);
+            dc.drawRoundedRectangle(cx - (MINI_CHIP_W / 2), y,
+                                    MINI_CHIP_W, 18, 5);
+        }
+        drawTinyText(dc, cx, MINI_LANE_Y, text, true, MoAssets.GL_CHIP[themeIndex()]);
     }
 
     //! Two configurable chips flank the one moving heart. The frame advances at
@@ -1319,8 +1319,8 @@ class FR165WatchView extends WatchUi.WatchFace {
         var info = Gregorian.info(Time.now(), Time.FORMAT_SHORT);
         var text = months[info.month - 1] + " " + info.day.format("%d");
 
-        dc.setColor(inkOver(bgAt(CX, DATE_Y), 0.90), Graphics.COLOR_TRANSPARENT);
-        drawLargeTinyText(dc, CX, DATE_Y, text, true);
+        drawLargeTinyText(dc, CX, DATE_Y, text, true,
+                          MoAssets.LG_DATE[themeIndex()]);
     }
 
     // -----------------------------------------------------------------------
