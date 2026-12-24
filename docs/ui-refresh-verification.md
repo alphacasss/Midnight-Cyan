@@ -522,6 +522,12 @@ Simulator verification (`fr165`, SDK 9.3.1):
   timer. Test PRGs and temporary source/manifest edits were removed and the
   release PRGs rebuilt afterwards.
 
-Install status: pending - watch MTP copy-back verification to be recorded once
-the watch is connected. The previous verified 1.1.2 install is
+Install status: **VERIFIED - installed on the Forerunner 165**. The watch
+appeared over MTP as `Forerunner 165`; `bin\FR165ResourceWatch.prg` was copied
+to `Internal Storage\GARMIN\Apps` without deleting any existing item and copied
+back to `C:\Users\HP\AppData\Local\Temp\opencode\verify120`. Both the local
+PRG and read-back were 2,618,060 bytes with SHA-256
+`D882AF0F31C36E96C90003E507FD855303ED41088DD5958A31E3F96A649DCB70`; the
+install script printed `VERIFIED: hashes match - install OK`. The superseded
+verified 1.1.2 install was
 `F2D2F339681405A754D405640B42120792203235AFF6E70E822AF52A3E7F5C2F`.

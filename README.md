@@ -300,12 +300,11 @@ The output is `bin/FR165ResourceWatch.prg`.
 
 Status: this `1.2.0` build (2,618,060 bytes, SHA-256
 `D882AF0F31C36E96C90003E507FD855303ED41088DD5958A31E3F96A649DCB70`) is
-built for `fr165` and `fr165m` and simulator-verified (default face, goal ring,
-weekly goal line, new metric icons, Sunset theme through Properties, and thin
-AOD clock). The previous `1.1.2` build (2,568,108 bytes, SHA-256
-`F2D2F339681405A754D405640B42120792203235AFF6E70E822AF52A3E7F5C2F`) was
 installed and hash-verified on the Forerunner 165 (`VERIFIED: hashes match -
-install OK`).
+install OK`). Copying it back off the watch through MTP produced the same hash.
+The previous `1.1.2` build (2,568,108 bytes, SHA-256
+`F2D2F339681405A754D405640B42120792203235AFF6E70E822AF52A3E7F5C2F`) was
+installed and hash-verified before it.
 
 The watch exposes MTP only (no drive letter), and Windows reports every file in
 `GARMIN\APPS` as **0 bytes** — that is an MTP metadata quirk, not a failed copy.
