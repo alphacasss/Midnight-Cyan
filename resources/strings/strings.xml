@@ -7,4 +7,39 @@
     <string id="Hr">HR</string>
     <string id="Distance">DIST</string>
     <string id="Active">ACTIVE</string>
+
+    <string id="CenterTitle">Middle card</string>
+    <string id="LeftTitle">Left card</string>
+    <string id="RightTitle">Right card</string>
+    <string id="ChartTitle">Week bars</string>
+    <string id="DateTitle">Date</string>
+    <string id="ThemeTitle">Theme</string>
+    <string id="MiniLeftTitle">Mini left</string>
+    <string id="MiniRightTitle">Mini right</string>
+    <string id="AppTitle">App check</string>
+    <string id="SlotPrompt">Choose what this slot shows</string>
+
+    <string id="MetricOff">Off</string>
+    <string id="MetricSteps">Steps</string>
+    <string id="MetricDistance">Distance</string>
+    <string id="MetricHR">Heart rate</string>
+    <string id="MetricCalories">Calories</string>
+    <string id="MetricFloors">Floors</string>
+    <string id="MetricActive">Active minutes</string>
+    <string id="MetricBattery">Battery</string>
+    <string id="MetricApp">App check</string>
+    <string id="MetricStress">Stress</string>
+    <string id="MetricBodyBattery">Body Battery</string>
+    <string id="MetricSleep">Sleep mode</string>
+    <string id="MetricWeather">Weather temp</string>
+
+    <string id="DateBottom">Bottom</string>
+    <string id="DateOff">Off</string>
+    <string id="ThemeMidnight">Midnight Cyan</string>
+    <string id="ThemeSunset">Sunset Amber</string>
+    <string id="ThemeAurora">Aurora Green</string>
+    <string id="AppSpotify">Spotify</string>
+    <string id="AppReadiness">Readiness+</string>
+    <string id="AppYouTube">YouTube</string>
+    <string id="AppStrava">Strava</string>
 </strings>

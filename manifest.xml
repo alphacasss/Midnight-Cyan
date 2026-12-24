@@ -6,12 +6,13 @@
                     minApiLevel="5.0.0"
                     name="@Strings.AppName"
                     type="watchface"
-                    version="1.1.2">
+                    version="1.2.0">
         <iq:products>
             <iq:product id="fr165"/>
             <iq:product id="fr165m"/>
         </iq:products>
         <iq:permissions>
+            <iq:uses-permission id="ComplicationSubscriber"/>
             <iq:uses-permission id="SensorHistory"/>
             <iq:uses-permission id="UserProfile"/>
         </iq:permissions>

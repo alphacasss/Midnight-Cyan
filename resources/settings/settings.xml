@@ -1,0 +1,118 @@
+<settings xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://developer.garmin.com/downloads/connect-iq/resources.xsd">
+    <setting propertyKey="@Properties.dataCenter" title="@Strings.CenterTitle" prompt="@Strings.SlotPrompt">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.MetricSteps</listEntry>
+            <listEntry value="1">@Strings.MetricDistance</listEntry>
+            <listEntry value="2">@Strings.MetricHR</listEntry>
+            <listEntry value="3">@Strings.MetricCalories</listEntry>
+            <listEntry value="4">@Strings.MetricFloors</listEntry>
+            <listEntry value="5">@Strings.MetricActive</listEntry>
+            <listEntry value="6">@Strings.MetricBattery</listEntry>
+            <listEntry value="7">@Strings.MetricApp</listEntry>
+            <listEntry value="8">@Strings.MetricStress</listEntry>
+            <listEntry value="9">@Strings.MetricBodyBattery</listEntry>
+            <listEntry value="10">@Strings.MetricSleep</listEntry>
+            <listEntry value="11">@Strings.MetricWeather</listEntry>
+            <listEntry value="-1">@Strings.MetricOff</listEntry>
+        </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.dataLeft" title="@Strings.LeftTitle" prompt="@Strings.SlotPrompt">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.MetricSteps</listEntry>
+            <listEntry value="1">@Strings.MetricDistance</listEntry>
+            <listEntry value="2">@Strings.MetricHR</listEntry>
+            <listEntry value="3">@Strings.MetricCalories</listEntry>
+            <listEntry value="4">@Strings.MetricFloors</listEntry>
+            <listEntry value="5">@Strings.MetricActive</listEntry>
+            <listEntry value="6">@Strings.MetricBattery</listEntry>
+            <listEntry value="7">@Strings.MetricApp</listEntry>
+            <listEntry value="8">@Strings.MetricStress</listEntry>
+            <listEntry value="9">@Strings.MetricBodyBattery</listEntry>
+            <listEntry value="10">@Strings.MetricSleep</listEntry>
+            <listEntry value="11">@Strings.MetricWeather</listEntry>
+            <listEntry value="-1">@Strings.MetricOff</listEntry>
+        </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.dataRight" title="@Strings.RightTitle" prompt="@Strings.SlotPrompt">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.MetricSteps</listEntry>
+            <listEntry value="1">@Strings.MetricDistance</listEntry>
+            <listEntry value="2">@Strings.MetricHR</listEntry>
+            <listEntry value="3">@Strings.MetricCalories</listEntry>
+            <listEntry value="4">@Strings.MetricFloors</listEntry>
+            <listEntry value="5">@Strings.MetricActive</listEntry>
+            <listEntry value="6">@Strings.MetricBattery</listEntry>
+            <listEntry value="7">@Strings.MetricApp</listEntry>
+            <listEntry value="8">@Strings.MetricStress</listEntry>
+            <listEntry value="9">@Strings.MetricBodyBattery</listEntry>
+            <listEntry value="10">@Strings.MetricSleep</listEntry>
+            <listEntry value="11">@Strings.MetricWeather</listEntry>
+            <listEntry value="-1">@Strings.MetricOff</listEntry>
+        </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.dataChart" title="@Strings.ChartTitle" prompt="@Strings.SlotPrompt">
+        <settingConfig type="list">
+            <listEntry value="1">@Strings.MetricDistance</listEntry>
+            <listEntry value="0">@Strings.MetricSteps</listEntry>
+            <listEntry value="3">@Strings.MetricCalories</listEntry>
+            <listEntry value="4">@Strings.MetricFloors</listEntry>
+            <listEntry value="5">@Strings.MetricActive</listEntry>
+            <listEntry value="-1">@Strings.MetricOff</listEntry>
+        </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.showDateBottom" title="@Strings.DateTitle">
+        <settingConfig type="list">
+            <listEntry value="1">@Strings.DateBottom</listEntry>
+            <listEntry value="0">@Strings.DateOff</listEntry>
+        </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.colorTheme" title="@Strings.ThemeTitle">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.ThemeMidnight</listEntry>
+            <listEntry value="1">@Strings.ThemeSunset</listEntry>
+            <listEntry value="2">@Strings.ThemeAurora</listEntry>
+        </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.miniLeft" title="@Strings.MiniLeftTitle" prompt="@Strings.SlotPrompt">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.MetricSteps</listEntry>
+            <listEntry value="1">@Strings.MetricDistance</listEntry>
+            <listEntry value="2">@Strings.MetricHR</listEntry>
+            <listEntry value="3">@Strings.MetricCalories</listEntry>
+            <listEntry value="4">@Strings.MetricFloors</listEntry>
+            <listEntry value="5">@Strings.MetricActive</listEntry>
+            <listEntry value="6">@Strings.MetricBattery</listEntry>
+            <listEntry value="7">@Strings.MetricApp</listEntry>
+            <listEntry value="8">@Strings.MetricStress</listEntry>
+            <listEntry value="9">@Strings.MetricBodyBattery</listEntry>
+            <listEntry value="10">@Strings.MetricSleep</listEntry>
+            <listEntry value="11">@Strings.MetricWeather</listEntry>
+            <listEntry value="-1">@Strings.MetricOff</listEntry>
+        </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.miniRight" title="@Strings.MiniRightTitle" prompt="@Strings.SlotPrompt">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.MetricSteps</listEntry>
+            <listEntry value="1">@Strings.MetricDistance</listEntry>
+            <listEntry value="2">@Strings.MetricHR</listEntry>
+            <listEntry value="3">@Strings.MetricCalories</listEntry>
+            <listEntry value="4">@Strings.MetricFloors</listEntry>
+            <listEntry value="5">@Strings.MetricActive</listEntry>
+            <listEntry value="6">@Strings.MetricBattery</listEntry>
+            <listEntry value="7">@Strings.MetricApp</listEntry>
+            <listEntry value="8">@Strings.MetricStress</listEntry>
+            <listEntry value="9">@Strings.MetricBodyBattery</listEntry>
+            <listEntry value="10">@Strings.MetricSleep</listEntry>
+            <listEntry value="11">@Strings.MetricWeather</listEntry>
+            <listEntry value="-1">@Strings.MetricOff</listEntry>
+        </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.appCheck" title="@Strings.AppTitle">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.AppSpotify</listEntry>
+            <listEntry value="1">@Strings.AppReadiness</listEntry>
+            <listEntry value="2">@Strings.AppYouTube</listEntry>
+            <listEntry value="3">@Strings.AppStrava</listEntry>
+        </settingConfig>
+    </setting>
+</settings>

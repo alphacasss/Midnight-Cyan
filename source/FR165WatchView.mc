@@ -5,10 +5,13 @@ import Toybox.Lang;
 import Toybox.Activity;
 import Toybox.ActivityMonitor;
 import Toybox.Application;
+import Toybox.Complications;
+import Toybox.SensorHistory;
 import Toybox.Time;
 import Toybox.Timer;
 import Toybox.Time.Gregorian;
 import Toybox.UserProfile;
+import Toybox.Weather;
 
 // ---------------------------------------------------------------------------
 //  Layout constants - Garmin Forerunner 165 / 165 Music (390 x 390 AMOLED)
@@ -64,7 +67,17 @@ const GLYPH_CHARS = ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J",
                      "K", "L", "M", "N", "O", "P", "Q", "R", "S", "T",
                      "U", "V", "W", "X", "Y", "Z",
                      "0", "1", "2", "3", "4", "5", "6", "7", "8", "9",
-                     "%", " ", ".", ",", "-", ":"];
+                     "%", " ", ".", ",", "-", ":", "°"];
+
+// Goal progress lives just inside the conic ring, leaving the HR and battery
+// lanes and the 12 outside index ticks where they are.
+const GOAL_RADIUS = 175;
+const GOAL_FALLBACK_STEPS = 10000;
+const GOAL_FALLBACK_CAL = 2000;
+const GOAL_FALLBACK_FLOORS = 10;
+const GOAL_FALLBACK_ACTIVE_DAY = 60;
+const GOAL_FALLBACK_ACTIVE_WEEK = 150;
+const GOAL_FALLBACK_DIST_M = 5000;
 
 // ---------------------------------------------------------------------------
 //  Palette - three baked backgrounds share one ink colour and one vignette.
@@ -121,6 +134,16 @@ class FR165WatchView extends WatchUi.WatchFace {
     private var _calories as Number = 0;
     private var _floors as Number = 0;
     private var _activeMin as Number = 0;
+    private var _stress as Number = -1;
+    private var _bodyBattery as Number = -1;
+    private var _inSleepMode as Boolean = false;
+    private var _weatherTemp as Number = 0;
+    private var _hasWeather as Boolean = false;
+
+    // ---- goals from UserProfile / ActivityMonitor -------------------------
+    private var _stepGoal as Number = GOAL_FALLBACK_STEPS;
+    private var _floorsGoal as Number = GOAL_FALLBACK_FLOORS;
+    private var _activeWeekGoal as Number = GOAL_FALLBACK_ACTIVE_WEEK;
 
     // ---- wearer-selected data fields --------------------------------------
     private var _centerMetric as Number = METRIC_STEPS;
@@ -159,6 +182,29 @@ class FR165WatchView extends WatchUi.WatchFace {
         loadSettings();
         loadWeek();
         loadMaxHr();
+        setupComplications();
+    }
+
+    //! Native complications carry Body Battery and Stress on the FR165;
+    //! Sleep Score (API 6.0.2) is not exported on this device's API 5.2
+    //! build, so Sleep uses ActivityMonitor.Info.isSleepMode instead.
+    //! Subscriptions last for this launch only.
+    private function setupComplications() as Void {
+        try {
+            Complications.registerComplicationChangeCallback(method(:onComplicationChanged));
+            Complications.subscribeToUpdates(
+                new Complications.Id(Complications.COMPLICATION_TYPE_BODY_BATTERY));
+            Complications.subscribeToUpdates(
+                new Complications.Id(Complications.COMPLICATION_TYPE_STRESS));
+        } catch (e) {
+            // Complications unavailable: fall back to ActivityMonitor / SensorHistory.
+        }
+    }
+
+    function onComplicationChanged(id as Complications.Id) as Void {
+        if (!_sleeping) {
+            WatchUi.requestUpdate();
+        }
     }
 
     //! Read the field choices made in the on-device settings view.
@@ -205,9 +251,11 @@ class FR165WatchView extends WatchUi.WatchFace {
         dc.setColor(C_BG, C_BG);
         dc.clear();
 
-        // Always-on display is deliberately blank. Rather than drawing a dim
-        // clock, the face clears to black so AOD has nothing to burn in.
+        // Always-on display: a minimal, dim thin-line clock on black. The
+        // animation timer is stopped in onEnterSleep(), and this path never
+        // loads sprites, reads sensors or draws the radial background.
         if (_sleeping) {
+            drawAodClock(dc);
             return;
         }
 
@@ -308,9 +356,51 @@ class FR165WatchView extends WatchUi.WatchFace {
                 if (active != null && active.total != null) {
                     _activeMin = active.total;
                 }
+
+                var stress = mon.stressScore;
+                if (stress != null) { _stress = stress; } else { _stress = -1; }
+
+                // Access through Object to avoid a compiler deprecation warning
+                // while still reading the field on devices that expose it.
+                var obj = mon as Lang.Object;
+                if (obj has :isSleepMode) {
+                    var sleepMode = obj.isSleepMode;
+                    _inSleepMode = (sleepMode != null && sleepMode);
+                }
+
+                var stepGoal = mon.stepGoal;
+                if (stepGoal != null && stepGoal > 0) { _stepGoal = stepGoal; }
+                var floorsGoal = mon.floorsClimbedGoal;
+                if (floorsGoal != null && floorsGoal > 0) { _floorsGoal = floorsGoal; }
+                var activeWeekGoal = mon.activeMinutesWeekGoal;
+                if (activeWeekGoal != null && activeWeekGoal > 0) {
+                    _activeWeekGoal = activeWeekGoal;
+                }
             }
         } catch (e) {
             // Activity monitor unavailable - keep last values.
+        }
+
+        if (_stress < 0) {
+            _stress = readComplicationNumber(Complications.COMPLICATION_TYPE_STRESS);
+        }
+        _bodyBattery = readComplicationNumber(Complications.COMPLICATION_TYPE_BODY_BATTERY);
+        if (_bodyBattery < 0) {
+            _bodyBattery = readBodyBatteryHistory();
+        }
+
+        _hasWeather = false;
+        try {
+            var cond = Weather.getCurrentConditions();
+            if (cond != null) {
+                var temp = cond.temperature;
+                if (temp != null) {
+                    _weatherTemp = temp.toNumber();
+                    _hasWeather = true;
+                }
+            }
+        } catch (e) {
+            // No cached weather yet.
         }
 
         var hr = 0;
@@ -346,11 +436,54 @@ class FR165WatchView extends WatchUi.WatchFace {
         updateWeek();
     }
 
+    //! Read a native complication's numeric value, or -1 when unavailable.
+    private function readComplicationNumber(type as Complications.Type) as Number {
+        try {
+            var comp = Complications.getComplication(new Complications.Id(type));
+            if (comp != null) {
+                var v = comp.value;
+                if (v instanceof Lang.Number) {
+                    return (v as Number).toNumber();
+                }
+                if (v instanceof Lang.Float) {
+                    return (v as Float).toNumber();
+                }
+            }
+        } catch (e) {
+            // ComplicationNotFoundException or no ComplicationSubscriber permission.
+        }
+        return -1;
+    }
+
+    //! Fallback when the Body Battery complication is not published: the
+    //! newest Body Battery sample from SensorHistory, or -1 if unavailable.
+    private function readBodyBatteryHistory() as Number {
+        try {
+            var it = SensorHistory.getBodyBatteryHistory({});
+            if (it != null) {
+                var sample = it.next();
+                if (sample != null) {
+                    var v = sample.data;
+                    if (v instanceof Lang.Number) {
+                        return (v as Number).toNumber();
+                    }
+                    if (v instanceof Lang.Float) {
+                        return (v as Float).toNumber();
+                    }
+                }
+            }
+        } catch (e) {
+            // SensorHistory unavailable to this watch face.
+        }
+        return -1;
+    }
+
     // -----------------------------------------------------------------------
     //  Outer ring gauges
     // -----------------------------------------------------------------------
     private function drawOuterGauges(dc as Graphics.Dc) as Void {
         drawTickRing(dc);
+        drawGoalRing(dc);
 
         // One quiet conic band, interrupted only by the mockup's upper-right gap.
         drawRingBand(dc, RING_RADIUS, 0, RING_GAP0, 6, 0.14);
@@ -654,6 +787,52 @@ class FR165WatchView extends WatchUi.WatchFace {
         dc.setPenWidth(1);
     }
 
+    //! Same segmented arc as drawRingBand(), but blended toward the theme
+    //! accent rather than the near-white ink.
+    private function drawAccentRingBand(dc as Graphics.Dc, radius as Number,
+                                       startDeg as Number, endDeg as Float,
+                                       width as Number, alpha as Float) as Void {
+        var steps = 60;
+        var stepF = (endDeg - startDeg.toFloat()) / steps.toFloat();
+        var a0 = startDeg.toFloat();
+        dc.setPenWidth(width);
+        for (var i = 0; i < steps; i++) {
+            var a1 = a0 + stepF;
+            var mid = (a0 + a1) / 2.0;
+            var px = CX + (radius.toFloat() * Math.cos(mid * Math.PI / 180.0));
+            var py = CY + (radius.toFloat() * Math.sin(mid * Math.PI / 180.0));
+            drawRingArc(dc, radius,
+                        accentOver(bgAt(px.toNumber(), py.toNumber()), alpha),
+                        a0.toNumber(), a1.toNumber());
+            a0 = a1;
+        }
+        dc.setPenWidth(1);
+    }
+
+    //! Thin progress ring just inside the conic gauge, tracking today's goal
+    //! for the middle card (or the week-chart metric when the middle card has
+    //! no goal). Starts at 12 o'clock and sweeps clockwise.
+    private function drawGoalRing(dc as Graphics.Dc) as Void {
+        var ringMetric = _centerMetric;
+        if (goalFor(ringMetric) <= 0) {
+            ringMetric = _chartMetric;
+        }
+        var goal = goalFor(ringMetric);
+        if (goal <= 0) {
+            return;
+        }
+
+        drawRingBand(dc, GOAL_RADIUS, 0, 360, 2, 0.12);
+        var value = goalCurrentValue(ringMetric);
+        var frac = value.toFloat() / goal.toFloat();
+        if (frac < 0.0) { frac = 0.0; }
+        if (frac > 1.0) { frac = 1.0; }
+        if (frac > 0.001) {
+            drawAccentRingBand(dc, GOAL_RADIUS, 270, 270 + (360 * frac), 2,
+                               frac >= 1.0 ? 0.90 : 0.68);
+        }
+    }
+
     private function hrFraction() as Float {
         if (_hr <= 0) { return 0.0; }
         var lo = 50.0;
@@ -874,6 +1053,78 @@ class FR165WatchView extends WatchUi.WatchFace {
     }
 
     // -----------------------------------------------------------------------
+    //  Always-on display: a thin, dim seven-segment clock on black
+    // -----------------------------------------------------------------------
+    const AOD_DIGIT_W = 24;
+    const AOD_DIGIT_H = 48;
+    const AOD_DIGIT_GAP = 7;
+    const AOD_COLON_SLOT = 16;
+    const AOD_STROKE = 3;
+    // Bitmask: a=1, b=2, c=4, d=8, e=16, f=32, g=64.
+    const AOD_SEGMENTS = [63, 6, 91, 79, 102, 109, 125, 7, 127, 111];
+
+    private function drawAodClock(dc as Graphics.Dc) as Void {
+        dc.setAntiAlias(true);
+        var t = System.getClockTime();
+        var is24 = System.getDeviceSettings().is24Hour;
+        var hi = t.hour;
+        if (!is24) {
+            hi = t.hour % 12;
+            if (hi == 0) { hi = 12; }
+        }
+        var hourStr = hi.format("%d");
+        var minStr = t.min.format("%02d");
+        var digits = hourStr + minStr;
+        var n = digits.length();
+        var nHour = hourStr.length();
+        var totalW = (n * AOD_DIGIT_W) + ((n - 2) * AOD_DIGIT_GAP) + AOD_COLON_SLOT;
+        var x = CX - (totalW / 2);
+        var top = CY - (AOD_DIGIT_H / 2);
+        var dimInk = inkOver(C_BG, 0.62);
+        var colonInk = accentOver(C_BG, 0.72);
+
+        for (var i = 0; i < n; i++) {
+            var digit = digits.substring(i, i + 1).toNumber();
+            drawAodDigit(dc, x, top, digit, dimInk);
+            x += AOD_DIGIT_W;
+            if (i == nHour - 1) {
+                dc.setColor(colonInk, Graphics.COLOR_TRANSPARENT);
+                dc.fillCircle(x + (AOD_COLON_SLOT / 2), CY - 11, 2);
+                dc.fillCircle(x + (AOD_COLON_SLOT / 2), CY + 11, 2);
+                x += AOD_COLON_SLOT;
+            } else if (i < n - 1) {
+                x += AOD_DIGIT_GAP;
+            }
+        }
+        dc.setPenWidth(1);
+    }
+
+    private function drawAodDigit(dc as Graphics.Dc, x as Number, top as Number,
+                                  digit as Number, color as Number) as Void {
+        if (digit < 0 || digit > 9) { return; }
+        var w = AOD_DIGIT_W;
+        var h = AOD_DIGIT_H;
+        var mid = top + (h / 2);
+        var left = x + 1;
+        var right = x + w - 1;
+        var t = top + 2;
+        var b = top + h - 2;
+        var lx = left + 2;
+        var rx = right - 2;
+        var mask = AOD_SEGMENTS[digit];
+
+        dc.setColor(color, Graphics.COLOR_TRANSPARENT);
+        dc.setPenWidth(AOD_STROKE);
+        if ((mask & 1) != 0)  { dc.drawLine(lx, t, rx, t); }
+        if ((mask & 2) != 0)  { dc.drawLine(right, t + 2, right, mid - 3); }
+        if ((mask & 4) != 0)  { dc.drawLine(right, mid + 3, right, b - 2); }
+        if ((mask & 8) != 0)  { dc.drawLine(lx, b, rx, b); }
+        if ((mask & 16) != 0) { dc.drawLine(left, mid + 3, left, b - 2); }
+        if ((mask & 32) != 0) { dc.drawLine(left, t + 2, left, mid - 3); }
+        if ((mask & 64) != 0) { dc.drawLine(lx, mid, rx, mid); }
+    }
+
+    // -----------------------------------------------------------------------
     //  Configurable data cards
     // -----------------------------------------------------------------------
     //! Card values use the same Chrome rasteriser as the mockup: system-ui 700
@@ -994,7 +1245,7 @@ class FR165WatchView extends WatchUi.WatchFace {
 
     //! Unit strips in MoAssets.UNIT order; each strip is pre-rendered at its
     //! card slot's exact x so the background baked into its RGB matches.
-    const UNIT_TEXTS = ["KM", "KCAL", "FLOORS", "MIN", "%"];
+    const UNIT_TEXTS = ["KM", "KCAL", "FLOORS", "MIN", "%", "°C"];
 
     private function drawUnitText(dc as Graphics.Dc, slot as Number, cx as Number,
                                   cy as Number, text as String) as Void {
@@ -1028,6 +1279,10 @@ class FR165WatchView extends WatchUi.WatchFace {
         if (metric == METRIC_ACTIVE) { drawMiniClock(dc, cx, cy); }
         if (metric == METRIC_BATTERY) { drawCardBatteryIcon(dc, cx, cy); }
         if (metric == METRIC_APP) { drawAppIcon(dc, cx, cy); }
+        if (metric == METRIC_STRESS) { drawStressIcon(dc, cx, cy); }
+        if (metric == METRIC_BODY_BATTERY) { drawBodyBatteryIcon(dc, cx, cy); }
+        if (metric == METRIC_SLEEP) { drawSleepIcon(dc, cx, cy); }
+        if (metric == METRIC_WEATHER) { drawWeatherIcon(dc, cx, cy); }
     }
 
     private function metricText(metric as Number) as String {
@@ -1039,7 +1294,19 @@ class FR165WatchView extends WatchUi.WatchFace {
         if (metric == METRIC_ACTIVE) { return _activeMin.format("%d"); }
         if (metric == METRIC_BATTERY) { return _battery.toNumber().format("%d"); }
         if (metric == METRIC_APP) { return _appInstalled ? "YES" : "NO"; }
+        if (metric == METRIC_STRESS) { return scoreText(_stress); }
+        if (metric == METRIC_BODY_BATTERY) { return scoreText(_bodyBattery); }
+        if (metric == METRIC_SLEEP) { return _inSleepMode ? "YES" : "NO"; }
+        if (metric == METRIC_WEATHER) {
+            return _hasWeather ? _weatherTemp.format("%d") : "--";
+        }
         return "--";
+    }
+
+    //! A non-negative score renders as an integer; -1 means no data yet.
+    private function scoreText(v as Number) as String {
+        if (v < 0) { return "--"; }
+        return v.format("%d");
     }
 
     private function metricUnit(metric as Number) as String or Null {
@@ -1049,6 +1316,8 @@ class FR165WatchView extends WatchUi.WatchFace {
         if (metric == METRIC_FLOORS) { return "FLOORS"; }
         if (metric == METRIC_ACTIVE) { return "MIN"; }
         if (metric == METRIC_BATTERY) { return "%"; }
+        if (metric == METRIC_BODY_BATTERY) { return "%"; }
+        if (metric == METRIC_WEATHER) { return "°C"; }
         return null;
     }
 
@@ -1075,6 +1344,14 @@ class FR165WatchView extends WatchUi.WatchFace {
             return "BAT " + _battery.toNumber().format("%d") + "%";
         }
         if (metric == METRIC_APP) { return _appInstalled ? "APP Y" : "APP N"; }
+        if (metric == METRIC_STRESS) { return "STR " + scoreText(_stress); }
+        if (metric == METRIC_BODY_BATTERY) {
+            return "BB " + scoreText(_bodyBattery) + "%";
+        }
+        if (metric == METRIC_SLEEP) { return _inSleepMode ? "SLP Y" : "SLP N"; }
+        if (metric == METRIC_WEATHER) {
+            return _hasWeather ? ("WX " + _weatherTemp.format("%d") + "C") : "WX --";
+        }
         return "";
     }
 
@@ -1190,6 +1467,57 @@ class FR165WatchView extends WatchUi.WatchFace {
         dc.setPenWidth(1);
     }
 
+    //! Procedural fallbacks when a generated icon sprite cannot be loaded.
+    private function drawStressIcon(dc as Graphics.Dc, cx as Number,
+                                    cy as Number) as Void {
+        dc.setColor(accentColor(), Graphics.COLOR_TRANSPARENT);
+        dc.fillPolygon([[cx + 2, cy - 9], [cx - 5, cy + 1], [cx, cy + 1],
+                        [cx - 2, cy + 9], [cx + 6, cy - 2], [cx + 1, cy - 2]]);
+    }
+
+    private function drawBodyBatteryIcon(dc as Graphics.Dc, cx as Number,
+                                         cy as Number) as Void {
+        dc.setColor(accentColor(), Graphics.COLOR_TRANSPARENT);
+        dc.setPenWidth(1);
+        dc.drawRoundedRectangle(cx - 8, cy - 5, 15, 10, 2);
+        dc.fillRectangle(cx + 7, cy - 2, 2, 4);
+        dc.setPenWidth(2);
+        dc.drawLine(cx - 6, cy, cx - 3, cy);
+        dc.drawLine(cx - 3, cy, cx - 1, cy - 3);
+        dc.drawLine(cx - 1, cy - 3, cx + 1, cy + 3);
+        dc.drawLine(cx + 1, cy + 3, cx + 3, cy);
+        dc.drawLine(cx + 3, cy, cx + 5, cy);
+        dc.setPenWidth(1);
+    }
+
+    private function drawSleepIcon(dc as Graphics.Dc, cx as Number,
+                                   cy as Number) as Void {
+        dc.setColor(accentColor(), Graphics.COLOR_TRANSPARENT);
+        dc.fillCircle(cx - 1, cy + 1, 8);
+        dc.setColor(bgAt(cx + 3, cy - 3), Graphics.COLOR_TRANSPARENT);
+        dc.fillCircle(cx + 3, cy - 3, 7);
+        dc.setColor(accentColor(), Graphics.COLOR_TRANSPARENT);
+        dc.fillCircle(cx + 7, cy - 6, 1);
+    }
+
+    private function drawWeatherIcon(dc as Graphics.Dc, cx as Number,
+                                     cy as Number) as Void {
+        dc.setColor(accentColor(), Graphics.COLOR_TRANSPARENT);
+        dc.fillCircle(cx - 4, cy - 4, 3);
+        dc.setPenWidth(1);
+        for (var d = 0; d < 360; d += 45) {
+            var rad = d * Math.PI / 180.0;
+            dc.drawLine(cx - 4 + (4.5 * Math.cos(rad)).toNumber(),
+                        cy - 4 + (4.5 * Math.sin(rad)).toNumber(),
+                        cx - 4 + (6.0 * Math.cos(rad)).toNumber(),
+                        cy - 4 + (6.0 * Math.sin(rad)).toNumber());
+        }
+        dc.fillCircle(cx - 1, cy + 3, 3);
+        dc.fillCircle(cx + 3, cy + 1, 4);
+        dc.fillCircle(cx + 6, cy + 3, 3);
+        dc.fillRectangle(cx - 1, cy + 3, 7, 4);
+    }
+
     private function drawSparkline(dc as Graphics.Dc, x as Number, y as Number,
                                    w as Number, h as Number) as Void {
         var n = _hrSeries.size();
@@ -1274,19 +1602,38 @@ class FR165WatchView extends WatchUi.WatchFace {
         var totalW = (7 * barW) + (6 * gap);
         var x0 = CX - (totalW / 2);
 
+        var goal = goalFor(_chartMetric);
         var maxV = chartFloor();
         for (var i = 0; i < 7; i++) {
             if (_weekV[i] > maxV) { maxV = _weekV[i]; }
         }
+        if (goal > maxV) { maxV = goal; }
+        // A little headroom keeps the dashed goal line clear of the top edge.
+        var scaleMax = maxV + (maxV / 8);
 
         // hairline baseline so the bars read as a chart, not floating pills
         dc.setPenWidth(1);
         dc.setColor(inkOver(bgAt(CX, BAR_BASE_Y), 0.16), Graphics.COLOR_TRANSPARENT);
         dc.drawLine(x0, BAR_BASE_Y, x0 + totalW, BAR_BASE_Y);
 
+        // Dashed goal line behind the bars: visible in the gaps and margins.
+        if (goal > 0) {
+            var goalY = BAR_BASE_Y - ((goal * BAR_MAX_H) / scaleMax);
+            dc.setColor(accentOver(bgAt(CX, goalY.toNumber()), 0.55),
+                        Graphics.COLOR_TRANSPARENT);
+            var gx = x0 - 4;
+            var gEnd = x0 + totalW + 4;
+            while (gx < gEnd) {
+                var gx2 = gx + 5;
+                if (gx2 > gEnd) { gx2 = gEnd; }
+                dc.drawLine(gx, goalY.toNumber(), gx2, goalY.toNumber());
+                gx += 9;
+            }
+        }
+
         for (var i = 0; i < 7; i++) {
             var v = _weekV[i];
-            var h = ((v * BAR_MAX_H) / maxV);
+            var h = ((v * BAR_MAX_H) / scaleMax);
             if (h < 3) { h = 3; }
 
             var bx = x0 + (i * (barW + gap));
@@ -1303,14 +1650,50 @@ class FR165WatchView extends WatchUi.WatchFace {
             var barC = isToday ? C_INK : inkOver(bgAt(bx + (barW / 2), by + (h / 2)), 0.32);
             dc.setColor(barC, Graphics.COLOR_TRANSPARENT);
             dc.fillRoundedRectangle(bx, by, barW, h, 4);
+
+            // An accent cap marks every day that reached the goal.
+            if (goal > 0 && v >= goal) {
+                dc.setColor(accentColor(), Graphics.COLOR_TRANSPARENT);
+                dc.fillRectangle(bx + 1, by, barW - 2, 3);
+            }
         }
     }
 
+    //! Daily goal for the selected metric. Steps and floors come from the
+    //! wearer's ActivityMonitor goals; active minutes are the daily pace of
+    //! the weekly intensity-minutes goal. Distance and calories use defaults.
+    private function goalFor(metric as Number) as Number {
+        if (metric == METRIC_STEPS) {
+            return _stepGoal > 0 ? _stepGoal : GOAL_FALLBACK_STEPS;
+        }
+        if (metric == METRIC_CAL) { return GOAL_FALLBACK_CAL; }
+        if (metric == METRIC_FLOORS) {
+            return _floorsGoal > 0 ? _floorsGoal : GOAL_FALLBACK_FLOORS;
+        }
+        if (metric == METRIC_ACTIVE) {
+            var week = _activeWeekGoal > 0 ? _activeWeekGoal : GOAL_FALLBACK_ACTIVE_WEEK;
+            var daily = (week + 3) / 7;
+            if (daily < 10) { daily = 10; }
+            return daily;
+        }
+        if (metric == METRIC_DIST) { return GOAL_FALLBACK_DIST_M; }
+        return 0;
+    }
+
+    private function goalCurrentValue(metric as Number) as Number {
+        if (metric == METRIC_STEPS)  { return _steps; }
+        if (metric == METRIC_DIST)   { return _distM; }
+        if (metric == METRIC_CAL)    { return _calories; }
+        if (metric == METRIC_FLOORS) { return _floors; }
+        if (metric == METRIC_ACTIVE) { return _activeMin; }
+        return 0;
+    }
+
     private function chartFloor() as Number {
-        if (_chartMetric == METRIC_STEPS)  { return 10000; }
-        if (_chartMetric == METRIC_CAL)    { return 2000; }
-        if (_chartMetric == METRIC_FLOORS) { return 10; }
-        if (_chartMetric == METRIC_ACTIVE) { return 60; }
+        if (_chartMetric == METRIC_STEPS)  { return GOAL_FALLBACK_STEPS; }
+        if (_chartMetric == METRIC_CAL)    { return GOAL_FALLBACK_CAL; }
+        if (_chartMetric == METRIC_FLOORS) { return GOAL_FALLBACK_FLOORS; }
+        if (_chartMetric == METRIC_ACTIVE) { return GOAL_FALLBACK_ACTIVE_DAY; }
         return 1000;                          // distance: at least 1 km
     }
 

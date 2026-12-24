@@ -1,14 +1,15 @@
+import Toybox.Application.Properties;
 import Toybox.Application.Storage;
 import Toybox.Lang;
 import Toybox.WatchUi;
 
 // ---------------------------------------------------------------------------
-//  On-device data settings.
+//  Settings, shared between Garmin Connect and the on-device Customize menu.
 //
-//  A Connect IQ watch face cannot receive a normal button press or a screen tap:
-//  the watch firmware owns those events. It can, however, expose a settings
-//  view that the user opens with a long press on the face. These items let the
-//  wearer choose what each of the three cards and the weekly chart shows.
+//  Properties (resources/settings/properties.xml + settings.xml) are the source
+//  of truth: Garmin Connect writes them directly, and the on-device menu writes
+//  the same keys through Properties.setValue(). Storage mirrors are kept for
+//  backwards compatibility with 1.1.x and migrated once on first launch.
 // ---------------------------------------------------------------------------
 
 const SET_KEY_CENTER = "dataCenter";
@@ -20,6 +21,7 @@ const SET_KEY_THEME  = "colorTheme";
 const SET_KEY_MINI_LEFT  = "miniLeft";
 const SET_KEY_MINI_RIGHT = "miniRight";
 const SET_KEY_APP  = "appCheck";
+const SET_KEY_MIGRATED = "mcSettingsMigrated";
 
 const SET_ID_CENTER = 1;
 const SET_ID_LEFT   = 2;
@@ -46,6 +48,10 @@ const METRIC_FLOORS = 4;
 const METRIC_ACTIVE = 5;
 const METRIC_BATTERY = 6;
 const METRIC_APP = 7;
+const METRIC_STRESS = 8;
+const METRIC_BODY_BATTERY = 9;
+const METRIC_SLEEP = 10;
+const METRIC_WEATHER = 11;
 
 // App-check targets are fixed Connect IQ store IDs: SDK 9.3 can test one known
 // app with System.isAppInstalled() but cannot enumerate installed apps.
@@ -54,15 +60,77 @@ const SET_APP_READINESS = 1;
 const SET_APP_YOUTUBE = 2;
 const SET_APP_STRAVA = 3;
 
-function fr165StoredNumber(key as String, fallback as Number) as Number {
+// Property ids and defaults must stay in sync with properties.xml.
+const SET_KEYS = [SET_KEY_CENTER, SET_KEY_LEFT, SET_KEY_RIGHT, SET_KEY_CHART,
+                  SET_KEY_DATE, SET_KEY_THEME, SET_KEY_MINI_LEFT,
+                  SET_KEY_MINI_RIGHT, SET_KEY_APP];
+const SET_DEFAULTS = [METRIC_STEPS, METRIC_HR, METRIC_DIST, METRIC_DIST,
+                      1, SET_THEME_MIDNIGHT, METRIC_FLOORS, METRIC_ACTIVE,
+                      SET_APP_SPOTIFY];
+
+//! Copy 1.1.x Storage choices into Properties once. A property that has
+//! already been changed in Garmin Connect is never overwritten.
+function fr165MigrateStorage() as Void {
     try {
-        var value = Storage.getValue(key);
+        var done = Storage.getValue(SET_KEY_MIGRATED);
+        if (done instanceof Lang.Number && (done as Number) == 1) {
+            return;
+        }
+    } catch (e) {
+        return;
+    }
+
+    for (var i = 0; i < SET_KEYS.size(); i++) {
+        var key = SET_KEYS[i] as String;
+        var def = SET_DEFAULTS[i] as Number;
+        try {
+            var old = Storage.getValue(key);
+            if (old instanceof Lang.Number) {
+                var current = Properties.getValue(key);
+                if (!(current instanceof Lang.Number) || (current as Number) == def) {
+                    Properties.setValue(key, old as Number);
+                }
+            }
+        } catch (e) {
+            // Missing Storage or property: keep the declared default.
+        }
+    }
+
+    try {
+        Storage.setValue(SET_KEY_MIGRATED, 1);
+    } catch (e) {
+    }
+}
+
+function fr165StoredNumber(key as String, fallback as Number) as Number {
+    fr165MigrateStorage();
+    try {
+        var value = Properties.getValue(key);
         if (value instanceof Lang.Number) {
             return value as Number;
         }
     } catch (e) {
     }
+    try {
+        var legacy = Storage.getValue(key);
+        if (legacy instanceof Lang.Number) {
+            return legacy as Number;
+        }
+    } catch (e) {
+    }
     return fallback;
+}
+
+//! Write both stores so Garmin Connect and the on-device menu stay aligned.
+function fr165SetNumber(key as String, value as Number) as Void {
+    try {
+        Properties.setValue(key, value);
+    } catch (e) {
+    }
+    try {
+        Storage.setValue(key, value);
+    } catch (e) {
+    }
 }
 
 function fr165ShowDate() as Boolean {
@@ -113,7 +181,7 @@ function fr165AppUri(target as Number) as String {
 }
 
 //! A mini slot accepts any metric used by the main cards, plus Off. Stale or
-//! hand-edited storage values fall back to the caller's default.
+//! hand-edited property values fall back to the caller's default.
 function fr165MiniMetric(key as String, fallback as Number) as Number {
     var value = fr165StoredNumber(key, fallback);
     var options = fr165Options(SET_ID_CENTER);
@@ -132,6 +200,10 @@ function fr165MetricName(metric as Number) as String {
     if (metric == METRIC_ACTIVE) { return "Active min"; }
     if (metric == METRIC_BATTERY) { return "Battery"; }
     if (metric == METRIC_APP) { return "App check"; }
+    if (metric == METRIC_STRESS) { return "Stress"; }
+    if (metric == METRIC_BODY_BATTERY) { return "Body Battery"; }
+    if (metric == METRIC_SLEEP) { return "Sleep"; }
+    if (metric == METRIC_WEATHER) { return "Weather"; }
     return "Off";
 }
 
@@ -150,7 +222,8 @@ function fr165Options(slot as Number) as Array<Number> {
                 METRIC_ACTIVE, METRIC_NONE];
     }
     return [METRIC_STEPS, METRIC_DIST, METRIC_HR, METRIC_CAL, METRIC_FLOORS,
-            METRIC_ACTIVE, METRIC_BATTERY, METRIC_APP, METRIC_NONE];
+            METRIC_ACTIVE, METRIC_BATTERY, METRIC_APP, METRIC_STRESS,
+            METRIC_BODY_BATTERY, METRIC_SLEEP, METRIC_WEATHER, METRIC_NONE];
 }
 
 function fr165DefaultMetric(slot as Number) as Number {
@@ -234,17 +307,17 @@ class FR165DataMenuDelegate extends WatchUi.Menu2InputDelegate {
             var currentTheme = fr165Theme();
             var nextTheme = currentTheme == SET_THEME_AURORA
                             ? SET_THEME_MIDNIGHT : currentTheme + 1;
-            Storage.setValue(SET_KEY_THEME, nextTheme);
+            fr165SetNumber(SET_KEY_THEME, nextTheme);
             updated = new WatchUi.MenuItem("Theme", fr165ThemeName(nextTheme),
                                            slot, null);
         } else if (slot == SET_ID_DATE) {
             var show = fr165ShowDate() ? 0 : 1;
-            Storage.setValue(SET_KEY_DATE, show);
+            fr165SetNumber(SET_KEY_DATE, show);
             updated = new WatchUi.MenuItem("Date", show == 1 ? "Bottom" : "Off",
                                            slot, null);
         } else if (slot == SET_ID_APP) {
             var nextTarget = (fr165AppTarget() + 1) % 4;
-            Storage.setValue(SET_KEY_APP, nextTarget);
+            fr165SetNumber(SET_KEY_APP, nextTarget);
             updated = new WatchUi.MenuItem("App check",
                                            fr165AppName(nextTarget), slot, null);
         } else {
@@ -253,7 +326,7 @@ class FR165DataMenuDelegate extends WatchUi.Menu2InputDelegate {
             if (slot == SET_ID_MINI_LEFT)  { fallback = METRIC_FLOORS; }
             if (slot == SET_ID_MINI_RIGHT) { fallback = METRIC_ACTIVE; }
             var next = fr165NextMetric(slot, fr165StoredNumber(key, fallback));
-            Storage.setValue(key, next);
+            fr165SetNumber(key, next);
             updated = fr165MenuEntry(item.getLabel(), next, slot);
         }
 

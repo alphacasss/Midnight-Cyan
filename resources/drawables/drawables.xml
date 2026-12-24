@@ -49,21 +49,25 @@
     <bitmap id="GlChip0_Comma" filename="glchip0_comma.png" />
     <bitmap id="GlChip0_Dash" filename="glchip0_dash.png" />
     <bitmap id="GlChip0_Colon" filename="glchip0_colon.png" />
+    <bitmap id="GlChip0_Deg" filename="glchip0_deg.png" />
     <bitmap id="Unit00_KM" filename="unit00_km.png" />
     <bitmap id="Unit00_KCAL" filename="unit00_kcal.png" />
     <bitmap id="Unit00_FLOORS" filename="unit00_floors.png" />
     <bitmap id="Unit00_MIN" filename="unit00_min.png" />
     <bitmap id="Unit00_Pct" filename="unit00_pct.png" />
+    <bitmap id="Unit00_DegC" filename="unit00_degc.png" />
     <bitmap id="Unit01_KM" filename="unit01_km.png" />
     <bitmap id="Unit01_KCAL" filename="unit01_kcal.png" />
     <bitmap id="Unit01_FLOORS" filename="unit01_floors.png" />
     <bitmap id="Unit01_MIN" filename="unit01_min.png" />
     <bitmap id="Unit01_Pct" filename="unit01_pct.png" />
+    <bitmap id="Unit01_DegC" filename="unit01_degc.png" />
     <bitmap id="Unit02_KM" filename="unit02_km.png" />
     <bitmap id="Unit02_KCAL" filename="unit02_kcal.png" />
     <bitmap id="Unit02_FLOORS" filename="unit02_floors.png" />
     <bitmap id="Unit02_MIN" filename="unit02_min.png" />
     <bitmap id="Unit02_Pct" filename="unit02_pct.png" />
+    <bitmap id="Unit02_DegC" filename="unit02_degc.png" />
     <bitmap id="GlChip1_A" filename="glchip1_a.png" />
     <bitmap id="GlChip1_B" filename="glchip1_b.png" />
     <bitmap id="GlChip1_C" filename="glchip1_c.png" />
@@ -106,21 +110,25 @@
     <bitmap id="GlChip1_Comma" filename="glchip1_comma.png" />
     <bitmap id="GlChip1_Dash" filename="glchip1_dash.png" />
     <bitmap id="GlChip1_Colon" filename="glchip1_colon.png" />
+    <bitmap id="GlChip1_Deg" filename="glchip1_deg.png" />
     <bitmap id="Unit10_KM" filename="unit10_km.png" />
     <bitmap id="Unit10_KCAL" filename="unit10_kcal.png" />
     <bitmap id="Unit10_FLOORS" filename="unit10_floors.png" />
     <bitmap id="Unit10_MIN" filename="unit10_min.png" />
     <bitmap id="Unit10_Pct" filename="unit10_pct.png" />
+    <bitmap id="Unit10_DegC" filename="unit10_degc.png" />
     <bitmap id="Unit11_KM" filename="unit11_km.png" />
     <bitmap id="Unit11_KCAL" filename="unit11_kcal.png" />
     <bitmap id="Unit11_FLOORS" filename="unit11_floors.png" />
     <bitmap id="Unit11_MIN" filename="unit11_min.png" />
     <bitmap id="Unit11_Pct" filename="unit11_pct.png" />
+    <bitmap id="Unit11_DegC" filename="unit11_degc.png" />
     <bitmap id="Unit12_KM" filename="unit12_km.png" />
     <bitmap id="Unit12_KCAL" filename="unit12_kcal.png" />
     <bitmap id="Unit12_FLOORS" filename="unit12_floors.png" />
     <bitmap id="Unit12_MIN" filename="unit12_min.png" />
     <bitmap id="Unit12_Pct" filename="unit12_pct.png" />
+    <bitmap id="Unit12_DegC" filename="unit12_degc.png" />
     <bitmap id="GlChip2_A" filename="glchip2_a.png" />
     <bitmap id="GlChip2_B" filename="glchip2_b.png" />
     <bitmap id="GlChip2_C" filename="glchip2_c.png" />
@@ -163,21 +171,25 @@
     <bitmap id="GlChip2_Comma" filename="glchip2_comma.png" />
     <bitmap id="GlChip2_Dash" filename="glchip2_dash.png" />
     <bitmap id="GlChip2_Colon" filename="glchip2_colon.png" />
+    <bitmap id="GlChip2_Deg" filename="glchip2_deg.png" />
     <bitmap id="Unit20_KM" filename="unit20_km.png" />
     <bitmap id="Unit20_KCAL" filename="unit20_kcal.png" />
     <bitmap id="Unit20_FLOORS" filename="unit20_floors.png" />
     <bitmap id="Unit20_MIN" filename="unit20_min.png" />
     <bitmap id="Unit20_Pct" filename="unit20_pct.png" />
+    <bitmap id="Unit20_DegC" filename="unit20_degc.png" />
     <bitmap id="Unit21_KM" filename="unit21_km.png" />
     <bitmap id="Unit21_KCAL" filename="unit21_kcal.png" />
     <bitmap id="Unit21_FLOORS" filename="unit21_floors.png" />
     <bitmap id="Unit21_MIN" filename="unit21_min.png" />
     <bitmap id="Unit21_Pct" filename="unit21_pct.png" />
+    <bitmap id="Unit21_DegC" filename="unit21_degc.png" />
     <bitmap id="Unit22_KM" filename="unit22_km.png" />
     <bitmap id="Unit22_KCAL" filename="unit22_kcal.png" />
     <bitmap id="Unit22_FLOORS" filename="unit22_floors.png" />
     <bitmap id="Unit22_MIN" filename="unit22_min.png" />
     <bitmap id="Unit22_Pct" filename="unit22_pct.png" />
+    <bitmap id="Unit22_DegC" filename="unit22_degc.png" />
     <bitmap id="LgBat0_A" filename="lgbat0_a.png" />
     <bitmap id="LgDate0_A" filename="lgdate0_a.png" />
     <bitmap id="LgBat0_B" filename="lgbat0_b.png" />
@@ -262,6 +274,8 @@
     <bitmap id="LgDate0_Dash" filename="lgdate0_dash.png" />
     <bitmap id="LgBat0_Colon" filename="lgbat0_colon.png" />
     <bitmap id="LgDate0_Colon" filename="lgdate0_colon.png" />
+    <bitmap id="LgBat0_Deg" filename="lgbat0_deg.png" />
+    <bitmap id="LgDate0_Deg" filename="lgdate0_deg.png" />
     <bitmap id="LgBat1_A" filename="lgbat1_a.png" />
     <bitmap id="LgDate1_A" filename="lgdate1_a.png" />
     <bitmap id="LgBat1_B" filename="lgbat1_b.png" />
@@ -346,6 +360,8 @@
     <bitmap id="LgDate1_Dash" filename="lgdate1_dash.png" />
     <bitmap id="LgBat1_Colon" filename="lgbat1_colon.png" />
     <bitmap id="LgDate1_Colon" filename="lgdate1_colon.png" />
+    <bitmap id="LgBat1_Deg" filename="lgbat1_deg.png" />
+    <bitmap id="LgDate1_Deg" filename="lgdate1_deg.png" />
     <bitmap id="LgBat2_A" filename="lgbat2_a.png" />
     <bitmap id="LgDate2_A" filename="lgdate2_a.png" />
     <bitmap id="LgBat2_B" filename="lgbat2_b.png" />
@@ -430,6 +446,8 @@
     <bitmap id="LgDate2_Dash" filename="lgdate2_dash.png" />
     <bitmap id="LgBat2_Colon" filename="lgbat2_colon.png" />
     <bitmap id="LgDate2_Colon" filename="lgdate2_colon.png" />
+    <bitmap id="LgBat2_Deg" filename="lgbat2_deg.png" />
+    <bitmap id="LgDate2_Deg" filename="lgdate2_deg.png" />
     <bitmap id="BatIco00_00" filename="batico00_00.png" />
     <bitmap id="BatIco00_01" filename="batico00_01.png" />
     <bitmap id="BatIco00_02" filename="batico00_02.png" />
@@ -1086,6 +1104,10 @@
     <bitmap id="Ico00_5" filename="ico00_5.png" />
     <bitmap id="Ico00_6" filename="ico00_6.png" />
     <bitmap id="Ico00_7" filename="ico00_7.png" />
+    <bitmap id="Ico00_8" filename="ico00_8.png" />
+    <bitmap id="Ico00_9" filename="ico00_9.png" />
+    <bitmap id="Ico00_10" filename="ico00_10.png" />
+    <bitmap id="Ico00_11" filename="ico00_11.png" />
     <bitmap id="Ico01_0" filename="ico01_0.png" />
     <bitmap id="Ico01_1" filename="ico01_1.png" />
     <bitmap id="Ico01_2" filename="ico01_2.png" />
@@ -1094,6 +1116,10 @@
     <bitmap id="Ico01_5" filename="ico01_5.png" />
     <bitmap id="Ico01_6" filename="ico01_6.png" />
     <bitmap id="Ico01_7" filename="ico01_7.png" />
+    <bitmap id="Ico01_8" filename="ico01_8.png" />
+    <bitmap id="Ico01_9" filename="ico01_9.png" />
+    <bitmap id="Ico01_10" filename="ico01_10.png" />
+    <bitmap id="Ico01_11" filename="ico01_11.png" />
     <bitmap id="Ico02_0" filename="ico02_0.png" />
     <bitmap id="Ico02_1" filename="ico02_1.png" />
     <bitmap id="Ico02_2" filename="ico02_2.png" />
@@ -1102,6 +1128,10 @@
     <bitmap id="Ico02_5" filename="ico02_5.png" />
     <bitmap id="Ico02_6" filename="ico02_6.png" />
     <bitmap id="Ico02_7" filename="ico02_7.png" />
+    <bitmap id="Ico02_8" filename="ico02_8.png" />
+    <bitmap id="Ico02_9" filename="ico02_9.png" />
+    <bitmap id="Ico02_10" filename="ico02_10.png" />
+    <bitmap id="Ico02_11" filename="ico02_11.png" />
     <bitmap id="Ico10_0" filename="ico10_0.png" />
     <bitmap id="Ico10_1" filename="ico10_1.png" />
     <bitmap id="Ico10_2" filename="ico10_2.png" />
@@ -1110,6 +1140,10 @@
     <bitmap id="Ico10_5" filename="ico10_5.png" />
     <bitmap id="Ico10_6" filename="ico10_6.png" />
     <bitmap id="Ico10_7" filename="ico10_7.png" />
+    <bitmap id="Ico10_8" filename="ico10_8.png" />
+    <bitmap id="Ico10_9" filename="ico10_9.png" />
+    <bitmap id="Ico10_10" filename="ico10_10.png" />
+    <bitmap id="Ico10_11" filename="ico10_11.png" />
     <bitmap id="Ico11_0" filename="ico11_0.png" />
     <bitmap id="Ico11_1" filename="ico11_1.png" />
     <bitmap id="Ico11_2" filename="ico11_2.png" />
@@ -1118,6 +1152,10 @@
     <bitmap id="Ico11_5" filename="ico11_5.png" />
     <bitmap id="Ico11_6" filename="ico11_6.png" />
     <bitmap id="Ico11_7" filename="ico11_7.png" />
+    <bitmap id="Ico11_8" filename="ico11_8.png" />
+    <bitmap id="Ico11_9" filename="ico11_9.png" />
+    <bitmap id="Ico11_10" filename="ico11_10.png" />
+    <bitmap id="Ico11_11" filename="ico11_11.png" />
     <bitmap id="Ico12_0" filename="ico12_0.png" />
     <bitmap id="Ico12_1" filename="ico12_1.png" />
     <bitmap id="Ico12_2" filename="ico12_2.png" />
@@ -1126,6 +1164,10 @@
     <bitmap id="Ico12_5" filename="ico12_5.png" />
     <bitmap id="Ico12_6" filename="ico12_6.png" />
     <bitmap id="Ico12_7" filename="ico12_7.png" />
+    <bitmap id="Ico12_8" filename="ico12_8.png" />
+    <bitmap id="Ico12_9" filename="ico12_9.png" />
+    <bitmap id="Ico12_10" filename="ico12_10.png" />
+    <bitmap id="Ico12_11" filename="ico12_11.png" />
     <bitmap id="Ico20_0" filename="ico20_0.png" />
     <bitmap id="Ico20_1" filename="ico20_1.png" />
     <bitmap id="Ico20_2" filename="ico20_2.png" />
@@ -1134,6 +1176,10 @@
     <bitmap id="Ico20_5" filename="ico20_5.png" />
     <bitmap id="Ico20_6" filename="ico20_6.png" />
     <bitmap id="Ico20_7" filename="ico20_7.png" />
+    <bitmap id="Ico20_8" filename="ico20_8.png" />
+    <bitmap id="Ico20_9" filename="ico20_9.png" />
+    <bitmap id="Ico20_10" filename="ico20_10.png" />
+    <bitmap id="Ico20_11" filename="ico20_11.png" />
     <bitmap id="Ico21_0" filename="ico21_0.png" />
     <bitmap id="Ico21_1" filename="ico21_1.png" />
     <bitmap id="Ico21_2" filename="ico21_2.png" />
@@ -1142,6 +1188,10 @@
     <bitmap id="Ico21_5" filename="ico21_5.png" />
     <bitmap id="Ico21_6" filename="ico21_6.png" />
     <bitmap id="Ico21_7" filename="ico21_7.png" />
+    <bitmap id="Ico21_8" filename="ico21_8.png" />
+    <bitmap id="Ico21_9" filename="ico21_9.png" />
+    <bitmap id="Ico21_10" filename="ico21_10.png" />
+    <bitmap id="Ico21_11" filename="ico21_11.png" />
     <bitmap id="Ico22_0" filename="ico22_0.png" />
     <bitmap id="Ico22_1" filename="ico22_1.png" />
     <bitmap id="Ico22_2" filename="ico22_2.png" />
@@ -1150,6 +1200,10 @@
     <bitmap id="Ico22_5" filename="ico22_5.png" />
     <bitmap id="Ico22_6" filename="ico22_6.png" />
     <bitmap id="Ico22_7" filename="ico22_7.png" />
+    <bitmap id="Ico22_8" filename="ico22_8.png" />
+    <bitmap id="Ico22_9" filename="ico22_9.png" />
+    <bitmap id="Ico22_10" filename="ico22_10.png" />
+    <bitmap id="Ico22_11" filename="ico22_11.png" />
     <bitmap id="Pulse0_0" filename="pulse0_0.png" />
     <bitmap id="Pulse0_1" filename="pulse0_1.png" />
     <bitmap id="Pulse0_2" filename="pulse0_2.png" />

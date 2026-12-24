@@ -470,3 +470,58 @@ Verification:
   PRG and read-back were 2,568,108 bytes with SHA-256
   `F2D2F339681405A754D405640B42120792203235AFF6E70E822AF52A3E7F5C2F`;
   the install script printed `VERIFIED: hashes match - install OK`.
+
+## 1.2.0 brilliant-design upgrade - 2026-12-24
+
+Scope: Garmin Connect settings, thin AOD clock, four new data metrics, daily
+goal ring and weekly chart goal line. The verified 1.1.2 theme-switch fix,
+opaque RGB sprite pipeline, 390 x 390 radial backgrounds and core layout
+constants are unchanged.
+
+| Product | File | Size | SHA-256 |
+|---|---|---:|---|
+| `fr165` | `bin/FR165ResourceWatch.prg` | 2,618,060 bytes | `D882AF0F31C36E96C90003E507FD855303ED41088DD5958A31E3F96A649DCB70` |
+| `fr165m` | `bin/FR165ResourceWatch_fr165m.prg` | 2,618,060 bytes | `C42498EBBDDDE144E153B480E03B9B138AA0B34BB2A0BBBE44BD0E149FA3B9BA` |
+
+Both targets built with Connect IQ SDK 9.3.1 using `monkeyc.bat ... -w -l 1`
+and reported `BUILD SUCCESSFUL` with no warnings. `python tools/check_ui_refresh.py`
+passed with updated assertions for Properties settings, AOD, new metrics,
+goal ring, weekly goal line and the 1,222 generated PNGs (1,218 opaque RGB
+drawable references in `MoAssets.mc`, binary 0/255 alpha only).
+
+API decisions verified against `fr165.api.debug.xml` and SDK 9.3.1 docs:
+
+* `ComplicationSubscriber` added to `manifest.xml`. `COMPLICATION_TYPE_BODY_BATTERY`
+  (23) and `COMPLICATION_TYPE_STRESS` (22) exist on FR165's API 5.2 device
+  build. Body Battery falls back to `SensorHistory.getBodyBatteryHistory()`;
+  Stress falls back to `ActivityMonitor.Info.stressScore`.
+* `COMPLICATION_TYPE_SLEEP_SCORE` (42, API 6.0.2) is **not** exported on the
+  FR165 API 5.2 build and caused a runtime `Symbol Not Found Error` when
+  referenced. Sleep therefore uses `ActivityMonitor.Info.isSleepMode` and shows
+  `YES` / `NO` (`SLP Y` / `SLP N` in the mini lane), avoiding a dead metric or
+  compiler deprecation warning.
+* `Toybox.Weather.getCurrentConditions()` needs no manifest permission for
+  temperature; `Positioning` would only add the optional observation location.
+* Settings use `resources/settings/properties.xml` + `settings.xml` with
+  `Properties.getValue()` / `Properties.setValue()`. `fr165MigrateStorage()`
+  copies 1.1.x Storage values once on first launch; `fr165SetNumber()` writes
+  both stores so the on-device menu and Garmin Connect stay in sync.
+
+Simulator verification (`fr165`, SDK 9.3.1):
+
+* Default face: goal ring visible just inside the conic track at 70% progress
+  (3,500 / 5,000 simulator steps); dashed weekly goal line and today's bar
+  render in the chart; `UI refresh checks PASS`.
+* Fresh-id test build with Properties defaults for the new fields: Sunset theme
+  applied from `colorTheme=1`; mini chips `SLP N` and `STR 30`; Body Battery
+  36% with pulse-battery icon; Stress 30 with lightning icon; Weather 16 with
+  sun/cloud icon and generated `?C` unit strip; goal ring orange and steps
+  chart goal line dashed.
+* Forced-AOD test build (`_sleeping = true`): thin dim seven-segment `12:56`
+  with theme-coloured colon on black, no background, rings, sprites or pulse
+  timer. Test PRGs and temporary source/manifest edits were removed and the
+  release PRGs rebuilt afterwards.
+
+Install status: pending - watch MTP copy-back verification to be recorded once
+the watch is connected. The previous verified 1.1.2 install is
+`F2D2F339681405A754D405640B42120792203235AFF6E70E822AF52A3E7F5C2F`.

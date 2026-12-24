@@ -1,0 +1,11 @@
+<properties xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://developer.garmin.com/downloads/connect-iq/resources.xsd">
+    <property id="dataCenter" type="number">0</property>
+    <property id="dataLeft" type="number">2</property>
+    <property id="dataRight" type="number">1</property>
+    <property id="dataChart" type="number">1</property>
+    <property id="showDateBottom" type="number">1</property>
+    <property id="colorTheme" type="number">0</property>
+    <property id="miniLeft" type="number">4</property>
+    <property id="miniRight" type="number">5</property>
+    <property id="appCheck" type="number">0</property>
+</properties>

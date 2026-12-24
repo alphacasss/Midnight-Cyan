@@ -52,11 +52,16 @@ readme = read("README.md")
 manifest = read("manifest.xml")
 mo = read("source/MoAssets.mc")
 makeglyphs = read("tools/makeglyphs.ps1")
+properties_xml = read("resources/settings/properties.xml")
+settings_xml = read("resources/settings/settings.xml")
+strings_xml = read("resources/strings/strings.xml")
 
 # ---------------------------------------------------------------------------
 # Build metadata and generator architecture
 # ---------------------------------------------------------------------------
-need('version="1.1.2"' in manifest, "manifest version is not 1.1.2")
+need('version="1.2.0"' in manifest, "manifest version is not 1.2.0")
+need('id="ComplicationSubscriber"' in manifest,
+     "manifest lacks ComplicationSubscriber for Body Battery / Sleep")
 need("gen_aa_assets.py" in makeglyphs, "makeglyphs.ps1 no longer calls gen_aa_assets.py")
 need(not os.path.exists(os.path.join(ROOT, "tools", "glyph-alpha.ps1")),
      "obsolete glyph-alpha.ps1 still present")
@@ -80,7 +85,7 @@ for asset_id, filename in re.findall(r'<bitmap\s+id="([^"]+)"\s+filename="([^"]+
     need(asset_id not in declared, "duplicate drawable id " + asset_id)
     declared[asset_id] = filename
 pngs = sorted(f for f in os.listdir(DRAW) if f.lower().endswith(".png"))
-need(len(pngs) == 1168, "expected 1168 PNGs, found %d" % len(pngs))
+need(len(pngs) == 1222, "expected 1222 PNGs, found %d" % len(pngs))
 need(len(declared) == len(pngs), "drawables.xml count does not match PNG count")
 need(set(declared.values()) == set(pngs), "drawables.xml and PNG files disagree")
 need(not any(f.startswith(("glunit", "hdr")) for f in pngs),
@@ -140,7 +145,7 @@ for theme in range(3):
 # ---------------------------------------------------------------------------
 # Full-string unit sprites, including the previously clipped KM / M glyph
 # ---------------------------------------------------------------------------
-UNIT_W = {"km": 17, "kcal": 35, "floors": 53, "min": 26, "pct": 8}
+UNIT_W = {"km": 17, "kcal": 35, "floors": 53, "min": 26, "pct": 8, "degc": 17}
 for theme in range(3):
     for slot in range(3):
         for name, width in UNIT_W.items():
@@ -161,6 +166,15 @@ for theme in range(3):
         need(size == (8, 12), fn + " changed cell size")
         need(box is not None and box[2] - box[0] >= 6 and box[3] - box[1] >= 9,
              fn + " wide tiny glyph is clipped")
+
+# New metric icons: stress, Body Battery, sleep score and weather.
+for theme in range(3):
+    for slot in range(3):
+        for metric in range(8, 12):
+            fn = "ico%d%d_%d.png" % (theme, slot, metric)
+            size, box, _ = bbox(fn)
+            need(size == (24, 24) and box is not None,
+                 fn + " bad metric icon")
 
 # ---------------------------------------------------------------------------
 # Battery header icon, header label glyphs and card battery gauge sprites
@@ -222,7 +236,7 @@ for name in ("GL_CHIP", "UNIT", "LG_BAT", "LG_DATE", "BAT_ICON", "VAL", "HOUR",
 need(not re.search(r"public const (HEADER|GL_UNIT)\s*=", mo),
      "obsolete MoAssets array still generated")
 mo_refs = set(re.findall(r"Rez\.Drawables\.([A-Za-z0-9_]+)", mo))
-need(len(mo_refs) == 1164, "MoAssets should reference 1164 generated drawables")
+need(len(mo_refs) == 1218, "MoAssets should reference 1218 generated drawables")
 need(mo_refs <= set(declared), "MoAssets references an undeclared drawable")
 
 need("MoAssets.UNIT[themeIndex()][slot][idx]" in src, "unit drawing does not use UNIT sprites")
@@ -271,7 +285,7 @@ for needle, msg in (
     ("const RING_A0 = 100", "ring HR lane changed"),
     ("const RING_B1 = 381", "ring battery lane changed"),
     ("for (var d = 0; d < 360; d += 30)", "12-tick index loop missing"),
-    ("if (_sleeping) { return; }", "AOD blank guard missing"),
+    ("drawAodClock(dc);", "thin AOD clock missing"),
     ("startAnimationTimer();", "pulse animation timer not started"),
     ("_animTimer.stop();", "pulse timer not stopped on sleep/hide"),
     ("MoAssets.PULSE[themeIndex()][_animFrame]", "pulse uses theme frames"),
@@ -292,6 +306,63 @@ need("FR165SettingsView" not in settings and "FR165SettingsDelegate" not in sett
 sync_theme = get_body(src, "syncTheme")
 need("_theme = fr165Theme();" in sync_theme,
      "syncTheme does not re-read the stored theme on redraw")
+
+# ---------------------------------------------------------------------------
+# 1.2.0: Properties settings, AOD clock, new metrics, goal ring and chart goal
+# ---------------------------------------------------------------------------
+on_update = get_body(src, "onUpdate")
+need("drawAodClock(dc);" in on_update and "_sleeping" in on_update,
+     "AOD branch does not draw the thin clock")
+aod = get_body(src, "drawAodClock")
+need("AOD_SEGMENTS" in src and "System.getClockTime()" in aod,
+     "AOD clock is not a dim seven-segment time")
+on_sleep = get_body(src, "onEnterSleep")
+need("_animTimer.stop();" in on_sleep, "pulse timer not stopped on AOD entry")
+need("import Toybox.Complications;" in src and "ComplicationSubscriber" in manifest,
+     "native complication support missing")
+need("COMPLICATION_TYPE_BODY_BATTERY" in src
+     and "COMPLICATION_TYPE_STRESS" in src
+     and "registerComplicationChangeCallback" in src
+     and "onComplicationChanged" in src
+     and "getBodyBatteryHistory" in src,
+     "Body Battery / Stress complication and history wiring missing")
+need("isSleepMode" in src, "sleep mode state not read")
+need("import Toybox.Weather;" in src and "Weather.getCurrentConditions()" in src,
+     "weather conditions not read")
+need("mon.stressScore" in src and "mon.stepGoal" in src
+     and "mon.floorsClimbedGoal" in src and "mon.activeMinutesWeekGoal" in src,
+     "stress or user goals not read from ActivityMonitor")
+need("drawGoalRing(dc);" in get_body(src, "drawOuterGauges")
+     and "drawAccentRingBand" in src and "goalFor(" in src,
+     "goal ring not drawn")
+week_chart = get_body(src, "drawWeekChart")
+need("goalFor(_chartMetric)" in week_chart and "scaleMax" in week_chart,
+     "weekly chart lacks a goal line")
+need("UNIT_TEXTS = [\"KM\", \"KCAL\", \"FLOORS\", \"MIN\", \"%\", \"°C\"]" in src,
+     "weather degree-C unit missing")
+for needle in ("METRIC_STRESS = 8", "METRIC_BODY_BATTERY = 9",
+               "METRIC_SLEEP = 10", "METRIC_WEATHER = 11"):
+    need(needle in settings, "new metric id missing: " + needle)
+for name in ("Stress", "Body Battery", "Sleep", "Weather"):
+    need(name in settings, "metric name missing: " + name)
+for needle in ("import Toybox.Application.Properties;",
+               "Properties.getValue(key)", "Properties.setValue(key, value)",
+               "function fr165MigrateStorage()", "function fr165SetNumber("):
+    need(needle in settings, "Properties settings wiring missing: " + needle)
+
+prop_ids = set(re.findall(r'<property id="([^"]+)"', properties_xml))
+expected_ids = {"dataCenter", "dataLeft", "dataRight", "dataChart",
+                "showDateBottom", "colorTheme", "miniLeft", "miniRight", "appCheck"}
+need(prop_ids == expected_ids, "properties.xml ids changed")
+setting_keys = set(re.findall(r'propertyKey="@Properties\.([^"]+)"', settings_xml))
+need(setting_keys == expected_ids, "settings.xml keys do not match properties.xml")
+for key in expected_ids:
+    need('SET_KEY_' in settings or key in settings, "setting key missing")
+for string_id in ("CenterTitle", "LeftTitle", "RightTitle", "ChartTitle",
+                  "DateTitle", "ThemeTitle", "MiniLeftTitle", "MiniRightTitle",
+                  "AppTitle", "MetricStress", "MetricBodyBattery", "MetricSleep",
+                  "MetricWeather"):
+    need('id="%s"' % string_id in strings_xml, "strings.xml lacks " + string_id)
 
 # Settings coverage for themes, mini slots, battery and app check.
 for pattern, msg in (
@@ -335,11 +406,20 @@ for needle, msg in (
     ("opaque RGB sprites", "README omits opaque RGB sprite architecture"),
     ("binary 0/255 alpha", "README omits binary alpha rule"),
     ("gen_aa_assets.py", "README omits asset generator"),
-    ("1.1.2", "README omits current version"),
+    ("1.2.0", "README omits current version"),
     ("Customize", "README omits on-watch Customize flow"),
     ("KM", "README omits full-string unit sprite note"),
     ("CARD_BAT", "README omits card battery sprites"),
     ("BAT_ICON", "README omits header battery icon sprites"),
+    ("Garmin Connect", "README omits Garmin Connect settings"),
+    ("properties.xml", "README omits properties.xml"),
+    ("AOD", "README omits always-on clock"),
+    ("Stress", "README omits Stress metric"),
+    ("Body Battery", "README omits Body Battery metric"),
+    ("Sleep mode", "README omits Sleep mode metric"),
+    ("Weather", "README omits Weather metric"),
+    ("goal ring", "README omits goal ring"),
+    ("goal line", "README omits weekly goal line"),
 ):
     need(needle in readme, msg)
 for stale in ("glyph-alpha.ps1", "error-diffused", "error diffusion",
